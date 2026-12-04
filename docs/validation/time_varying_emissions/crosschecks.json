@@ -1,0 +1,634 @@
+{
+  "passed": true,
+  "source": {
+    "repository": "Marcopdsousa/energiapy",
+    "commit": "be421a5fc3f3be363e181918d5455c227fc05749",
+    "tree_sha256": "f9403c77847aa4aad00d6e53f0cc9481d9f625b32172cccde46e8b7aa30a6fc8",
+    "study_commit": "7bbf89ffcdbe3950dc3fd1e9ebce8122c9e6f2c4",
+    "mip_rel_gap": 0,
+    "mip_abs_gap": 0
+  },
+  "port_sha256": "352c69d172386f2366adf6164bd6bac0908812a85b3ca38caffd6c156227025a",
+  "scenarios": {
+    "constant/cost": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 5.820766091346741e-11
+    },
+    "constant/emissions": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "constant/manual_10": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 5.820766091346741e-11
+    },
+    "constant/manual_20": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "constant/manual_30": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "constant/manual_40": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "constant/manual_50": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "constant/manual_60": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 1.1641532182693481e-10
+    },
+    "constant/manual_70": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "constant/manual_75": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "constant/manual_78": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "constant/manual_79": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "constant/manual_85": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "constant/manual_80": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "constant/manual_90": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "constant/manual_92": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/cost": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/emissions": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 2.3283064365386963e-10
+    },
+    "hourly/manual_10": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/manual_20": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 5.820766091346741e-11
+    },
+    "hourly/manual_30": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/manual_40": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 1.1641532182693481e-10
+    },
+    "hourly/manual_50": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/manual_60": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/manual_70": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/manual_75": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/manual_78": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/manual_79": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/manual_85": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/manual_80": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/manual_90": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/manual_92": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_1": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 5.820766091346741e-11
+    },
+    "hourly/sweep_2": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_3": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 5.820766091346741e-11
+    },
+    "hourly/sweep_4": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 5.820766091346741e-11
+    },
+    "hourly/sweep_5": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_6": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_7": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_8": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_9": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 5.820766091346741e-11
+    },
+    "hourly/sweep_10": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_11": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_12": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 5.820766091346741e-11
+    },
+    "hourly/sweep_13": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 5.820766091346741e-11
+    },
+    "hourly/sweep_14": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 5.820766091346741e-11
+    },
+    "hourly/sweep_15": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_16": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_17": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_18": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_19": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_20": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_21": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 5.820766091346741e-11
+    },
+    "hourly/sweep_22": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_23": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 5.820766091346741e-11
+    },
+    "hourly/sweep_24": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 5.820766091346741e-11
+    },
+    "hourly/sweep_25": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_26": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_27": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 5.820766091346741e-11
+    },
+    "hourly/sweep_28": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 5.820766091346741e-11
+    },
+    "hourly/sweep_29": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_30": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_31": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 1.1641532182693481e-10
+    },
+    "hourly/sweep_32": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_33": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 1.1641532182693481e-10
+    },
+    "hourly/sweep_34": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 1.1641532182693481e-10
+    },
+    "hourly/sweep_35": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_36": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_37": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_38": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 1.1641532182693481e-10
+    },
+    "hourly/sweep_39": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 1.1641532182693481e-10
+    },
+    "hourly/sweep_40": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_41": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 1.1641532182693481e-10
+    },
+    "hourly/sweep_42": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 1.1641532182693481e-10
+    },
+    "hourly/sweep_43": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_44": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_45": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_46": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_47": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_48": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 1.1641532182693481e-10
+    },
+    "hourly/sweep_49": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_50": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 1.1641532182693481e-10
+    },
+    "hourly/sweep_51": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_52": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_53": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_54": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_55": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 1.1641532182693481e-10
+    },
+    "hourly/sweep_56": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 1.1641532182693481e-10
+    },
+    "hourly/sweep_57": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_58": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_59": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_60": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_61": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_62": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_63": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 1.1641532182693481e-10
+    },
+    "hourly/sweep_64": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_65": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_66": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 1.1641532182693481e-10
+    },
+    "hourly/sweep_67": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 1.1641532182693481e-10
+    },
+    "hourly/sweep_68": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_69": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_70": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 1.1641532182693481e-10
+    },
+    "hourly/sweep_71": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 1.1641532182693481e-10
+    },
+    "hourly/sweep_72": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_73": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_74": {
+      "status": "optimal",
+      "checked": true,
+      "objective_abs_delta": 0.0
+    },
+    "hourly/sweep_75": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_76": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_77": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_78": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_79": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_80": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_81": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_82": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_83": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_84": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_85": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_86": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_87": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_88": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_89": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_90": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_91": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_92": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_93": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_94": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_95": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_96": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_97": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_98": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_99": {
+      "status": "infeasible",
+      "checked": false
+    },
+    "hourly/sweep_100": {
+      "status": "infeasible",
+      "checked": false
+    }
+  }
+}
