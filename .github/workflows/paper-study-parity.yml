@@ -1,0 +1,27 @@
+name: Published study parity
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+
+jobs:
+  time-varying-emissions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e .
+      - name: Solve all 132 original scenarios
+        run: python docs/examples/case_studies/time_varying_emissions.py --output "$RUNNER_TEMP/paper-study/port.json"
+      - name: Compare original outcomes and check hourly feasibility
+        run: python docs/validation/time_varying_emissions/compare.py --port "$RUNNER_TEMP/paper-study/port.json" --output "$RUNNER_TEMP/paper-study/parity.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: time-varying-emissions-parity
+          path: ${{ runner.temp }}/paper-study/*.json
+          if-no-files-found: warn
