@@ -82,6 +82,16 @@ def main():
                 solver=proof,
             )
             result.update(module["accounting"](result, spec, frame))
+            from compare import residuals
+
+            base = (
+                results["cost"]["emissions"] if label != "cost" else result["emissions"]
+            )
+            errors = residuals(result, spec, frame, label, base)
+            if max(errors.values()) > 1e-5:
+                raise RuntimeError(
+                    "The solved annual decisions fail physical verification"
+                )
         elif status == "infeasible":
             result = {"status": status}
         else:

@@ -33,7 +33,7 @@ Each process is optional. Grid capacity, when selected, is $10^7$ MW; the solar
 and wind contracts are 150 and 300 MW respectively. Other selected capacities
 lie between 0.001 and $10^7$ in their declared process bases. Hourly output is
 bounded by installed capacity and the original normalized renewable profiles.
-SMR operates above 30% of installed capacity and ramps by at most 5% per hour;
+SMR production is at least 30% of installed capacity and ramps by at most 5% of installed capacity per hour;
 the corresponding ATR fractions are 20% and 10%. Ramps include midnight
 transitions and do not wrap the last hour back to the first.
 
@@ -86,6 +86,37 @@ The returned `study.model` is an Energia model. Resource purchases and releases,
 process capacity/activity, and material use remain inspectable through their
 ordinary Energia samples. The explicit daily demand and ramp constraints, cost
 objective and carbon limit are registered in its Gana program.
+
+## Verified full-year baseline
+
+The least-cost port delivers an annual cost of **111,735,572.951210 USD** and
+GWP of **940,464,990.907141 kg CO2e**. Its optimal objective differs from the
+fresh original solve by less than 0.000002 USD. Independent physical residuals
+are below 2.7e-10 in the original units.
+
+Fixing these physical decisions in the original model also passes all
+1,140,304 exported constraint rows and 920,909 column domains within the
+unchanged 1e-5 comparison tolerance. The validation record explains numerical
+refinement of derived accounting totals.
+
+![Full-year baseline activity and construction GWP](plots/scope_three_baseline.png)
+
+The upper panel summarizes all 8,760 solved hours as each day's mean and
+within-day range. The lower panel shows annual construction GWP for the three
+nonzero contributors. SMR's contribution is 1,663.98 kg CO2e/year and appears
+small beside the solar and wind contracts. Download the
+{download}`vector figure <plots/scope_three_baseline.svg>`.
+
+Reproduce this figure from the frozen full-year decisions:
+
+```bash
+python docs/validation/scope_three_emissions/plot_results.py \
+  --results docs/validation/scope_three_emissions/port.json.gz --baseline \
+  --output /tmp/scope-three-baseline
+```
+
+**The ten reduction cases remain under validation.** The current frozen records
+cover this complete-year baseline; they do not establish full-study parity.
 
 ## Original assumptions retained
 

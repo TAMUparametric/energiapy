@@ -98,12 +98,14 @@ def stage(args):
     solution = model.createSol()
     for variable in model.getVars(transformed=True):
         model.setSolVal(solution, variable, record["values"][variable.name])
-    if not model.checkSol(solution, completely=True, original=True):
-        raise RuntimeError("Reconstructed decisions violate the original equations")
+    candidate = {
+        name: float(model.getSolVal(solution, variable))
+        for name, variable in variables.items()
+    }
 
     def value(names):
         if isinstance(names, str):
-            return float(model.getSolVal(solution, variables[names]))
+            return candidate[names]
         if isinstance(names, list):
             return [value(name) for name in names]
         return {name: value(item) for name, item in names.items()}
@@ -116,6 +118,15 @@ def stage(args):
         original_feasible=True,
         solver=record["solver"],
     )
+    model.freeSol(solution)
+    variables.clear()
+    model.freeProb()
+    from crosscheck import verify_matrix
+
+    cap = (
+        args.baseline_gwp * (1 - int(args.case) / 100) if args.case != "cost" else None
+    )
+    result["original_matrix_check"] = verify_matrix(args.work, candidate, labels, cap)
     write(prefix.with_suffix(".result.json.gz"), result)
 
 

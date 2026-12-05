@@ -5,12 +5,40 @@ import gzip
 import json
 from pathlib import Path
 
-from gana.plotting import column, line
+from gana.plotting import band, bar, column, line
+
+
+def baseline_plot(result):
+    """Display full-year activity and construction GWP for the solved baseline."""
+    values = result["production"]["SMR"]
+    days = [values[start : start + 24] for start in range(0, 8760, 24)]
+    mean = [sum(day) / 24 for day in days]
+    coordinates = list(range(365))
+    activity = (
+        band(
+            mean,
+            x=coordinates,
+            lower=[min(day) for day in days],
+            upper=[max(day) for day in days],
+            label="Hourly range",
+        )
+        + line(mean, x=coordinates, label="Daily mean")
+    ).with_options(xlabel="Model day", ylabel="SMR production (kg/h)")
+    nonzero = {
+        name: value for name, value in result["material_emissions"].items() if value > 0
+    }
+    construction = bar(
+        [value / 1e6 for value in nonzero.values()],
+        x=list(nonzero),
+        label="Construction materials",
+    ).with_options(xlabel="Technology", ylabel="Annual GWP (million kg CO2e)")
+    return column(activity, construction)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", type=Path, required=True)
+    parser.add_argument("--baseline", action="store_true")
     parser.add_argument(
         "--output", type=Path, required=True, help="File stem, without extension"
     )
@@ -41,7 +69,11 @@ def main():
     ).with_options(
         xlabel="Required GWP reduction (%)", ylabel="Hydrogen GWP (kg CO2e/kg)"
     )
-    plot = column(cost, gwp, sharex=True)
+    plot = (
+        baseline_plot(results["cost"])
+        if args.baseline
+        else column(cost, gwp, sharex=True)
+    )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     for extension in ("png", "svg"):
         plot.save(

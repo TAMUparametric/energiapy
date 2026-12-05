@@ -146,6 +146,27 @@ purchase limits, carbon caps, and independently recomputed cost/GWP. It records
 per-stream differences because optimal dispatch and cost-free capacities can be
 nonunique. No secondary objective is added to force matching decisions.
 
+The full-year baseline's fixed decisions also pass the complete original MPS:
+1,140,304 rows, 920,909 column bounds/domains and the original objective.
+The maximum original-matrix residual is 6.80e-6, below the same 1e-5 gate.
+`crosschecks.json` retains the result. Reproduce it in the legacy environment:
+
+```bash
+python docs/validation/scope_three_emissions/crosscheck.py \
+  --work /tmp/scope-three-work --port /tmp/scope-three-port.json.gz \
+  --baseline-gwp 940464990.9071763 --output /tmp/crosschecks.json
+```
+
+The original solver's presolve reconstruction leaves cancellation error in long
+annual accounting sums. The checker reconstructs continuous auxiliary totals
+using the unchanged original coefficients, protects every physical decision and
+integer column, and evaluates every original row with compensated summation.
+Four baseline auxiliaries change by at most 5.99e-5 in their original units;
+annual GWP changes by -3.35e-5 kg CO2e. No coefficient, physical decision or
+comparison tolerance is changed. The fixed-decision objective differs by
+1.75e-6 USD/year. These are numerical accounting refinements, not a revised LCA
+boundary or formulation.
+
 Objective tolerances are `1e-8` relative or `1e-5` absolute; physical residuals
 must remain below `1e-5` in original units. The result JSON is nonexecutable.
 Parity with these public-code cases does not establish reproduction of every

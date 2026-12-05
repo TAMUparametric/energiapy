@@ -1,12 +1,12 @@
 Case Studies
 ============
 
-These standalone notebooks use the Energia 2.x API. Each includes its inputs
+The compact notebooks below use the Energia 2.x API. Each includes its inputs
 and uses Energia's solver entry points. Deterministic solves use ``Model.opt()``
 with HiGHS by default. The multiparametric notebook uses ``Model.solve()`` and
 PPOPT, whose solver dependencies are separate.
 
-These are compact adaptations. Representative periods and illustrative costs
+The notebooks are compact adaptations. Representative periods and illustrative costs
 are identified in each notebook; their results are not full-data legacy parity
 claims. See :doc:`validation` for the checked scope and corrections.
 
