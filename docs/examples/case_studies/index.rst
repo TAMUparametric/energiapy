@@ -50,6 +50,18 @@ example ``dispatch_plot.save("dispatch.pdf", profile="print", fig_size=(7.2, 5.4
 in the Houston notebook. See :doc:`../../tutorials/additional_features/manuscript_plotting`
 for the shared plotting and export interface.
 
+Published paper implementations
+-------------------------------
+
+These retain the complete public study inputs and original formulations.
+Their individual validation records distinguish checked results from
+unverified published scenarios.
+
+.. toctree::
+   :maxdepth: 1
+
+   scope_three_emissions
+
 Supply chains and energy system design
 --------------------------------------
 

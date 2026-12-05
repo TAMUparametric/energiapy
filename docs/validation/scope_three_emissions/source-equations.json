@@ -1,0 +1,23 @@
+{
+  "notebook_sha256": "58b0282e68442a1ea0b63ebeb54115cff323237ebc3364aae14bf956fd13f36c",
+  "original_base_build_cell": 53,
+  "original_base_operating_constraints_cell": 58,
+  "original_reduction_modeler_cell": 81,
+  "original_reduction_case_list_cell": 82,
+  "added_operating_equation_templates": 12,
+  "templates_identical": true,
+  "base_templates_sha256": "f5d1336bc31dd0b36c67ec8aaa13ab875f7b24c4e411b0ba24e3937bd5deb53c",
+  "reduction_templates_sha256": "f5d1336bc31dd0b36c67ec8aaa13ab875f7b24c4e411b0ba24e3937bd5deb53c",
+  "reductions_percent": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+  ]
+}
