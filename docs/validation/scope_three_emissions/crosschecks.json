@@ -1,0 +1,14 @@
+{
+  "cost": {
+    "checked": true,
+    "rows_checked": 1140304,
+    "columns_checked": 920909,
+    "max_original_residual": 6.795220542699099e-06,
+    "original_objective": 111735572.95121177,
+    "annual_accounting_refinement": -3.349781036376953e-05,
+    "auxiliary_refinements": 4,
+    "max_auxiliary_refinement": 5.984306335449219e-05,
+    "port_objective": 111735572.95121002,
+    "objective_abs_delta": 1.7434358596801758e-06
+  }
+}

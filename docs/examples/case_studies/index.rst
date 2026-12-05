@@ -1,12 +1,12 @@
 Case Studies
 ============
 
-These standalone notebooks use the Energia 2.x API. Each includes its inputs
+The compact notebooks below use the Energia 2.x API. Each includes its inputs
 and uses Energia's solver entry points. Deterministic solves use ``Model.opt()``
 with HiGHS by default. The multiparametric notebook uses ``Model.solve()`` and
 PPOPT, whose solver dependencies are separate.
 
-These are compact adaptations. Representative periods and illustrative costs
+The notebooks are compact adaptations. Representative periods and illustrative costs
 are identified in each notebook; their results are not full-data legacy parity
 claims. See :doc:`validation` for the checked scope and corrections.
 
@@ -49,6 +49,18 @@ Plot descriptions remain available in the last cell for vector export, for
 example ``dispatch_plot.save("dispatch.pdf", profile="print", fig_size=(7.2, 5.4))``
 in the Houston notebook. See :doc:`../../tutorials/additional_features/manuscript_plotting`
 for the shared plotting and export interface.
+
+Published paper implementations
+-------------------------------
+
+These retain the complete public study inputs and original formulations.
+Their individual validation records distinguish checked results from
+unverified published scenarios.
+
+.. toctree::
+   :maxdepth: 1
+
+   scope_three_emissions
 
 Supply chains and energy system design
 --------------------------------------
