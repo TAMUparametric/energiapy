@@ -1,0 +1,651 @@
+{
+  "constant": {
+    "resources": {
+      "CO2 Captured": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": true,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "CO2 Vented from the process": {
+        "price": 0,
+        "gwp": 1,
+        "cons_max": 0,
+        "sell": true,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "CO2 from air": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 100000000,
+        "sell": false,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "CO2 to Stack": {
+        "price": 0,
+        "gwp": 1,
+        "cons_max": 0,
+        "sell": true,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "GridPower": {
+        "price": 117.36,
+        "gwp": 353.83,
+        "cons_max": 100000000,
+        "sell": false,
+        "demand": false,
+        "basis": "MW"
+      },
+      "H2O Fresh": {
+        "price": 0.002,
+        "gwp": 0,
+        "cons_max": 100000000,
+        "sell": false,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "H2O from air": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 100000000,
+        "sell": false,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "H2O to Stack": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": true,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "H2O vented from the process": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": true,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "N2 from Air": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 100000000,
+        "sell": false,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "N2 to Stack": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": true,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "Natural Gas": {
+        "price": 0.145251397,
+        "gwp": 0.660979,
+        "cons_max": 100000000,
+        "sell": false,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "O2 from air": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 100000000,
+        "sell": false,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "O2 to Stack": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": true,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "Power": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": false,
+        "demand": false,
+        "basis": "MW"
+      },
+      "Pure Hydrogen": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": true,
+        "demand": true,
+        "basis": "kg/hr"
+      },
+      "Solar": {
+        "price": 52.69,
+        "gwp": 0,
+        "cons_max": 100000000,
+        "sell": false,
+        "demand": false,
+        "basis": "MW"
+      },
+      "Wind": {
+        "price": 60.11,
+        "gwp": 0,
+        "cons_max": 100000000,
+        "sell": false,
+        "demand": false,
+        "basis": "MW"
+      }
+    },
+    "processes": {
+      "Grid": {
+        "prod_min": 0.001,
+        "prod_max": 100000000,
+        "capex": 0,
+        "fopex": 0,
+        "vopex": 0,
+        "basis": "MW",
+        "conversion": {
+          "GridPower": -1,
+          "Power": 1
+        }
+      },
+      "PEM": {
+        "prod_min": 18.75,
+        "prod_max": 18.75,
+        "capex": 0.0001,
+        "fopex": 0.001,
+        "vopex": 4.668,
+        "basis": "kg/hr",
+        "conversion": {
+          "Power": -0.064,
+          "H2O Fresh": -9.5,
+          "Pure Hydrogen": 1
+        }
+      },
+      "PV": {
+        "prod_min": 10,
+        "prod_max": 10,
+        "capex": 0,
+        "fopex": 0,
+        "vopex": 0,
+        "basis": "MW",
+        "conversion": {
+          "Solar": -1,
+          "Power": 1
+        }
+      },
+      "SMR": {
+        "prod_min": 0.001,
+        "prod_max": 100000000,
+        "capex": 0.0001,
+        "fopex": 0.001,
+        "vopex": 1.2,
+        "basis": "kg/hr",
+        "conversion": {
+          "Power": -0.00065,
+          "Natural Gas": -3.535189,
+          "H2O Fresh": -16.78877421,
+          "N2 from Air": -19.2134,
+          "O2 from air": -5.88716,
+          "H2O from air": -0.1582,
+          "CO2 from air": -0.01171,
+          "Pure Hydrogen": 1,
+          "CO2 to Stack": 9.3713,
+          "H2O to Stack": 3.94959,
+          "N2 to Stack": 19.29814,
+          "O2 to Stack": 0.535434
+        }
+      },
+      "SMRCCS": {
+        "prod_min": 0.001,
+        "prod_max": 100000000,
+        "capex": 0.0001,
+        "fopex": 0.001,
+        "vopex": 1.1,
+        "basis": "kg/hr",
+        "conversion": {
+          "Power": -0.00139,
+          "N2 from Air": -22.2315,
+          "O2 from air": -6.811924,
+          "H2O from air": -0.183055,
+          "CO2 from air": -0.013551,
+          "CO2 to Stack": -9.3713,
+          "H2O vented from the process": 3.826767,
+          "CO2 Captured": 8.903,
+          "CO2 Vented from the process": 0.46856,
+          "H2O to Stack": 0.558114,
+          "N2 to Stack": 22.32218,
+          "O2 to Stack": 0.6203032
+        }
+      },
+      "WF": {
+        "prod_min": 30,
+        "prod_max": 30,
+        "capex": 0,
+        "fopex": 0,
+        "vopex": 0,
+        "basis": "MW",
+        "conversion": {
+          "Wind": -1,
+          "Power": 1
+        }
+      }
+    }
+  },
+  "hourly": {
+    "resources": {
+      "CO2 Blowdown": {
+        "price": 0,
+        "gwp": 1,
+        "cons_max": 0,
+        "sell": false,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "CO2 Captured": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": true,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "CO2 Vented from the process": {
+        "price": 0,
+        "gwp": 1,
+        "cons_max": 0,
+        "sell": true,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "CO2 from air": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 100000000,
+        "sell": false,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "CO2 to Stack": {
+        "price": 0,
+        "gwp": 1,
+        "cons_max": 0,
+        "sell": true,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "GridPower": {
+        "price": 117.36,
+        "gwp": 403.745161,
+        "cons_max": 100000000,
+        "sell": false,
+        "demand": false,
+        "basis": "MW"
+      },
+      "H2O Fresh": {
+        "price": 0.002,
+        "gwp": 0,
+        "cons_max": 100000000,
+        "sell": false,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "H2O Vent from ASU": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": true,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "H2O from air": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 100000000,
+        "sell": false,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "H2O in Blowdown": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": true,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "H2O to Stack": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": true,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "H2O vented from the process": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": true,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "N2 Desorped": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": false,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "N2 from Air": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 100000000,
+        "sell": false,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "N2 in Blowdown": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": false,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "N2 in Stack": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": false,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "N2 in product stream": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": false,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "N2 to Stack": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": true,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "N2 vented from the process": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": true,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "Natural Gas": {
+        "price": 0.145251397,
+        "gwp": 0.660979,
+        "cons_max": 100000000,
+        "sell": false,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "O2 from air": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 100000000,
+        "sell": false,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "O2 to Stack": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": true,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "O2 vented from the process": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": true,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "O2 vented out of ASU": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": false,
+        "demand": false,
+        "basis": "kg/hr"
+      },
+      "Power": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": false,
+        "demand": false,
+        "basis": "MW"
+      },
+      "Pure Hydrogen": {
+        "price": 0,
+        "gwp": 0,
+        "cons_max": 0,
+        "sell": true,
+        "demand": true,
+        "basis": "kg/hr"
+      },
+      "Solar": {
+        "price": 52.69,
+        "gwp": 0,
+        "cons_max": 100000000,
+        "sell": false,
+        "demand": false,
+        "basis": "MW"
+      },
+      "Wind": {
+        "price": 60.11,
+        "gwp": 0,
+        "cons_max": 100000000,
+        "sell": false,
+        "demand": false,
+        "basis": "MW"
+      }
+    },
+    "processes": {
+      "ATR_CCS_OC": {
+        "prod_min": 0.001,
+        "prod_max": 100000000,
+        "capex": 0.0001,
+        "fopex": 0.001,
+        "vopex": 2.7,
+        "basis": "kg/hr",
+        "conversion": {
+          "Power": -0.0059130434,
+          "Natural Gas": -3.584338787,
+          "CO2 from air": -0.010770164,
+          "CO2 Blowdown": 0.11601384,
+          "CO2 Captured": 9.192057517,
+          "N2 from Air": -17.67297545,
+          "N2 vented from the process": 16.7175342,
+          "N2 in Blowdown": 0.000797082,
+          "N2 Desorped": 0.131330546,
+          "N2 in product stream": 0.002780318,
+          "H2O from air": -0.145487576,
+          "H2O Fresh": -5.377267146,
+          "H2O Vent from ASU": 0.003250534,
+          "H2O in Blowdown": 3.598489736,
+          "O2 from air": -6.758549377,
+          "O2 vented from the process": 0.10392561,
+          "Pure Hydrogen": 1
+        }
+      },
+      "ATR_CCS_R": {
+        "prod_min": 0.001,
+        "prod_max": 100000000,
+        "capex": 0.0001,
+        "fopex": 0.001,
+        "vopex": 2.3,
+        "basis": "kg/hr",
+        "conversion": {
+          "Power": -0.00175403726,
+          "Natural Gas": -3.2080287,
+          "H2O Fresh": -4.8123228,
+          "H2O from air": -0.1041653,
+          "H2O Vent from ASU": 0.0019387,
+          "H2O in Blowdown": 1.7351222,
+          "H2O vented from the process": 0.5220523,
+          "N2 from Air": -12.653394,
+          "N2 vented from the process": 9.970844643,
+          "N2 in product stream": 0.002780318,
+          "N2 in Stack": 2.182324573,
+          "N2 Desorped": 0.023329689,
+          "O2 from air": -3.87607534,
+          "O2 vented out of ASU": 0.061984387,
+          "O2 vented from the process": 0.0647028,
+          "CO2 from air": -0.007711159,
+          "CO2 Vented from the process": 0.457276602,
+          "CO2 Captured": 7.733322317,
+          "Pure Hydrogen": 1
+        }
+      },
+      "ATR_CCS_R_OC": {
+        "prod_min": 0.001,
+        "prod_max": 100000000,
+        "capex": 0.0001,
+        "fopex": 0.001,
+        "vopex": 3,
+        "basis": "kg/hr",
+        "conversion": {
+          "Power": -0.00203229813,
+          "Natural Gas": -3.208028688,
+          "CO2 from air": -0.007656042,
+          "CO2 Blowdown": 0.671400596,
+          "CO2 Captured": 8.152141983,
+          "N2 from Air": -12.56295099,
+          "N2 vented from the process": 11.88406435,
+          "N2 in Blowdown": 0.008434949,
+          "N2 Desorped": 0.102417105,
+          "N2 in product stream": 0.002780318,
+          "H2O Fresh": -4.812322829,
+          "H2O from air": -0.103420802,
+          "H2O Vent from ASU": 0.002310721,
+          "H2O in Blowdown": 0.004504513,
+          "O2 from air": -4.804359335,
+          "O2 vented from the process": 0.073878039,
+          "Pure Hydrogen": 1
+        }
+      },
+      "Grid": {
+        "prod_min": 0.001,
+        "prod_max": 100000000,
+        "capex": 0,
+        "fopex": 0,
+        "vopex": 0,
+        "basis": "MW",
+        "conversion": {
+          "GridPower": -1,
+          "Power": 1
+        }
+      },
+      "PEM": {
+        "prod_min": 0.001,
+        "prod_max": 0.001,
+        "capex": 0.0001,
+        "fopex": 0.001,
+        "vopex": 4.668,
+        "basis": "kg/hr",
+        "conversion": {
+          "Power": -0.064,
+          "H2O Fresh": -9.5,
+          "Pure Hydrogen": 1
+        }
+      },
+      "PV": {
+        "prod_min": 10,
+        "prod_max": 10,
+        "capex": 0,
+        "fopex": 0,
+        "vopex": 0,
+        "basis": "MW",
+        "conversion": {
+          "Solar": -1,
+          "Power": 1
+        }
+      },
+      "SMR": {
+        "prod_min": 0.001,
+        "prod_max": 100000000,
+        "capex": 0.0001,
+        "fopex": 0.001,
+        "vopex": 1.2,
+        "basis": "kg/hr",
+        "conversion": {
+          "Power": -0.00065,
+          "Natural Gas": -3.535189,
+          "H2O Fresh": -16.78877421,
+          "N2 from Air": -19.2134,
+          "O2 from air": -5.88716,
+          "H2O from air": -0.1582,
+          "CO2 from air": -0.01171,
+          "Pure Hydrogen": 1,
+          "CO2 to Stack": 9.3713,
+          "H2O to Stack": 3.94959,
+          "N2 to Stack": 19.29814,
+          "O2 to Stack": 0.535434
+        }
+      },
+      "SMRCCS": {
+        "prod_min": 0.001,
+        "prod_max": 100000000,
+        "capex": 0.0001,
+        "fopex": 0.001,
+        "vopex": 1.1,
+        "basis": "kg/hr",
+        "conversion": {
+          "Power": -0.00139,
+          "N2 from Air": -22.2315,
+          "O2 from air": -6.811924,
+          "H2O from air": -0.183055,
+          "CO2 from air": -0.013551,
+          "CO2 to Stack": -9.3713,
+          "H2O vented from the process": 3.826767,
+          "CO2 Captured": 8.903,
+          "CO2 Vented from the process": 0.46856,
+          "H2O to Stack": 0.558114,
+          "N2 to Stack": 22.32218,
+          "O2 to Stack": 0.6203032
+        }
+      },
+      "WF": {
+        "prod_min": 30,
+        "prod_max": 30,
+        "capex": 0,
+        "fopex": 0,
+        "vopex": 0,
+        "basis": "MW",
+        "conversion": {
+          "Wind": -1,
+          "Power": 1
+        }
+      }
+    }
+  }
+}
