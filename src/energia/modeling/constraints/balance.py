@@ -7,6 +7,8 @@ from functools import cached_property
 from operator import is_
 from typing import TYPE_CHECKING, Self
 
+from gana import V
+
 from ..._core._hash import _Hash
 from ...components.operations.storage import Stored
 from ...utils.decorators import timer
@@ -14,7 +16,6 @@ from ...utils.decorators import timer
 logger = logging.getLogger("energia")
 
 if TYPE_CHECKING:
-    from gana import V
     from gana.sets.constraint import C
     from gana.sets.function import F
 
@@ -126,9 +127,12 @@ class Balance(_Hash):
         :returns: Domain if constraint is created, else False
         :rtype: Domain | bool
         """
-        cons_grb = (
-            self.updated_part == 0 if self.aspect.ispos else -self.updated_part == 0
-        )
+        part = self.updated_part
+        # Give the constraint factory an affine expression so a zero balance
+        # retains Gana's compact batch instead of expanding every scalar row.
+        if isinstance(part, V):
+            part = part.make_function()
+        cons_grb = part == 0 if self.aspect.ispos else -part == 0
 
         if cons_grb is True:
             # this catches the case where 0 is returned by fresh_part

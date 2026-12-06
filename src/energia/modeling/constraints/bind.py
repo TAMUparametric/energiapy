@@ -6,6 +6,7 @@ import logging
 from functools import cached_property
 from typing import TYPE_CHECKING
 
+from gana import P as Param
 from gana import T, V
 from gana.sets.function import F
 
@@ -16,7 +17,6 @@ logger = logging.getLogger("energia")
 
 
 if TYPE_CHECKING:
-    from gana import P as Param
     from gana.sets.constraint import C
 
     from ..._core._component import _Component
@@ -434,9 +434,25 @@ class Bind:
 
     @property
     def P(self):
-        """Gets the parameter set."""
-        if isinstance(self.cons.two, F):
-            return self.cons.two.one
-        if isinstance(self.cons.two, V):
+        """Read declaration metadata without expanding the registered constraint."""
+        rhs = self.rhs
+        if self.geq and isinstance(rhs, (F, Param, T)):
+            # A symbolic lower bound has the sample V on the second side.
             return 1.0
-        return self.cons.two
+        if isinstance(rhs, F):
+            return rhs.one
+        if isinstance(rhs, V) or (isinstance(rhs, (int, float)) and rhs == 0):
+            return 1.0
+        return self._parameter_set(rhs)
+
+    def _parameter_set(self, rhs):
+        """Mirror numeric operand coercion without traversing constraint rows."""
+        # Mirror Gana's numeric coercion while leaving the constraint's native
+        # rows untouched. A scalar zero retains the existing identity metadata.
+        if isinstance(rhs, (int, float, tuple)):
+            parameter = T if isinstance(rhs, tuple) else Param
+            index = () if self.geq else self.lhs.index
+            return parameter(*index, _=rhs)
+        if isinstance(rhs, list):
+            return T(_=rhs) if isinstance(rhs[0], tuple) else Param(_=rhs)
+        return rhs
