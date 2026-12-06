@@ -50,6 +50,14 @@ example ``dispatch_plot.save("dispatch.pdf", profile="print", fig_size=(7.2, 5.4
 in the Houston notebook. See :doc:`../../tutorials/additional_features/manuscript_plotting`
 for the shared plotting and export interface.
 
+Hydrogen case studies
+---------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   scope_three_emissions
+
 Supply chains and energy system design
 --------------------------------------
 
