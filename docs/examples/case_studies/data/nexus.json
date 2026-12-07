@@ -1,0 +1,2039 @@
+{
+  "source_commit": "6e1ff2ff8d69f24e4bcb0155acf4ae95d8af46a3",
+  "backend_commit": "ab333e3eca4ce42f615a0f862152630bc5e1ba15",
+  "workbook_git_blob": "1933a53e9f0b1d33c3e40e309bd223169ca1ba81",
+  "workbook_sha256": "ae95bcd32aba16360c47023c2d3e7a808de91aecfa2176263f3918dcf1bee253",
+  "variants": {
+    "materials": {
+      "source_notebook": "Part 1. Energy-Material Nexus (optimization with materials).ipynb",
+      "annualization": 1,
+      "demand_resource": "EV",
+      "annual_demand": 1300000,
+      "resources": {
+        "C4 fraction": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": true,
+          "basis": "tons"
+        },
+        "CO2": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "CO2_Stack": {
+          "price": 0,
+          "gwp": 1000,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": true,
+          "basis": "tons"
+        },
+        "CO2_Vent": {
+          "price": 0,
+          "gwp": 1000,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": true,
+          "basis": "tons"
+        },
+        "Cooling water": {
+          "price": 0.001,
+          "gwp": 0,
+          "cons_max": 10000000000,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "EV": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": true,
+          "basis": "unit"
+        },
+        "Electric charging station": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "unit"
+        },
+        "Ethylene": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "H2O": {
+          "price": 1.8494,
+          "gwp": 0,
+          "cons_max": 10000000000,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "HDPE_CM": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "HDPE_E": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "HDPE_IM": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "High density polyethylene": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "Hydrogen": {
+          "price": 6700,
+          "gwp": 2500,
+          "cons_max": 10000000000,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "LPG": {
+          "price": 0,
+          "gwp": 937,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": true,
+          "basis": "tons"
+        },
+        "LiIPower": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 10000000,
+          "sell": false,
+          "basis": "MW"
+        },
+        "Natural Gas": {
+          "price": 128.81,
+          "gwp": 1249.181,
+          "cons_max": 10000000,
+          "store_max": 0,
+          "sell": false,
+          "basis": "ton"
+        },
+        "Oil": {
+          "price": 572.166,
+          "gwp": 1558.187,
+          "cons_max": 10000000,
+          "store_max": 0,
+          "sell": false,
+          "basis": "ton"
+        },
+        "Oxygen": {
+          "price": 230,
+          "gwp": 183.1,
+          "cons_max": 10000000000,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "Power": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "MW"
+        },
+        "Propylene": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": true,
+          "basis": "tons"
+        },
+        "Solar": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 10000000,
+          "store_max": 0,
+          "sell": false,
+          "basis": "MW"
+        },
+        "Steam": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 10000000,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "Wind": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 10000000,
+          "store_max": 0,
+          "sell": false,
+          "basis": "MW"
+        }
+      },
+      "materials": {
+        "Dummy": {
+          "gwp": 0,
+          "basis": "unit"
+        },
+        "LiB": {
+          "gwp": 2800,
+          "basis": "kg CO2 eq./ton"
+        },
+        "LiR": {
+          "gwp": 9600,
+          "basis": "kg CO2 eq./ton"
+        },
+        "aluminium": {
+          "gwp": 16707.0,
+          "basis": "kg CO2 eq./ton"
+        },
+        "cast iron": {
+          "gwp": 1759.710573,
+          "basis": "kg CO2 eq./ton"
+        },
+        "concrete": {
+          "gwp": 120.0378,
+          "basis": "kg CO2 eq./ton"
+        },
+        "copper": {
+          "gwp": 8660.4,
+          "basis": "kg CO2 eq./ton"
+        },
+        "epoxy resin": {
+          "gwp": 5508.8,
+          "basis": "kg CO2 eq./ton"
+        },
+        "glass": {
+          "gwp": 1118.5,
+          "basis": "kg CO2 eq./ton"
+        },
+        "glass fiber": {
+          "gwp": 4041,
+          "basis": "kg CO2 eq./ton"
+        },
+        "silicon": {
+          "gwp": 122239.1,
+          "basis": "kg CO2 eq./ton"
+        },
+        "steel": {
+          "gwp": 2121.152427,
+          "basis": "kg CO2 eq./ton"
+        }
+      },
+      "processes": {
+        "CCUS": {
+          "conversion": {
+            "B": {
+              "Power": -0.193,
+              "H2O": -4.048,
+              "CO2": 1,
+              "CO2_Vent": -1.1,
+              "CO2_Stack": 0.1
+            }
+          },
+          "materials": {
+            "B": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "B": 6286710
+          },
+          "fopex": {
+            "B": 555900
+          },
+          "vopex": {
+            "B": 7.68
+          },
+          "prod_min": 0.0001,
+          "prod_max": 40,
+          "basis": "unit",
+          "profile": null
+        },
+        "Compression molding": {
+          "conversion": {
+            "HDPE CM": {
+              "Power": -0.42,
+              "High density polyethylene": -1,
+              "HDPE_CM": 1,
+              "CO2_Vent": 0.5949
+            }
+          },
+          "materials": {
+            "HDPE CM": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "HDPE CM": 0
+          },
+          "fopex": {
+            "HDPE CM": 0
+          },
+          "vopex": {
+            "HDPE CM": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 10,
+          "basis": "unit",
+          "profile": null
+        },
+        "EV_prod": {
+          "conversion": {
+            "F": {
+              "Electric charging station": -0.028433323855558714,
+              "HDPE_CM": -0.0437664,
+              "HDPE_E": -0.0166944,
+              "HDPE_IM": -0.1200192,
+              "EV": 1,
+              "CO2_Vent": 0
+            }
+          },
+          "materials": {
+            "F": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "F": 0
+          },
+          "fopex": {
+            "F": 0
+          },
+          "vopex": {
+            "F": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000,
+          "basis": "car",
+          "profile": null
+        },
+        "Electric Charging station": {
+          "conversion": {
+            "I": {
+              "High density polyethylene": -0.029,
+              "Electric charging station": 1
+            }
+          },
+          "materials": {
+            "I": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "I": 0
+          },
+          "fopex": {
+            "I": 0
+          },
+          "vopex": {
+            "I": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 10000000,
+          "basis": "stations/EV",
+          "profile": null
+        },
+        "Extrusion": {
+          "conversion": {
+            "HDPE E": {
+              "Power": -0.54,
+              "High density polyethylene": -1.002,
+              "HDPE_E": 1,
+              "CO2_Vent": 0.18159999999999998
+            }
+          },
+          "materials": {
+            "HDPE E": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "HDPE E": 0
+          },
+          "fopex": {
+            "HDPE E": 0
+          },
+          "vopex": {
+            "HDPE E": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 10,
+          "basis": "unit",
+          "profile": null
+        },
+        "HDPE BAU": {
+          "conversion": {
+            "HDPE BAU": {
+              "Power": -0.32,
+              "Natural Gas": -0.8581,
+              "Oil": -0.1756,
+              "High density polyethylene": 1,
+              "CO2_Vent": 0.457
+            }
+          },
+          "materials": {
+            "HDPE BAU": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "HDPE BAU": 12260000
+          },
+          "fopex": {
+            "HDPE BAU": 2201.85
+          },
+          "vopex": {
+            "HDPE BAU": 0
+          },
+          "prod_min": 0.01,
+          "prod_max": 40,
+          "basis": "unit",
+          "profile": null
+        },
+        "HDPE CO2": {
+          "conversion": {
+            "HDPE CO2": {
+              "Ethylene": -1.027,
+              "Power": -0.7,
+              "H2O": -2.3,
+              "High density polyethylene": 1,
+              "CO2_Vent": 0.2189464000000002
+            }
+          },
+          "materials": {
+            "HDPE CO2": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "HDPE CO2": 0
+          },
+          "fopex": {
+            "HDPE CO2": 0
+          },
+          "vopex": {
+            "HDPE CO2": 0
+          },
+          "prod_min": 0.01,
+          "prod_max": 10,
+          "basis": "unit",
+          "profile": null
+        },
+        "Injection molding": {
+          "conversion": {
+            "HDPE IM": {
+              "Power": -2.1,
+              "High density polyethylene": -1.139,
+              "HDPE_IM": 1,
+              "CO2_Vent": 0.8773
+            }
+          },
+          "materials": {
+            "HDPE IM": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "HDPE IM": 0
+          },
+          "fopex": {
+            "HDPE IM": 0
+          },
+          "vopex": {
+            "HDPE IM": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 30,
+          "basis": "unit",
+          "profile": null
+        },
+        "LiI": {
+          "conversion": {
+            "Brine": {
+              "Power": -1,
+              "LiIPower": 1
+            },
+            "Rock": {
+              "Power": -1,
+              "LiIPower": 1
+            }
+          },
+          "materials": {
+            "Brine": {
+              "LiB": 0.137,
+              "copper": 0.6497,
+              "steel": 1.165
+            },
+            "Rock": {
+              "LiR": 0.137,
+              "copper": 0.6497,
+              "steel": 1.165
+            }
+          },
+          "capex": {
+            "Brine": 1938204,
+            "Rock": 1938204
+          },
+          "fopex": {
+            "Brine": 44247,
+            "Rock": 44247
+          },
+          "vopex": {
+            "Brine": 0,
+            "Rock": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000,
+          "basis": "MW",
+          "profile": null
+        },
+        "LiI_d": {
+          "conversion": {
+            "A": {
+              "Power": 0.8,
+              "LiIPower": -1
+            }
+          },
+          "materials": {
+            "A": {
+              "Dummy": 0.0
+            }
+          },
+          "capex": {
+            "A": 0
+          },
+          "fopex": {
+            "A": 0
+          },
+          "vopex": {
+            "A": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000,
+          "basis": "MW",
+          "profile": null
+        },
+        "PV": {
+          "conversion": {
+            "Mo": {
+              "Solar": -5,
+              "Power": 1
+            },
+            "Po": {
+              "Solar": -6.67,
+              "Power": 1
+            }
+          },
+          "materials": {
+            "Mo": {
+              "glass": 70.0,
+              "steel": 56.0,
+              "concrete": 48.0,
+              "aluminium": 19.0,
+              "silicon": 7.0,
+              "copper": 7.0
+            },
+            "Po": {
+              "glass": 70.0,
+              "steel": 56.0,
+              "concrete": 48.0,
+              "aluminium": 19.0,
+              "silicon": 7.0,
+              "copper": 7.0
+            }
+          },
+          "capex": {
+            "Mo": 1289507,
+            "Po": 1289507
+          },
+          "fopex": {
+            "Mo": 20988,
+            "Po": 20988
+          },
+          "vopex": {
+            "Mo": 0,
+            "Po": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000,
+          "basis": "MW",
+          "profile": "solar"
+        },
+        "RMTO": {
+          "conversion": {
+            "RMTO": {
+              "Power": -3.8398,
+              "Steam": -10.4,
+              "Cooling water": -2038.8,
+              "CO2": -8.6,
+              "Oxygen": -0.06,
+              "Hydrogen": -1.2,
+              "Ethylene": 1,
+              "Propylene": 1,
+              "C4 fraction": 0.4,
+              "LPG": 0.2,
+              "CO2_Vent": 0.3845
+            }
+          },
+          "materials": {
+            "RMTO": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "RMTO": 13099065.42
+          },
+          "fopex": {
+            "RMTO": 14237.2
+          },
+          "vopex": {
+            "RMTO": 3271.03
+          },
+          "prod_min": 0.01,
+          "prod_max": 10,
+          "basis": "unit",
+          "profile": null
+        },
+        "ROCM": {
+          "conversion": {
+            "ROCM": {
+              "Power": -4.376,
+              "Steam": -11.7,
+              "Cooling water": -118.2,
+              "CO2": -7.2,
+              "Oxygen": -4.6,
+              "Hydrogen": -1.3,
+              "Ethylene": 1,
+              "CO2_Vent": 0.2042
+            }
+          },
+          "materials": {
+            "ROCM": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "ROCM": 11389759.67
+          },
+          "fopex": {
+            "ROCM": 14237.2
+          },
+          "vopex": {
+            "ROCM": 1635
+          },
+          "prod_min": 0.01,
+          "prod_max": 10,
+          "basis": "unit",
+          "profile": null
+        },
+        "WF": {
+          "conversion": {
+            "WF_L": {
+              "Wind": -2.857,
+              "Power": 1
+            },
+            "WF_O": {
+              "Wind": -2.3255,
+              "Power": 1
+            }
+          },
+          "materials": {
+            "WF_L": {
+              "steel": 109.9,
+              "cast iron": 8.805,
+              "concrete": 398.7,
+              "epoxy resin": 5.0,
+              "glass fiber": 12.2
+            },
+            "WF_O": {
+              "steel": 249.605,
+              "cast iron": 8.7,
+              "concrete": 12.4,
+              "epoxy resin": 5.0,
+              "glass fiber": 12.2
+            }
+          },
+          "capex": {
+            "WF_L": 1292000,
+            "WF_O": 3192734
+          },
+          "fopex": {
+            "WF_L": 29200,
+            "WF_O": 101498
+          },
+          "vopex": {
+            "WF_L": 0,
+            "WF_O": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000,
+          "basis": "MW",
+          "profile": "wind"
+        }
+      }
+    },
+    "without_materials": {
+      "source_notebook": "Part 1. Energy-Material Nexus (optimization without materials).ipynb",
+      "annualization": 1,
+      "demand_resource": "EV",
+      "annual_demand": 1300000,
+      "resources": {
+        "C4 fraction": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": true,
+          "basis": "tons"
+        },
+        "CO2": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "CO2_Stack": {
+          "price": 0,
+          "gwp": 1000,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": true,
+          "basis": "tons"
+        },
+        "CO2_Vent": {
+          "price": 0,
+          "gwp": 1000,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": true,
+          "basis": "tons"
+        },
+        "Cooling water": {
+          "price": 0.001,
+          "gwp": 0,
+          "cons_max": 10000000000,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "EV": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": true,
+          "basis": "unit"
+        },
+        "Electric charging station": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "unit"
+        },
+        "Ethylene": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "H2O": {
+          "price": 1.8494,
+          "gwp": 0,
+          "cons_max": 10000000000,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "HDPE_CM": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "HDPE_E": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "HDPE_IM": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "High density polyethylene": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "Hydrogen": {
+          "price": 6700,
+          "gwp": 2500,
+          "cons_max": 10000000000,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "LPG": {
+          "price": 0,
+          "gwp": 937,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": true,
+          "basis": "tons"
+        },
+        "LiIPower": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 10000000,
+          "sell": false,
+          "basis": "MW"
+        },
+        "Natural Gas": {
+          "price": 128.81,
+          "gwp": 1249.181,
+          "cons_max": 10000000,
+          "store_max": 0,
+          "sell": false,
+          "basis": "ton"
+        },
+        "Oil": {
+          "price": 572.166,
+          "gwp": 1558.187,
+          "cons_max": 10000000,
+          "store_max": 0,
+          "sell": false,
+          "basis": "ton"
+        },
+        "Oxygen": {
+          "price": 230,
+          "gwp": 183.1,
+          "cons_max": 10000000000,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "Power": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "MW"
+        },
+        "Propylene": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": true,
+          "basis": "tons"
+        },
+        "Solar": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 10000000,
+          "store_max": 0,
+          "sell": false,
+          "basis": "MW"
+        },
+        "Steam": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 10000000,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "Wind": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 10000000,
+          "store_max": 0,
+          "sell": false,
+          "basis": "MW"
+        }
+      },
+      "materials": {
+        "Dummy": {
+          "gwp": 0,
+          "basis": "unit"
+        }
+      },
+      "processes": {
+        "CCUS": {
+          "conversion": {
+            "B": {
+              "Power": -0.193,
+              "H2O": -4.048,
+              "CO2": 1,
+              "CO2_Vent": -1.1,
+              "CO2_Stack": 0.1
+            }
+          },
+          "materials": {
+            "B": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "B": 6286710
+          },
+          "fopex": {
+            "B": 555900
+          },
+          "vopex": {
+            "B": 7.68
+          },
+          "prod_min": 0.0001,
+          "prod_max": 40,
+          "basis": "unit",
+          "profile": null
+        },
+        "Compression molding": {
+          "conversion": {
+            "HDPE CM": {
+              "Power": -0.42,
+              "High density polyethylene": -1,
+              "HDPE_CM": 1,
+              "CO2_Vent": 0.5949
+            }
+          },
+          "materials": {
+            "HDPE CM": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "HDPE CM": 0
+          },
+          "fopex": {
+            "HDPE CM": 0
+          },
+          "vopex": {
+            "HDPE CM": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 10,
+          "basis": "unit",
+          "profile": null
+        },
+        "EV_prod": {
+          "conversion": {
+            "F": {
+              "Electric charging station": -0.028433323855558714,
+              "HDPE_CM": -0.0437664,
+              "HDPE_E": -0.0166944,
+              "HDPE_IM": -0.1200192,
+              "EV": 1,
+              "CO2_Vent": 0
+            }
+          },
+          "materials": {
+            "F": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "F": 0
+          },
+          "fopex": {
+            "F": 0
+          },
+          "vopex": {
+            "F": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000,
+          "basis": "car",
+          "profile": null
+        },
+        "Electric Charging station": {
+          "conversion": {
+            "I": {
+              "High density polyethylene": -0.029,
+              "Electric charging station": 1
+            }
+          },
+          "materials": {
+            "I": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "I": 0
+          },
+          "fopex": {
+            "I": 0
+          },
+          "vopex": {
+            "I": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 10000000,
+          "basis": "stations/EV",
+          "profile": null
+        },
+        "Extrusion": {
+          "conversion": {
+            "HDPE E": {
+              "Power": -0.54,
+              "High density polyethylene": -1.002,
+              "HDPE_E": 1,
+              "CO2_Vent": 0.18159999999999998
+            }
+          },
+          "materials": {
+            "HDPE E": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "HDPE E": 0
+          },
+          "fopex": {
+            "HDPE E": 0
+          },
+          "vopex": {
+            "HDPE E": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 10,
+          "basis": "unit",
+          "profile": null
+        },
+        "HDPE BAU": {
+          "conversion": {
+            "HDPE BAU": {
+              "Power": -0.32,
+              "Natural Gas": -0.8581,
+              "Oil": -0.1756,
+              "High density polyethylene": 1,
+              "CO2_Vent": 0.457
+            }
+          },
+          "materials": {
+            "HDPE BAU": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "HDPE BAU": 12260000
+          },
+          "fopex": {
+            "HDPE BAU": 2201.85
+          },
+          "vopex": {
+            "HDPE BAU": 0
+          },
+          "prod_min": 0.01,
+          "prod_max": 40,
+          "basis": "unit",
+          "profile": null
+        },
+        "HDPE CO2": {
+          "conversion": {
+            "HDPE CO2": {
+              "Ethylene": -1.027,
+              "Power": -0.7,
+              "H2O": -2.3,
+              "High density polyethylene": 1,
+              "CO2_Vent": 0.2189464000000002
+            }
+          },
+          "materials": {
+            "HDPE CO2": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "HDPE CO2": 0
+          },
+          "fopex": {
+            "HDPE CO2": 0
+          },
+          "vopex": {
+            "HDPE CO2": 0
+          },
+          "prod_min": 0.01,
+          "prod_max": 10,
+          "basis": "unit",
+          "profile": null
+        },
+        "Injection molding": {
+          "conversion": {
+            "HDPE IM": {
+              "Power": -2.1,
+              "High density polyethylene": -1.139,
+              "HDPE_IM": 1,
+              "CO2_Vent": 0.8773
+            }
+          },
+          "materials": {
+            "HDPE IM": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "HDPE IM": 0
+          },
+          "fopex": {
+            "HDPE IM": 0
+          },
+          "vopex": {
+            "HDPE IM": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 30,
+          "basis": "unit",
+          "profile": null
+        },
+        "LiI": {
+          "conversion": {
+            "Brine": {
+              "Power": -1,
+              "LiIPower": 1
+            },
+            "Rock": {
+              "Power": -1,
+              "LiIPower": 1
+            }
+          },
+          "materials": {
+            "Brine": {
+              "Dummy": 0.0
+            },
+            "Rock": {
+              "Dummy": 0.0
+            }
+          },
+          "capex": {
+            "Brine": 1938204,
+            "Rock": 1938204
+          },
+          "fopex": {
+            "Brine": 44247,
+            "Rock": 44247
+          },
+          "vopex": {
+            "Brine": 0,
+            "Rock": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000,
+          "basis": "MW",
+          "profile": null
+        },
+        "LiI_d": {
+          "conversion": {
+            "A": {
+              "Power": 0.8,
+              "LiIPower": -1
+            }
+          },
+          "materials": {
+            "A": {
+              "Dummy": 0.0
+            }
+          },
+          "capex": {
+            "A": 0
+          },
+          "fopex": {
+            "A": 0
+          },
+          "vopex": {
+            "A": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000,
+          "basis": "MW",
+          "profile": null
+        },
+        "PV": {
+          "conversion": {
+            "Mo": {
+              "Solar": -5,
+              "Power": 1
+            },
+            "Po": {
+              "Solar": -6.67,
+              "Power": 1
+            }
+          },
+          "materials": {
+            "Mo": {
+              "Dummy": 0.0
+            },
+            "Po": {
+              "Dummy": 0.0
+            }
+          },
+          "capex": {
+            "Mo": 1289507,
+            "Po": 1289507
+          },
+          "fopex": {
+            "Mo": 20988,
+            "Po": 20988
+          },
+          "vopex": {
+            "Mo": 0,
+            "Po": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000,
+          "basis": "MW",
+          "profile": "solar"
+        },
+        "RMTO": {
+          "conversion": {
+            "RMTO": {
+              "Power": -3.8398,
+              "Steam": -10.4,
+              "Cooling water": -2038.8,
+              "CO2": -8.6,
+              "Oxygen": -0.06,
+              "Hydrogen": -1.2,
+              "Ethylene": 1,
+              "Propylene": 1,
+              "C4 fraction": 0.4,
+              "LPG": 0.2,
+              "CO2_Vent": 0.3845
+            }
+          },
+          "materials": {
+            "RMTO": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "RMTO": 13099065.42
+          },
+          "fopex": {
+            "RMTO": 14237.2
+          },
+          "vopex": {
+            "RMTO": 3271.03
+          },
+          "prod_min": 0.01,
+          "prod_max": 10,
+          "basis": "unit",
+          "profile": null
+        },
+        "ROCM": {
+          "conversion": {
+            "ROCM": {
+              "Power": -4.376,
+              "Steam": -11.7,
+              "Cooling water": -118.2,
+              "CO2": -7.2,
+              "Oxygen": -4.6,
+              "Hydrogen": -1.3,
+              "Ethylene": 1,
+              "CO2_Vent": 0.2042
+            }
+          },
+          "materials": {
+            "ROCM": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "ROCM": 11389759.67
+          },
+          "fopex": {
+            "ROCM": 14237.2
+          },
+          "vopex": {
+            "ROCM": 1635
+          },
+          "prod_min": 0.01,
+          "prod_max": 10,
+          "basis": "unit",
+          "profile": null
+        },
+        "WF": {
+          "conversion": {
+            "WF_L": {
+              "Wind": -2.857,
+              "Power": 1
+            },
+            "WF_O": {
+              "Wind": -2.3255,
+              "Power": 1
+            }
+          },
+          "materials": {
+            "WF_L": {
+              "Dummy": 0.0
+            },
+            "WF_O": {
+              "Dummy": 0.0
+            }
+          },
+          "capex": {
+            "WF_L": 1292000,
+            "WF_O": 3192734
+          },
+          "fopex": {
+            "WF_L": 29200,
+            "WF_O": 101498
+          },
+          "vopex": {
+            "WF_L": 0,
+            "WF_O": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000,
+          "basis": "MW",
+          "profile": "wind"
+        }
+      }
+    },
+    "mobility": {
+      "source_notebook": "Part 2. Energy-Material-Mobility Nexus.ipynb",
+      "annualization": 1,
+      "demand_resource": "Miles",
+      "annual_demand": 445998896728,
+      "resources": {
+        "Battery": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "CO2_Vent": {
+          "price": 0,
+          "gwp": 1000,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": true,
+          "basis": "tons"
+        },
+        "EV": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "unit"
+        },
+        "Electric charging station": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "unit"
+        },
+        "Gasoline": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "HDPE_CM": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "HDPE_E": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "HDPE_IM": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "High density polyethylene": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "ICE": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "unit"
+        },
+        "LiIPower": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 1000000000,
+          "sell": false,
+          "basis": "MW"
+        },
+        "Miles": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": true,
+          "basis": "unit"
+        },
+        "NMC": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "tons"
+        },
+        "Natural Gas": {
+          "price": 128.81,
+          "gwp": 1249.181,
+          "cons_max": 1000000000,
+          "store_max": 0,
+          "sell": false,
+          "basis": "ton"
+        },
+        "Oil": {
+          "price": 572.166,
+          "gwp": 1558.187,
+          "cons_max": 7162.3,
+          "store_max": 0,
+          "sell": false,
+          "basis": "ton"
+        },
+        "Power": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 0,
+          "store_max": 0,
+          "sell": false,
+          "basis": "MW"
+        },
+        "Solar": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 1000000000,
+          "store_max": 0,
+          "sell": false,
+          "basis": "MW"
+        },
+        "Wind": {
+          "price": 0,
+          "gwp": 0,
+          "cons_max": 1000000000,
+          "store_max": 0,
+          "sell": false,
+          "basis": "MW"
+        }
+      },
+      "materials": {
+        "Dummy": {
+          "gwp": 0,
+          "basis": "unit"
+        },
+        "LiB": {
+          "gwp": 2800,
+          "basis": "kg CO2 eq./ton"
+        },
+        "LiR": {
+          "gwp": 9600,
+          "basis": "kg CO2 eq./ton"
+        },
+        "aluminium": {
+          "gwp": 16707.0,
+          "basis": "kg CO2 eq./ton"
+        },
+        "cast iron": {
+          "gwp": 1759.710573,
+          "basis": "kg CO2 eq./ton"
+        },
+        "concrete": {
+          "gwp": 120.0378,
+          "basis": "kg CO2 eq./ton"
+        },
+        "copper": {
+          "gwp": 8660.4,
+          "basis": "kg CO2 eq./ton"
+        },
+        "epoxy resin": {
+          "gwp": 5508.8,
+          "basis": "kg CO2 eq./ton"
+        },
+        "glass": {
+          "gwp": 1118.5,
+          "basis": "kg CO2 eq./ton"
+        },
+        "glass fiber": {
+          "gwp": 4041,
+          "basis": "kg CO2 eq./ton"
+        },
+        "silicon": {
+          "gwp": 122239.1,
+          "basis": "kg CO2 eq./ton"
+        },
+        "steel": {
+          "gwp": 2121.152427,
+          "basis": "kg CO2 eq./ton"
+        }
+      },
+      "processes": {
+        "Battery production": {
+          "conversion": {
+            "Battery production": {
+              "Power": -0.293,
+              "NMC": -0.2504,
+              "Battery": 1
+            }
+          },
+          "materials": {
+            "Battery production": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "Battery production": 0
+          },
+          "fopex": {
+            "Battery production": 0
+          },
+          "vopex": {
+            "Battery production": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000000000,
+          "basis": "unit",
+          "profile": null
+        },
+        "Compression molding": {
+          "conversion": {
+            "HDPE CM": {
+              "Power": -0.42,
+              "High density polyethylene": -1,
+              "HDPE_CM": 1,
+              "CO2_Vent": 0.5949
+            }
+          },
+          "materials": {
+            "HDPE CM": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "HDPE CM": 0
+          },
+          "fopex": {
+            "HDPE CM": 0
+          },
+          "vopex": {
+            "HDPE CM": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000000000,
+          "basis": "unit",
+          "profile": null
+        },
+        "Driving1": {
+          "conversion": {
+            "G": {
+              "ICE": -4.122606311710263e-06,
+              "Gasoline": -0.03333127203017748,
+              "Miles": 1
+            }
+          },
+          "materials": {
+            "G": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "G": 0
+          },
+          "fopex": {
+            "G": 0
+          },
+          "vopex": {
+            "G": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000000000,
+          "basis": "miles/year",
+          "profile": null
+        },
+        "Driving2": {
+          "conversion": {
+            "H": {
+              "EV": -4.122606311710263e-06,
+              "Power": -0.00034629893018366207,
+              "Miles": 1
+            }
+          },
+          "materials": {
+            "H": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "H": 0
+          },
+          "fopex": {
+            "H": 0
+          },
+          "vopex": {
+            "H": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000000000,
+          "basis": "miles/year",
+          "profile": null
+        },
+        "EV_prod": {
+          "conversion": {
+            "F": {
+              "Electric charging station": -0.028433323855558714,
+              "HDPE_CM": -0.0437664,
+              "HDPE_E": -0.0166944,
+              "HDPE_IM": -0.1200192,
+              "Battery": -0.7711,
+              "EV": 1,
+              "CO2_Vent": 3.3
+            }
+          },
+          "materials": {
+            "F": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "F": 0
+          },
+          "fopex": {
+            "F": 0
+          },
+          "vopex": {
+            "F": 31895
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000000000,
+          "basis": "car",
+          "profile": null
+        },
+        "Electric Charging station": {
+          "conversion": {
+            "I": {
+              "High density polyethylene": -0.029,
+              "Electric charging station": 1
+            }
+          },
+          "materials": {
+            "I": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "I": 0
+          },
+          "fopex": {
+            "I": 0
+          },
+          "vopex": {
+            "I": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000000000,
+          "basis": "stations/EV",
+          "profile": null
+        },
+        "Extrusion": {
+          "conversion": {
+            "HDPE E": {
+              "Power": -0.54,
+              "High density polyethylene": -1.002,
+              "HDPE_E": 1,
+              "CO2_Vent": 0.18159999999999998
+            }
+          },
+          "materials": {
+            "HDPE E": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "HDPE E": 0
+          },
+          "fopex": {
+            "HDPE E": 0
+          },
+          "vopex": {
+            "HDPE E": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000000000,
+          "basis": "unit",
+          "profile": null
+        },
+        "Gasoline production": {
+          "conversion": {
+            "D": {
+              "Oil": -0.00556,
+              "Gasoline": 1
+            }
+          },
+          "materials": {
+            "D": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "D": 0
+          },
+          "fopex": {
+            "D": 0
+          },
+          "vopex": {
+            "D": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000000000,
+          "basis": "gallons",
+          "profile": null
+        },
+        "HDPE BAU": {
+          "conversion": {
+            "HDPE BAU": {
+              "Power": -0.32,
+              "Natural Gas": -0.8581,
+              "Oil": -0.1756,
+              "High density polyethylene": 1,
+              "CO2_Vent": 0.457
+            }
+          },
+          "materials": {
+            "HDPE BAU": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "HDPE BAU": 12260000
+          },
+          "fopex": {
+            "HDPE BAU": 2201.85
+          },
+          "vopex": {
+            "HDPE BAU": 0
+          },
+          "prod_min": 0.01,
+          "prod_max": 1000000000,
+          "basis": "unit",
+          "profile": null
+        },
+        "ICE_prod": {
+          "conversion": {
+            "E": {
+              "HDPE_CM": -0.0437664,
+              "HDPE_E": -0.0166944,
+              "HDPE_IM": -0.1200192,
+              "ICE": 1,
+              "CO2_Vent": 3.7
+            }
+          },
+          "materials": {
+            "E": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "E": 0
+          },
+          "fopex": {
+            "E": 0
+          },
+          "vopex": {
+            "E": 22627
+          },
+          "prod_min": 0,
+          "prod_max": 1000000000,
+          "basis": "car",
+          "profile": null
+        },
+        "Injection molding": {
+          "conversion": {
+            "HDPE IM": {
+              "Power": -2.1,
+              "High density polyethylene": -1.139,
+              "HDPE_IM": 1,
+              "CO2_Vent": 0.8773
+            }
+          },
+          "materials": {
+            "HDPE IM": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "HDPE IM": 0
+          },
+          "fopex": {
+            "HDPE IM": 0
+          },
+          "vopex": {
+            "HDPE IM": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000000000,
+          "basis": "unit",
+          "profile": null
+        },
+        "LiI": {
+          "conversion": {
+            "Brine": {
+              "Power": -1,
+              "LiIPower": 1
+            },
+            "Rock": {
+              "Power": -1,
+              "LiIPower": 1
+            }
+          },
+          "materials": {
+            "Brine": {
+              "LiB": 0.137,
+              "copper": 0.6497,
+              "steel": 1.165
+            },
+            "Rock": {
+              "LiR": 0.137,
+              "copper": 0.6497,
+              "steel": 1.165
+            }
+          },
+          "capex": {
+            "Brine": 1938204,
+            "Rock": 1938204
+          },
+          "fopex": {
+            "Brine": 44247,
+            "Rock": 44247
+          },
+          "vopex": {
+            "Brine": 0,
+            "Rock": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000000000,
+          "basis": "MW",
+          "profile": null
+        },
+        "LiI_d": {
+          "conversion": {
+            "A": {
+              "Power": 0.8,
+              "LiIPower": -1
+            }
+          },
+          "materials": {
+            "A": {
+              "Dummy": 0.0
+            }
+          },
+          "capex": {
+            "A": 0
+          },
+          "fopex": {
+            "A": 0
+          },
+          "vopex": {
+            "A": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000000000,
+          "basis": "MW",
+          "profile": null
+        },
+        "NMC production": {
+          "conversion": {
+            "NMC production": {
+              "Power": -43.055,
+              "NMC": 1,
+              "CO2_Vent": 11
+            }
+          },
+          "materials": {
+            "NMC production": {
+              "Dummy": 5.0
+            }
+          },
+          "capex": {
+            "NMC production": 0
+          },
+          "fopex": {
+            "NMC production": 0
+          },
+          "vopex": {
+            "NMC production": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000000000,
+          "basis": "unit",
+          "profile": null
+        },
+        "PV": {
+          "conversion": {
+            "Mo": {
+              "Solar": -5,
+              "Power": 1
+            },
+            "Po": {
+              "Solar": -6.67,
+              "Power": 1
+            }
+          },
+          "materials": {
+            "Mo": {
+              "glass": 70.0,
+              "steel": 56.0,
+              "concrete": 48.0,
+              "aluminium": 19.0,
+              "silicon": 7.0,
+              "copper": 7.0
+            },
+            "Po": {
+              "glass": 70.0,
+              "steel": 56.0,
+              "concrete": 48.0,
+              "aluminium": 19.0,
+              "silicon": 7.0,
+              "copper": 7.0
+            }
+          },
+          "capex": {
+            "Mo": 1289507,
+            "Po": 1289507
+          },
+          "fopex": {
+            "Mo": 20988,
+            "Po": 20988
+          },
+          "vopex": {
+            "Mo": 0,
+            "Po": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000000000,
+          "basis": "MW",
+          "profile": "solar"
+        },
+        "WF": {
+          "conversion": {
+            "WF_L": {
+              "Wind": -2.857,
+              "Power": 1
+            },
+            "WF_O": {
+              "Wind": -2.3255,
+              "Power": 1
+            }
+          },
+          "materials": {
+            "WF_L": {
+              "steel": 109.9,
+              "cast iron": 8.805,
+              "concrete": 398.7,
+              "epoxy resin": 5.0,
+              "glass fiber": 12.2
+            },
+            "WF_O": {
+              "steel": 249.605,
+              "cast iron": 8.7,
+              "concrete": 12.4,
+              "epoxy resin": 5.0,
+              "glass fiber": 12.2
+            }
+          },
+          "capex": {
+            "WF_L": 1292000,
+            "WF_O": 3192734
+          },
+          "fopex": {
+            "WF_L": 29200,
+            "WF_O": 101498
+          },
+          "vopex": {
+            "WF_L": 0,
+            "WF_O": 0
+          },
+          "prod_min": 0.0001,
+          "prod_max": 1000000000,
+          "basis": "MW",
+          "profile": "wind"
+        }
+      }
+    }
+  }
+}
