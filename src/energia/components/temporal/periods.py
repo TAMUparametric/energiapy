@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Self
 
 from gana import I as Idx
 
+from ..._core._periods import selected_axes
 from ..._core._x import _X
 from ...modeling.parameters.value import Value
 from ...utils.dictionary import NotFoundError, compare
@@ -141,14 +142,9 @@ class Periods(_X):
 
     @cached_property
     def I(self) -> Idx:  # noqa: E743, RUF100 -- public Gana index
-        """Index tuple."""
-        # given that temporal scale is an ordered set and not a self contained set
-        # any time periods will be a fraction of the horizon
-        if self.slice is not None:
-            return self.of.I[self.slice]
-
-        if self.n is not None:
-            return self.of.I[self.n]
+        """Return the time axes or a view of their existing members."""
+        if self.parent is not None:
+            return selected_axes(self)
 
         if coarser := self.coarser_periods:
             return (*coarser[0].I, self.i)
@@ -306,19 +302,24 @@ class Periods(_X):
         raise NotImplementedError
 
     def __getitem__(self, key: int | slice):
-        """Select an indexed period or a slice while retaining the parent scale."""
+        """
+        Select periods in chronological order across the horizon.
+
+        For example, ``m.thermal.operate(m.hours[0]) == 1`` binds the first
+        modeled hour. Negative indices count back from the end of the horizon.
+        """
         periods = Periods()
         periods.parent = self
         periods.of = self.of
         periods.model = self.model
+        periods.weight = self.weight
 
         if isinstance(key, slice):
             periods.slice = key
-            # record the range
-            start = key.start or 0
-            stop = key.stop or len(self)
-            # not set on the model
-            periods.name = rf"{self}[{start}: {stop}]"
+            start = "" if key.start is None else key.start
+            stop = "" if key.stop is None else key.stop
+            step = "" if key.step is None else f":{key.step}"
+            periods.name = f"{self}[{start}:{stop}{step}]"
         else:
             # single period
             periods.n = key

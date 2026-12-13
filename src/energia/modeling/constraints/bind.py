@@ -10,6 +10,7 @@ from gana import P as Param
 from gana import T, V
 from gana.sets.function import F
 
+from ..._core._periods import period_blocks, selected_positions
 from ...utils.decorators import timer
 from ...utils.math import normalize
 
@@ -96,17 +97,40 @@ class Bind:
                 self._write_w_modes()
             return
 
+        periods = self.domain.periods
+        if periods is not None and periods.parent is not None:
+            self._write_selection(periods)
+            return
         self.write()
 
-        # try:
-        #     self.write()
+    def _write_selection(self, periods):
+        """Split a bound only when its time coordinates require multiple Gana views."""
+        values = self.parameter
+        width = len(self.domain.modes) if self.domain.modes is not None else 1
+        size = len(selected_positions(periods)) * width
+        if isinstance(values, list) and len(values) != size:
+            message = f"Expected {size} values for {periods}, got {len(values)}"
+            raise ValueError(message)
 
-        # except TypeError:
-        #     # TODO: not yet implemented
-        #     # TODO: this is essentially mode of a mode
-        #     # TODO: modes will need to made tuple maybe
-        #     if any(isinstance(x, dict) for x in self._parameter):
-        #         self._write_w_modes_of_modes()
+        blocks = list(period_blocks(self.sample))
+        if len(blocks) == 1:
+            self.write()
+            return
+
+        if self._check_existing():
+            return
+        for block, sample in blocks:
+            coefficients = slice(block.start * width, block.stop * width)
+            child = Bind(
+                sample=sample,
+                parameter=values[coefficients] if isinstance(values, list) else values,
+                leq=self.leq,
+                geq=self.geq,
+                eq=self.eq,
+                parameter_name=self.parameter_name,
+            )
+            periods.constraints.add(child.cons_name)
+        self.model.scenario.update(self.sample, self.rel, values)
 
     @timer(logger, kind="bind")
     def write(self):
