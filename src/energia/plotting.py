@@ -11,13 +11,6 @@ from gana.plotting import ElementPlots, PlotMethods, Series, snapshot
 from .components.measure.unit import Unit
 
 
-def _period_root(periods):
-    """Retain the declared time scale behind an integer or slice selection."""
-    while periods is not None and periods.parent is not None:
-        periods = periods.parent
-    return periods
-
-
 def _matches(requested, registered):
     """Match explicit indices without substituting a hierarchy total."""
     for field in fields(requested):
@@ -28,7 +21,7 @@ def _matches(requested, registered):
         elif value is not None:
             actual = getattr(registered, field.name)
             if field.name == "periods":
-                value = _period_root(value)
+                value = value._scale
             if value is not actual:
                 return False
     return True
@@ -92,16 +85,6 @@ def _time_axis(domain):
     return positions, coordinates
 
 
-def _period_positions(periods, size):
-    """Apply nested slices to model-period positions, retaining their offsets."""
-    if periods is None or periods.parent is None:
-        return tuple(range(size))
-    positions = _period_positions(periods.parent, size)
-    if periods.slice is not None:
-        return positions[periods.slice]
-    return (positions[periods.n],)
-
-
 def _members(index):
     """A variable used as an index denotes the quantity, not its scalar rows."""
     return {id(index)} if isinstance(index, V) else {id(atom) for atom in index}
@@ -157,7 +140,8 @@ def records(source, *, n_sol=0):
     aspect, domain, requested = _resolve(source)
     time_axis = _time_axis(domain)
     periods = None if requested is None else requested.periods
-    selected = _period_positions(periods, len(time_axis[1]))
+    size = len(time_axis[1])
+    selected = range(size) if periods is None else periods._positions(size)
     groups = _rows(time_axis, _domain_values(aspect, domain, n_sol), selected)
     if not groups:
         message = "The selection contains no registered result coordinates"

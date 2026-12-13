@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import logging
 from functools import cached_property
-from math import ulp
+from itertools import groupby
+from math import prod, ulp
 from operator import is_
 from typing import TYPE_CHECKING, Self
 
@@ -139,16 +140,60 @@ class Periods(_X):
             coarser.insert(0, self.of)
         return coarser
 
+    @property
+    def _scale(self) -> Self:
+        """Return the declared scale behind a positional selection."""
+        return self if self.parent is None else self.parent._scale
+
+    def _positions(self, size: int) -> range:
+        """Apply Python indexing to the ordered periods across the whole horizon."""
+        if self.parent is None:
+            return range(size)
+        positions = self.parent._positions(size)
+        if self.slice is not None:
+            return positions[self.slice]
+        position = positions[self.n]
+        return range(position, position + 1)
+
+    @cached_property
+    def _selected(self) -> range:
+        """Validate the selection before registering any variables."""
+        positions = self._positions(prod(map(len, self._scale.I)))
+        if not positions:
+            message = f"Cannot bind an empty period selection: {self}"
+            raise ValueError(message)
+        return positions
+
+    def _blocks(self):
+        """Split a flat selection at boundaries of the innermost time axis."""
+        width = len(self._scale.I[-1])
+        start = 0
+        for _, members in groupby(self._selected, key=lambda pos: pos // width):
+            stop = start + sum(1 for _ in members)
+            yield slice(start, stop)
+            start = stop
+
+    def _selected_axes(self):
+        """Project one block onto its containing time coordinates and local offsets."""
+        axes = list(self._scale.I)
+        positions = self._selected
+        outer, first = divmod(positions[0], len(axes[-1]))
+        end, last = divmod(positions[-1], len(axes[-1]))
+        if outer != end:
+            message = "A single variable view cannot span multiple containing periods"
+            raise ValueError(message)
+        stop = last + (1 if positions.step > 0 else -1)
+        axes[-1] = axes[-1][first : None if stop < 0 else stop : positions.step]
+        for i in range(len(axes) - 2, -1, -1):
+            outer, member = divmod(outer, len(axes[i]))
+            axes[i] = axes[i][member : member + 1]
+        return tuple(axes)
+
     @cached_property
     def I(self) -> Idx:  # noqa: E743, RUF100 -- public Gana index
-        """Index tuple."""
-        # given that temporal scale is an ordered set and not a self contained set
-        # any time periods will be a fraction of the horizon
-        if self.slice is not None:
-            return self.of.I[self.slice]
-
-        if self.n is not None:
-            return self.of.I[self.n]
+        """Return the time axes or a view of their existing members."""
+        if self.parent is not None:
+            return self._selected_axes()
 
         if coarser := self.coarser_periods:
             return (*coarser[0].I, self.i)
@@ -306,19 +351,24 @@ class Periods(_X):
         raise NotImplementedError
 
     def __getitem__(self, key: int | slice):
-        """Select an indexed period or a slice while retaining the parent scale."""
+        """
+        Select periods in chronological order across the horizon.
+
+        For example, ``m.thermal.operate(m.hours[0]) == 1`` binds the first
+        modeled hour. Negative indices count back from the end of the horizon.
+        """
         periods = Periods()
         periods.parent = self
         periods.of = self.of
         periods.model = self.model
+        periods.weight = self.weight
 
         if isinstance(key, slice):
             periods.slice = key
-            # record the range
-            start = key.start or 0
-            stop = key.stop or len(self)
-            # not set on the model
-            periods.name = rf"{self}[{start}: {stop}]"
+            start = "" if key.start is None else key.start
+            stop = "" if key.stop is None else key.stop
+            step = "" if key.step is None else f":{key.step}"
+            periods.name = f"{self}[{start}:{stop}{step}]"
         else:
             # single period
             periods.n = key

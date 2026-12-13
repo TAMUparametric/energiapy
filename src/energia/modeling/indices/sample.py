@@ -122,7 +122,6 @@ class Sample(_Hash, QuantityPlots):
             if field.name != "samples"
             and (index := getattr(domain, field.name)) is not None
         )
-        # Period slice names omit the stride.
         period_slice = domain.periods.slice if domain.periods is not None else None
         nested = tuple(sample._selection for sample in domain.samples)
         return self.aspect.name, indices, period_slice, nested
@@ -299,6 +298,36 @@ class Sample(_Hash, QuantityPlots):
         _ = self.time
         _ = self.space
 
+    @property
+    def _full_sample(self):
+        """Resolve the modeled domain before projecting selected periods."""
+        periods = self.domain.periods
+        if periods is None or periods.parent is None:
+            return self
+        _ = periods._selected
+        _ = self.space
+        domain = self.domain.edit({"periods": periods._scale})
+        return self.aspect(domain=domain, report=self.report)
+
+    def _period_blocks(self):
+        """Pair each contiguous group of selected coordinates with its sample."""
+        _ = self.space
+        periods = self.domain.periods
+        for block in periods._blocks():
+            if block.stop - block.start == len(periods._selected):
+                yield block, self
+            else:
+                domain = self.domain.edit({"periods": periods[block]})
+                yield block, self.aspect(domain=domain, report=self.report)
+
+    def _project(self, variable):
+        """Restrict only shared time axes, including those of a coarser capacity."""
+        if not isinstance(variable, V):
+            return variable
+        periods = self.domain.periods
+        selected = {id(axis): view for axis, view in zip(periods._scale.I, periods.I)}
+        return variable(*(selected.get(id(axis), axis) for axis in variable.index))
+
     def V(
         self,
         parameter: float | list[float] | None = None,
@@ -330,6 +359,9 @@ class Sample(_Hash, QuantityPlots):
             - parameters and length are mutually exclusive
         """
         self._init_V(parameter, length)
+        full = self._full_sample
+        if full is not self:
+            return self._project(full.V(parameter, length))
 
         # with lag it is assumed that the variable of which this is a lagged subset is
         # already defined
@@ -374,6 +406,10 @@ class Sample(_Hash, QuantityPlots):
         :rtype: V
         """
         self._init_V(parameters, length)
+        full = self._full_sample
+        if full is not self:
+            self.hasinc = True
+            return self._project(full.Vinc(parameters, length))
 
         if self.domain.lag:
             return self.Vlag()
@@ -421,6 +457,10 @@ class Sample(_Hash, QuantityPlots):
         - :math:`t^{i}` are bespoke discretizations of the horizon
         - :math:`i \in \{-, +\}` are variable-making levels
         """
+        full = self._full_sample
+        if full is not self:
+            return self._project(full.Vb())
+
         bound_aspect = getattr(self.model, self.aspect.bound)
 
         if bound_aspect not in self.model.dispositions:
@@ -478,6 +518,9 @@ class Sample(_Hash, QuantityPlots):
             - :math:`t` some bespoke discretization of the horizon
         """
         self._init_V(parameters, length)
+        full = self._full_sample
+        if full is not self:
+            return self._project(full.X(parameters, length))
 
         if self.domain.lag:
             return self.Vlag()
@@ -683,7 +726,21 @@ class Sample(_Hash, QuantityPlots):
         :param compare: If True, compares the solutions across multiple solves
         :type compare: bool, optional
         """
-        return self.V().output(aslist=aslist, asdict=asdict, compare=compare)
+        periods = self.domain.periods
+        if periods is None or periods.parent is None:
+            return self.V().output(aslist=aslist, asdict=asdict, compare=compare)
+
+        results = [
+            sample.V().output(aslist=aslist, asdict=asdict, compare=compare)
+            for _, sample in self._period_blocks()
+        ]
+        if compare:
+            return None
+        if aslist:
+            return list(chain.from_iterable(results))
+        if asdict:
+            return {key: value for result in results for key, value in result.items()}
+        return None
 
     def show(self, descriptive=False):
         """Pretty print constraints."""
@@ -727,7 +784,7 @@ class Sample(_Hash, QuantityPlots):
             # just declare the variable
             # it will be non-negative by default
             # and will begin a commodity balance
-            self.V()
+            self._full_sample.V()
         else:
             Bind(sample=self, parameter=other, geq=True, forall=self._forall)
 
@@ -742,7 +799,7 @@ class Sample(_Hash, QuantityPlots):
             # just declare the variable
             # it will be non-negative by default
             # and will begin a commodity balance
-            self.V()
+            self._full_sample.V()
 
         elif isinstance(other, Sample):
             return self.model is other.model and self._selection == other._selection
