@@ -8,14 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Use Vaelchi 0.3.x for list/interval normalization, DataFrame scaling, and
+  NSRDB access. Existing `energia.utils.math.normalize`,
+  `energia.utils.scaling.scaling`, and `energia.utils.nsrdb.fetch_nsrdb_data`
+  imports remain valid.
+- NSRDB access loads h5pyd when called and closes the remote file after reading.
+  The `energiapy[all]` extra continues to provide h5pyd. The Henry Hub converter
+  and its energy-specific conversion remain unchanged.
+
+
 ### Removed
 - Remove the unused `find_euclidean_distance` and
   `generate_connectivity_matrix` definitions from `energia.utils.math`.
   Their existing implementations remain in `vaelchi.functions.legacy`.
 - Move the unused `energia.utils.data.remove_outliers` function to
   `vaelchi.functions.legacy.remove_outliers`. The port preserves its historical
-  behaviour and is introduced in Vaelchi's next release. Install that release
-  before switching external imports; Energia itself does not call it.
+  behaviour and is available in Vaelchi 0.3.0. Energia itself does not call it.
   Model normalization, tested DataFrame scaling, NSRDB access and the Henry Hub
   converter retain their current entry points.
 
