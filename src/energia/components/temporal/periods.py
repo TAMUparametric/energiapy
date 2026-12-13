@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import logging
 from functools import cached_property
-from itertools import groupby
-from math import prod, ulp
+from math import ulp
 from operator import is_
 from typing import TYPE_CHECKING, Self
 
 from gana import I as Idx
 
+from ..._core._periods import selected_axes
 from ..._core._x import _X
 from ...modeling.parameters.value import Value
 from ...utils.dictionary import NotFoundError, compare
@@ -140,60 +140,11 @@ class Periods(_X):
             coarser.insert(0, self.of)
         return coarser
 
-    @property
-    def _scale(self) -> Self:
-        """Return the declared scale behind a positional selection."""
-        return self if self.parent is None else self.parent._scale
-
-    def _positions(self, size: int) -> range:
-        """Apply Python indexing to the ordered periods across the whole horizon."""
-        if self.parent is None:
-            return range(size)
-        positions = self.parent._positions(size)
-        if self.slice is not None:
-            return positions[self.slice]
-        position = positions[self.n]
-        return range(position, position + 1)
-
-    @cached_property
-    def _selected(self) -> range:
-        """Validate the selection before registering any variables."""
-        positions = self._positions(prod(map(len, self._scale.I)))
-        if not positions:
-            message = f"Cannot bind an empty period selection: {self}"
-            raise ValueError(message)
-        return positions
-
-    def _blocks(self):
-        """Split a flat selection at boundaries of the innermost time axis."""
-        width = len(self._scale.I[-1])
-        start = 0
-        for _, members in groupby(self._selected, key=lambda pos: pos // width):
-            stop = start + sum(1 for _ in members)
-            yield slice(start, stop)
-            start = stop
-
-    def _selected_axes(self):
-        """Project one block onto its containing time coordinates and local offsets."""
-        axes = list(self._scale.I)
-        positions = self._selected
-        outer, first = divmod(positions[0], len(axes[-1]))
-        end, last = divmod(positions[-1], len(axes[-1]))
-        if outer != end:
-            message = "A single variable view cannot span multiple containing periods"
-            raise ValueError(message)
-        stop = last + (1 if positions.step > 0 else -1)
-        axes[-1] = axes[-1][first : None if stop < 0 else stop : positions.step]
-        for i in range(len(axes) - 2, -1, -1):
-            outer, member = divmod(outer, len(axes[i]))
-            axes[i] = axes[i][member : member + 1]
-        return tuple(axes)
-
     @cached_property
     def I(self) -> Idx:  # noqa: E743, RUF100 -- public Gana index
         """Return the time axes or a view of their existing members."""
         if self.parent is not None:
-            return self._selected_axes()
+            return selected_axes(self)
 
         if coarser := self.coarser_periods:
             return (*coarser[0].I, self.i)

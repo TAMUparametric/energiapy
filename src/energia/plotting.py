@@ -8,6 +8,7 @@ from itertools import product
 from gana import V
 from gana.plotting import ElementPlots, PlotMethods, Series, snapshot
 
+from ._core._periods import declared_scale, period_positions
 from .components.measure.unit import Unit
 
 
@@ -21,7 +22,7 @@ def _matches(requested, registered):
         elif value is not None:
             actual = getattr(registered, field.name)
             if field.name == "periods":
-                value = value._scale
+                value = declared_scale(value)
             if value is not actual:
                 return False
     return True
@@ -140,8 +141,7 @@ def records(source, *, n_sol=0):
     aspect, domain, requested = _resolve(source)
     time_axis = _time_axis(domain)
     periods = None if requested is None else requested.periods
-    size = len(time_axis[1])
-    selected = range(size) if periods is None else periods._positions(size)
+    selected = period_positions(periods, len(time_axis[1]))
     groups = _rows(time_axis, _domain_values(aspect, domain, n_sol), selected)
     if not groups:
         message = "The selection contains no registered result coordinates"

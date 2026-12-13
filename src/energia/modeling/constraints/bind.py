@@ -10,6 +10,7 @@ from gana import P as Param
 from gana import T, V
 from gana.sets.function import F
 
+from ..._core._periods import period_blocks, selected_positions
 from ...utils.decorators import timer
 from ...utils.math import normalize
 
@@ -106,12 +107,12 @@ class Bind:
         """Split a bound only when its time coordinates require multiple Gana views."""
         values = self.parameter
         width = len(self.domain.modes) if self.domain.modes is not None else 1
-        size = len(periods._selected) * width
+        size = len(selected_positions(periods)) * width
         if isinstance(values, list) and len(values) != size:
             message = f"Expected {size} values for {periods}, got {len(values)}"
             raise ValueError(message)
 
-        blocks = list(self.sample._period_blocks())
+        blocks = list(period_blocks(self.sample))
         if len(blocks) == 1:
             self.write()
             return

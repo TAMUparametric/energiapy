@@ -14,6 +14,7 @@ from gana import I as Idx
 from gana import P, V, inf, sigma, sup
 
 from ..._core._hash import _Hash
+from ..._core._periods import declared_scale, period_blocks, selected_positions
 from ...plotting import QuantityPlots
 from ...utils.dictionary import merge_trees
 from ..constraints.bind import Bind
@@ -304,28 +305,20 @@ class Sample(_Hash, QuantityPlots):
         periods = self.domain.periods
         if periods is None or periods.parent is None:
             return self
-        _ = periods._selected
+        selected_positions(periods)
         _ = self.space
-        domain = self.domain.edit({"periods": periods._scale})
+        domain = self.domain.edit({"periods": declared_scale(periods)})
         return self.aspect(domain=domain, report=self.report)
-
-    def _period_blocks(self):
-        """Pair each contiguous group of selected coordinates with its sample."""
-        _ = self.space
-        periods = self.domain.periods
-        for block in periods._blocks():
-            if block.stop - block.start == len(periods._selected):
-                yield block, self
-            else:
-                domain = self.domain.edit({"periods": periods[block]})
-                yield block, self.aspect(domain=domain, report=self.report)
 
     def _project(self, variable):
         """Restrict only shared time axes, including those of a coarser capacity."""
         if not isinstance(variable, V):
             return variable
         periods = self.domain.periods
-        selected = {id(axis): view for axis, view in zip(periods._scale.I, periods.I)}
+        selected = {
+            id(axis): view
+            for axis, view in zip(declared_scale(periods).I, periods.I, strict=True)
+        }
         return variable(*(selected.get(id(axis), axis) for axis in variable.index))
 
     def V(
@@ -732,7 +725,7 @@ class Sample(_Hash, QuantityPlots):
 
         results = [
             sample.V().output(aslist=aslist, asdict=asdict, compare=compare)
-            for _, sample in self._period_blocks()
+            for _, sample in period_blocks(self)
         ]
         if compare:
             return None
