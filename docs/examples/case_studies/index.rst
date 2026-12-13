@@ -56,6 +56,7 @@ Hydrogen case studies
 .. toctree::
    :maxdepth: 1
 
+   time_varying_emissions
    scope_three_emissions
 
 Supply chains and energy system design
