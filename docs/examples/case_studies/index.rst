@@ -34,6 +34,8 @@ stocks, rates and costs occupy separate panels where their bases differ.
      - Planning cost and residual emissions
    * - :doc:`materials_and_emissions`
      - Cost and embodied emissions at three solved designs
+   * - :doc:`materials_mobility_nexus`
+     - Annual vehicle-material production, electricity schedules, and Texas mobility
    * - :doc:`renewable_production`
      - Served/unmet production and purchased electricity
    * - :doc:`parametric_hydrogen`
@@ -50,6 +52,15 @@ example ``dispatch_plot.save("dispatch.pdf", profile="print", fig_size=(7.2, 5.4
 in the Houston notebook. See :doc:`../../tutorials/additional_features/manuscript_plotting`
 for the shared plotting and export interface.
 
+Hydrogen case studies
+---------------------
+
+.. toctree::
+   :maxdepth: 1
+
+   time_varying_emissions
+   scope_three_emissions
+
 Supply chains and energy system design
 --------------------------------------
 
@@ -64,6 +75,17 @@ Supply chains and energy system design
    hydrogen_pathways
    materials_and_emissions
    renewable_production
+
+Energy, materials, and mobility
+--------------------------------
+
+This full-year study includes the source technology choices, construction
+materials, hourly renewable profiles, and solved annual designs.
+
+.. toctree::
+   :maxdepth: 1
+
+   materials_mobility_nexus
 
 Uncertainty and profile reduction
 ----------------------------------
