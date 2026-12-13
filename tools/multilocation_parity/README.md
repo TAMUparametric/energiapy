@@ -14,10 +14,10 @@ python -m venv .venv
 .venv/bin/python -m tools.multilocation_parity /tmp/multilocation-full
 ```
 
-The current check uses Energia's declared Gana dependency with the recorded
-numerical stack. `requirements.txt` remains the frozen historical environment,
-including Gana 1.4.0, and is retained by `legacy-requirements.txt`. Candidate
-Gana constraints apply only to the current check, never the historical one.
+The current check uses Energia's declared Gana and Vaelchi dependencies with
+the recorded numerical stack. `legacy-requirements.txt` still includes the
+frozen `requirements.txt` with Gana 1.4.0 and Vaelchi 0.1.1. Candidate
+dependency constraints apply only to the current check.
 
 The output contains `results.json`, four HiGHS logs, hourly schedules and
 capacity tables for both Energia solutions. The command fails if either

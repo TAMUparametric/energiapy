@@ -1,6 +1,5 @@
-# Install with the Energia checkout; Gana follows its declared dependency.
+# Install with the Energia checkout, which declares the Gana and Vaelchi versions.
 # Preserve the recorded numerical stack while testing the current model.
-vaelchi==0.1.1
 highspy==1.16.0
 numpy==2.5.5
 scipy==1.18.1
