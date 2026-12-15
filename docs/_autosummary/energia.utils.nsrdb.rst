@@ -1,22 +1,6 @@
-energia.utils.nsrdb
-===================
+.. _energia.utils.nsrdb:
+
+nsrdb
+-----
 
 .. automodule:: energia.utils.nsrdb
-
-   
-   .. rubric:: Functions
-
-   .. autosummary::
-   
-      array
-      average
-      fetch_nsrdb_data
-      to_datetime
-   
-   .. rubric:: Classes
-
-   .. autosummary::
-   
-      DataFrame
-      cKDTree
-   

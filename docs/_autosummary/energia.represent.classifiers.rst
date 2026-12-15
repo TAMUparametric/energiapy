@@ -1,16 +1,15 @@
-energia.represent.classifiers
-=============================
+.. _energia.represent.classifiers:
+
+classifiers
+-----------
 
 .. automodule:: energia.represent.classifiers
 
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
-      Enum
+
       Paradigm
       Scale
       Structure
       Uncertainty
-   

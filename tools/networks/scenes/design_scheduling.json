@@ -1,0 +1,54 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "commit": "43cae0ce18a395a4421c0ef3096945063e7b6342",
+    "notebook": "docs/examples/design_scheduling.ipynb",
+    "site": "m.network",
+    "time": "Four quarters (m.q) in one year (m.y).",
+    "locate": "65247cfa"
+  },
+  "variant": "Capacity and operating choices with minimum quarterly electricity deliveries.",
+  "scope": "All physical operating connections. The diagram omits accounting, time transitions and solution quantities.",
+  "layout": "carrier-v1",
+  "resources": {
+    "wind": {"code": "m.wind", "family": "feed", "period": "m.y"},
+    "power": {"code": "m.power", "family": "electricity", "period": "m.q"},
+    "solar": {"code": "m.solar", "family": "feed", "period": "m.q"},
+    "stored": {"code": "m.lii.stored", "family": "electricity", "period": "m.q"}
+  },
+  "operations": {
+    "wind_farm": {"code": "m.wf", "cell": "77f192a1"},
+    "pv": {"code": "m.pv", "cell": "11fa2491"},
+    "battery": {"code": "m.lii", "cell": "443ea12a", "charge": "m.lii.charge", "inventory": "m.lii.inventory", "discharge": "m.lii.discharge"}
+  },
+  "edges": {
+    "wind_input": {"from": "site.wind", "to": "wind_farm.in", "resource": "wind", "links": [["consume", "45ebb26f"], ["expend", "77f192a1"]]},
+    "wind_power": {"from": "wind_farm.out", "to": "power.middle", "resource": "power", "links": [["produce", "77f192a1"]]},
+    "delivery": {"from": "power.middle", "to": "site.electricity", "resource": "power", "links": [["release", "45ebb26f"]]},
+    "solar_input": {"from": "site.solar", "to": "pv.in", "resource": "solar", "links": [["consume", "45ebb26f"], ["expend", "11fa2491"]]},
+    "solar_power": {"from": "pv.out", "to": "power.top", "resource": "power", "links": [["produce", "11fa2491"]]},
+    "charging": {"from": "power.battery", "to": "charge.in", "resource": "power", "links": [["expend", "443ea12a"]]},
+    "into_store": {"from": "charge.out", "to": "stored.in", "resource": "stored", "links": [["produce", "443ea12a"]]},
+    "withdrawal": {"from": "stored.out", "to": "discharge.in", "resource": "stored", "links": [["expend", "443ea12a"]]},
+    "return": {"from": "discharge.out", "to": "power.return", "resource": "power", "links": [["produce", "443ea12a"]]}
+  },
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "layers": ["site", "operations", "resources", "boundaries", "key"],
+    "nodes": ["wind_farm", "pv", "battery"],
+    "edges": ["wind_input", "wind_power", "delivery", "solar_input", "solar_power", "charging", "into_store", "withdrawal", "return"],
+    "boundary": ["site.wind", "site.electricity", "site.solar"],
+    "rails": ["power"],
+    "junctions": ["power.top", "power.middle", "power.battery", "power.return"],
+    "annotations": ["wind", "power", "minimum", "solar", "capacity", "timing"],
+    "keys": ["power_generation", "feed", "electricity", "energy_storage"]
+  },
+  "title": "Choosing generation and storage capacity",
+  "caption": "Wind and solar share one electricity balance. In a quarter with ample generation, we can meet demand and charge the battery for later use.",
+  "alt": "A wind farm and solar photovoltaic plant feed one electricity pool. The pool serves demand and charges a lithium-ion battery. Discharge returns power from the battery inventory to the pool.",
+  "node_labels": {
+    "battery": "Li-ion battery"
+  }
+}

@@ -1,13 +1,14 @@
-energia.library.examples.energy
-===============================
+.. _energia.library.examples.energy:
+
+energy
+------
 
 .. automodule:: energia.library.examples.energy
 
-   
    .. rubric:: Functions
 
    .. autosummary::
-   
+
       design_scheduling
       design_scheduling_material
       design_scheduling_material_modes
@@ -17,20 +18,3 @@ energia.library.examples.energy
       scheduling_w_attrs
       scheduling_wo_time
       supermarket
-   
-   .. rubric:: Classes
-
-   .. autosummary::
-   
-      Currency
-      Environ
-      Location
-      Material
-      Model
-      Periods
-      Process
-      Resource
-      Storage
-      TemporalScales
-      Unit
-   

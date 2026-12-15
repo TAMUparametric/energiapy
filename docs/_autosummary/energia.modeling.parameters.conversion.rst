@@ -1,17 +1,13 @@
-energia.modeling.parameters.conversion
-======================================
+.. _energia.modeling.parameters.conversion:
+
+conversion
+----------
 
 .. automodule:: energia.modeling.parameters.conversion
 
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
+
       Conversion
-      Lag
-      Mapping
-      Modes
       PWLConversion
-      cached_property
-   

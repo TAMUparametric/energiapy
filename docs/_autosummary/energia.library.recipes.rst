@@ -1,13 +1,14 @@
-energia.library.recipes
-=======================
+.. _energia.library.recipes:
+
+recipes
+-------
 
 .. automodule:: energia.library.recipes
 
-   
    .. rubric:: Functions
 
    .. autosummary::
-   
+
       capacity_sizing
       economic
       environmental
@@ -17,25 +18,3 @@ energia.library.recipes
       social
       trade
       usage
-   
-   .. rubric:: Classes
-
-   .. autosummary::
-   
-      Currency
-      Economic
-      Emission
-      EndoStream
-      Environ
-      ExoStream
-      IndStream
-      Land
-      Material
-      Process
-      Resource
-      SetPoint
-      Size
-      Social
-      Stored
-      Transport
-   

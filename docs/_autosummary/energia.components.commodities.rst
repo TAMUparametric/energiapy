@@ -1,19 +1,10 @@
-energia.components.commodities
-==============================
+.. _energia.components.commodities:
+
+commodities
+-----------
 
 .. automodule:: energia.components.commodities
 
-   
-   .. rubric:: Classes
-
-   .. autosummary::
-   
-      Currency
-      Emission
-      Land
-      Material
-      Resource
-   
 .. rubric:: Modules
 
 .. autosummary::

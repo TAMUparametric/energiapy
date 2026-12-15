@@ -1,12 +1,11 @@
 Additional Features
 ===================
 
+Use weather observations from the National Solar Radiation Database
+to prepare inputs for an energy model.
 
 .. toctree::
    :maxdepth: 1
-   :caption: Additional Features
-   :hidden:
+   :titlesonly:
 
-   manuscript_plotting
-   fetch_nsrdb_data
-   plotting
+   Fetching NSRDB Data <fetch_nsrdb_data>

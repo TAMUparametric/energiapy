@@ -1,19 +1,12 @@
-energia.modeling.variables.loss
-===============================
+.. _energia.modeling.variables.loss:
+
+loss
+----
 
 .. automodule:: energia.modeling.variables.loss
 
-   
-   .. rubric:: Functions
-
-   .. autosummary::
-   
-      dataclass
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
-      Aspect
+
       Loss
-   

@@ -1,13 +1,12 @@
-energia.components.commodities.land
-===================================
+.. _energia.components.commodities.land:
+
+land
+----
 
 .. automodule:: energia.components.commodities.land
 
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
-      Commodity
+
       Land
-   

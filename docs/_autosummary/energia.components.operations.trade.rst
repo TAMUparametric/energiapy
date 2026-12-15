@@ -1,6 +1,6 @@
-energia.components.operations.trade
-===================================
+.. _energia.components.operations.trade:
+
+trade
+-----
 
 .. automodule:: energia.components.operations.trade
-
-   

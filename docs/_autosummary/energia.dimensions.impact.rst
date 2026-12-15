@@ -1,21 +1,12 @@
-energia.dimensions.impact
-=========================
+.. _energia.dimensions.impact:
+
+impact
+------
 
 .. automodule:: energia.dimensions.impact
 
-   
-   .. rubric:: Functions
-
-   .. autosummary::
-   
-      dataclass
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
-      Economic
-      Environ
+
       Impact
-      Social
-   

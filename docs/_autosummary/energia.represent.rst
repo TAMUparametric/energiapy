@@ -1,9 +1,10 @@
-energia.represent
-=================
+.. _energia.represent:
+
+represent
+---------
 
 .. automodule:: energia.represent
 
-   
 .. rubric:: Modules
 
 .. autosummary::

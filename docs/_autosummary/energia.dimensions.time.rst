@@ -1,20 +1,12 @@
-energia.dimensions.time
-=======================
+.. _energia.dimensions.time:
+
+time
+----
 
 .. automodule:: energia.dimensions.time
 
-   
-   .. rubric:: Functions
-
-   .. autosummary::
-   
-      dataclass
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
-      Modes
-      Periods
+
       Time
-   

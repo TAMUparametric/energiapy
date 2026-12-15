@@ -1,104 +1,79 @@
-Case Studies
-============
+.. _case-studies:
 
-These standalone notebooks use the Energia 2.x API. Each includes its inputs
-and uses Energia's solver entry points. Deterministic solves use ``Model.opt()``
-with HiGHS by default. The multiparametric notebook uses ``Model.solve()`` and
-PPOPT, whose solver dependencies are separate.
+Interactive Examples
+====================
 
-These are compact adaptations. Representative periods and illustrative costs
-are identified in each notebook; their results are not full-data legacy parity
-claims. See :doc:`validation` for the checked scope and corrections.
+Suppose we know the size of a wind farm. How much power can we supply
+in each quarter? Start with :doc:`Scheduling <../scheduling>` to see how
+availability and demand enter the model. Now suppose we can choose what
+to build. In :doc:`Multiscale MILP <../design_scheduling>` we can also
+install solar panels and store electricity for later use. In the
+:doc:`Houston application <houston_design>`, we have to supply both
+electricity and hydrogen.
 
-Each notebook ends with an interpreted plot of its existing inputs or solved
-results. The figures use Gana's default theme and retain the model's units;
-stocks, rates and costs occupy separate panels where their bases differ.
-
-.. list-table:: Result plots
-   :header-rows: 1
-   :widths: 35 65
-
-   * - Example
-     - View
-   * - :doc:`coffee`
-     - Daily input and output quantities
-   * - :doc:`lignin_supply_chain`
-     - Signed annual cash flows and net cost
-   * - :doc:`ivanov_network`
-     - Disruption cost and emergency supply
-   * - :doc:`houston_design`
-     - Generation areas, external delivery and stored energy
-   * - :doc:`multilocation_hydrogen`
-     - Shipments by origin, with separate hydrogen and electricity panels
-   * - :doc:`hydrogen_pathways`
-     - Planning cost and residual emissions
-   * - :doc:`materials_and_emissions`
-     - Cost and embodied emissions at three solved designs
-   * - :doc:`materials_mobility_nexus`
-     - Annual vehicle-material production, electricity schedules, and Texas mobility
-   * - :doc:`renewable_production`
-     - Served/unmet production and purchased electricity
-   * - :doc:`parametric_hydrogen`
-     - Generation mix at two evaluated parameter realizations
-   * - :doc:`chance_constrained_demand`
-     - Demand intervals, a one-sided service threshold and reliability cost
-   * - :doc:`hydrogen_flexibility`
-     - Supply cost and unmet demand across shortage penalties
-   * - :doc:`warped_profiles`
-     - Original and reduced profiles on the source coordinates
-
-Plot descriptions remain available in the last cell for vector export, for
-example ``dispatch_plot.save("dispatch.pdf", profile="print", fig_size=(7.2, 5.4))``
-in the Houston notebook. See :doc:`../../tutorials/additional_features/manuscript_plotting`
-for the shared plotting and export interface.
-
-Hydrogen case studies
----------------------
+You can run each notebook independently. Choose an example by the question
+you want to answer.
 
 .. toctree::
    :maxdepth: 1
+   :hidden:
+   :titlesonly:
 
-   time_varying_emissions
-   scope_three_emissions
+   ../modeling_examples
+   applications
+   studies_from_papers
 
-Supply chains and energy system design
---------------------------------------
+:doc:`../modeling_examples`
+   How do we write a balance, represent a choice of technology, or account
+   for a period that occurs more than once?
 
-.. toctree::
-   :maxdepth: 1
+.. _supply-chains-and-energy-system-design:
+.. _uncertainty-and-profile-reduction:
 
-   coffee
-   lignin_supply_chain
-   ivanov_network
-   houston_design
-   multilocation_hydrogen
-   hydrogen_pathways
-   materials_and_emissions
-   renewable_production
+:doc:`applications`
+   How should we schedule two stages of production? Where should we
+   produce hydrogen, and how should we deliver it?
 
-Energy, materials, and mobility
---------------------------------
+.. _hydrogen-case-studies:
+.. _energy-materials-and-mobility:
 
-This full-year study includes the source technology choices, construction
-materials, hourly renewable profiles, and solved annual designs.
+:doc:`studies_from_papers`
+   How does counting construction emissions change the design of a
+   hydrogen supply system? How does a change in the vehicle fleet affect the
+   materials and energy we need?
 
-.. toctree::
-   :maxdepth: 1
+.. dropdown:: Find a plot by notebook
 
-   materials_mobility_nexus
+   .. list-table:: Result plots
+      :header-rows: 1
+      :widths: 35 65
 
-Uncertainty and profile reduction
-----------------------------------
+      * - Example
+        - View
+      * - :doc:`coffee`
+        - Daily cherry purchases and brewed coffee deliveries
+      * - :doc:`ivanov_network`
+        - Disruption cost and emergency supply
+      * - :doc:`houston_design`
+        - Electricity generation, delivery and stored energy
+      * - :doc:`multilocation_hydrogen`
+        - Shipments by origin, with separate hydrogen and electricity panels
+      * - :doc:`hydrogen_pathways`
+        - Planning cost and residual emissions
+      * - :doc:`materials_and_emissions`
+        - Cost and embodied emissions at three solved designs
+      * - :doc:`materials_mobility_nexus`
+        - Vehicle materials, electricity schedules and Texas mobility
+      * - :doc:`renewable_production`
+        - Sales, unmet demand and electricity purchases
+      * - :doc:`parametric_hydrogen`
+        - Generation mix at two evaluated parameter realizations
+      * - :doc:`chance_constrained_demand`
+        - Demand intervals, a one-sided service threshold and reliability cost
+      * - :doc:`hydrogen_flexibility`
+        - Supply cost and unmet demand across shortage penalties
+      * - :doc:`warped_profiles`
+        - Original and reduced profiles on the source coordinates
 
-.. toctree::
-   :maxdepth: 1
-
-   parametric_hydrogen
-   chance_constrained_demand
-   hydrogen_flexibility
-   warped_profiles
-
-.. toctree::
-   :maxdepth: 1
-
-   validation
+For help selecting a result or exporting a figure, see
+:doc:`../../tutorials/plotting/index`.

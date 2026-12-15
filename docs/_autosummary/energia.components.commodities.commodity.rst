@@ -1,14 +1,12 @@
-energia.components.commodities.commodity
-========================================
+.. _energia.components.commodities.commodity:
+
+commodity
+---------
 
 .. automodule:: energia.components.commodities.commodity
 
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
+
       Commodity
-      Conversion
-      Mapping
-   

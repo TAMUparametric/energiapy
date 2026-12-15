@@ -1,9 +1,10 @@
-energia.represent.ations
-========================
+.. _energia.represent.ations:
+
+ations
+------
 
 .. automodule:: energia.represent.ations
 
-   
 .. rubric:: Modules
 
 .. autosummary::

@@ -1,9 +1,10 @@
-energia.dimensions
-==================
+.. _energia.dimensions:
+
+dimensions
+----------
 
 .. automodule:: energia.dimensions
 
-   
 .. rubric:: Modules
 
 .. autosummary::

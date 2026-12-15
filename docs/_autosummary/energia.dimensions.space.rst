@@ -1,20 +1,12 @@
-energia.dimensions.space
-========================
+.. _energia.dimensions.space:
+
+space
+-----
 
 .. automodule:: energia.dimensions.space
 
-   
-   .. rubric:: Functions
-
-   .. autosummary::
-   
-      dataclass
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
-      Linkage
-      Location
+
       Space
-   
