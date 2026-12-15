@@ -71,6 +71,7 @@ code, pre { font-family: var(--mono-font); }
 .ep-page-outline nav a:is(:hover, .active) { color: var(--ep-blue); text-decoration: underline; }
 .ep-page-tools .ep-tools-panel { display: flex; align-items: center; gap: 2px; }
 .ep-page-tools .ep-tools-panel .dropdown-menu { top: 2rem; transform: none; min-width: 12rem; right: 0; left: auto; }
+.ep-page-tools .ep-tools-panel .dropdown-menu:not(.show) { display: none; }
 .ep-page-tools .ep-tools-panel .dropdown-item { padding: 8px 12px; font-size: 15px; }
 .ep-page-tools .ep-tools-panel .btn { min-width: 36px; min-height: 36px; }
 
