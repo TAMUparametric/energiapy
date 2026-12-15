@@ -1,0 +1,215 @@
+{
+  "family": "materials-v1",
+  "carrier_anchors": {
+    "nodes": [
+      "wind_farm",
+      "battery"
+    ],
+    "ports": [
+      "site.wind",
+      "wind_farm.in",
+      "wind_farm.out",
+      "power.middle",
+      "power.battery",
+      "power.return",
+      "charge.in",
+      "charge.out",
+      "stored.in",
+      "stored.out",
+      "discharge.in",
+      "discharge.out",
+      "site.electricity"
+    ],
+    "bends": [
+      "return"
+    ],
+    "rails": [
+      "power"
+    ],
+    "annotations": [
+      "wind",
+      "power",
+      "minimum"
+    ],
+    "keys": [
+      "power_generation",
+      "feed",
+      "electricity",
+      "energy_storage"
+    ]
+  },
+  "frames": {
+    "full": {
+      "viewport": [
+        0,
+        -44,
+        720,
+        451
+      ],
+      "site": [
+        74,
+        -33,
+        525,
+        365
+      ],
+      "keys_y": 355
+    }
+  },
+  "nodes": {
+    "pv": {
+      "box": [
+        94,
+        -16,
+        122,
+        62
+      ],
+      "pattern": "power_generation",
+      "label": "Solar PV",
+      "at": [
+        155,
+        15
+      ]
+    }
+  },
+  "ports": {
+    "site.solar": [
+      51,
+      15
+    ],
+    "pv.in": [
+      94,
+      15
+    ],
+    "pv.out": [
+      216,
+      15
+    ],
+    "power.top": [
+      252,
+      15
+    ]
+  },
+  "bends": {},
+  "rails": {},
+  "keys": {},
+  "braces": {
+    "pv": {
+      "start": 94,
+      "end": 216,
+      "y": 52
+    },
+    "wind_farm": {
+      "start": 94,
+      "end": 216,
+      "y": 183
+    },
+    "battery": {
+      "start": 300,
+      "end": 556,
+      "y": 279
+    }
+  },
+  "annotations": {
+    "solar": {
+      "label": "Sun",
+      "at": [
+        25,
+        15
+      ]
+    },
+    "cement": {
+      "label": "Cement for construction",
+      "at": [
+        425,
+        11
+      ],
+      "bold": true,
+      "accent": true
+    },
+    "cement_basis": {
+      "label": "Units per unit of capacity",
+      "at": [
+        425,
+        38
+      ]
+    },
+    "impact": {
+      "label": "Construction and cement both\ncontribute to emissions.",
+      "at": [
+        425,
+        81
+      ]
+    },
+    "pv_cement": {
+      "label": "560",
+      "at": [
+        155,
+        79
+      ],
+      "bold": true
+    },
+    "wf_cement": {
+      "label": "400",
+      "at": [
+        155,
+        210
+      ],
+      "bold": true
+    },
+    "battery_cement": {
+      "label": "300",
+      "at": [
+        428,
+        306
+      ],
+      "bold": true
+    },
+    "options": {
+      "label": "Construction modes",
+      "at": [
+        425,
+        11
+      ],
+      "bold": true,
+      "accent": true
+    },
+    "mode_basis": {
+      "label": "Each brace lists two recipes.",
+      "at": [
+        425,
+        38
+      ]
+    },
+    "mode_supply": {
+      "label": "Both generators supply\nthe same electricity balance.",
+      "at": [
+        425,
+        81
+      ]
+    },
+    "pv_modes": {
+      "label": "1. Mono Si\n2. Poly Si",
+      "at": [
+        155,
+        84
+      ],
+      "size": 11.5
+    },
+    "wf_modes": {
+      "label": "1. More concrete\n2. More steel",
+      "at": [
+        155,
+        215
+      ],
+      "size": 11.5
+    },
+    "battery_modes": {
+      "label": "1. lib and steel\n2. lir and steel",
+      "at": [
+        428,
+        311
+      ],
+      "size": 11.5
+    }
+  }
+}

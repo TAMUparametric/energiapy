@@ -1,0 +1,380 @@
+{
+  "family": "transport-v1",
+  "frames": {
+    "full": {
+      "viewport": [
+        0,
+        0,
+        720,
+        415
+      ],
+      "keys_y": 391
+    }
+  },
+  "patterns": {
+    "purchase": {
+      "color": "gray",
+      "hatch": "------",
+      "label": "Purchase"
+    },
+    "dispatch": {
+      "color": "blue",
+      "hatch": "||||||",
+      "label": "Dispatch"
+    }
+  },
+  "lines": {
+    "cases": {
+      "color": "#191919",
+      "dash": [],
+      "label": "Shipment"
+    },
+    "supply": {
+      "color": "#555555",
+      "dash": [
+        7,
+        2.5
+      ],
+      "label": "Supply"
+    },
+    "release": {
+      "color": "#555555",
+      "dash": [
+        2,
+        2
+      ],
+      "label": "Delivery"
+    }
+  },
+  "nodes": {
+    "seattle": {
+      "box": [
+        58,
+        141,
+        130,
+        56
+      ],
+      "pattern": "purchase",
+      "label": "Seattle",
+      "at": [
+        123,
+        169
+      ]
+    },
+    "sandiego": {
+      "box": [
+        532,
+        141,
+        130,
+        56
+      ],
+      "pattern": "purchase",
+      "label": "San Diego",
+      "at": [
+        597,
+        169
+      ]
+    },
+    "newyork": {
+      "box": [
+        295,
+        17,
+        130,
+        56
+      ],
+      "pattern": "dispatch",
+      "label": "New York",
+      "at": [
+        360,
+        45
+      ]
+    },
+    "chicago": {
+      "box": [
+        295,
+        141,
+        130,
+        56
+      ],
+      "pattern": "dispatch",
+      "label": "Chicago",
+      "at": [
+        360,
+        169
+      ]
+    },
+    "topeka": {
+      "box": [
+        295,
+        265,
+        130,
+        56
+      ],
+      "pattern": "dispatch",
+      "label": "Topeka",
+      "at": [
+        360,
+        293
+      ]
+    }
+  },
+  "ports": {
+    "site.seattle": [
+      11,
+      169
+    ],
+    "seattle.in": [
+      58,
+      169
+    ],
+    "seattle_newyork.out": [
+      188,
+      152
+    ],
+    "seattle_newyork.in": [
+      295,
+      45
+    ],
+    "seattle_chicago.out": [
+      188,
+      169
+    ],
+    "seattle_chicago.in": [
+      295,
+      169
+    ],
+    "seattle_topeka.out": [
+      188,
+      186
+    ],
+    "seattle_topeka.in": [
+      295,
+      293
+    ],
+    "site.sandiego": [
+      709,
+      169
+    ],
+    "sandiego.in": [
+      662,
+      169
+    ],
+    "sandiego_newyork.out": [
+      532,
+      152
+    ],
+    "sandiego_newyork.in": [
+      425,
+      45
+    ],
+    "sandiego_chicago.out": [
+      532,
+      169
+    ],
+    "sandiego_chicago.in": [
+      425,
+      169
+    ],
+    "sandiego_topeka.out": [
+      532,
+      186
+    ],
+    "sandiego_topeka.in": [
+      425,
+      293
+    ],
+    "newyork.out": [
+      360,
+      73
+    ],
+    "site.newyork": [
+      360,
+      94
+    ],
+    "chicago.out": [
+      360,
+      197
+    ],
+    "site.chicago": [
+      360,
+      218
+    ],
+    "topeka.out": [
+      360,
+      321
+    ],
+    "site.topeka": [
+      360,
+      342
+    ]
+  },
+  "bends": {
+    "seattle_newyork": [
+      [
+        213,
+        152
+      ],
+      [
+        213,
+        45
+      ]
+    ],
+    "seattle_topeka": [
+      [
+        213,
+        186
+      ],
+      [
+        213,
+        293
+      ]
+    ],
+    "sandiego_newyork": [
+      [
+        507,
+        152
+      ],
+      [
+        507,
+        45
+      ]
+    ],
+    "sandiego_topeka": [
+      [
+        507,
+        186
+      ],
+      [
+        507,
+        293
+      ]
+    ]
+  },
+  "annotations": {
+    "seattle": {
+      "label": "Up to 350 cases",
+      "at": [
+        123,
+        116
+      ],
+      "accent": true,
+      "bold": true
+    },
+    "seattle_newyork": {
+      "label": "2.5",
+      "at": [
+        255,
+        30
+      ],
+      "size": 11
+    },
+    "seattle_chicago": {
+      "label": "1.7",
+      "at": [
+        255,
+        154
+      ],
+      "size": 11
+    },
+    "seattle_topeka": {
+      "label": "1.8",
+      "at": [
+        255,
+        278
+      ],
+      "size": 11
+    },
+    "sandiego": {
+      "label": "Up to 600 cases",
+      "at": [
+        597,
+        116
+      ],
+      "accent": true,
+      "bold": true
+    },
+    "sandiego_newyork": {
+      "label": "2.5",
+      "at": [
+        465,
+        30
+      ],
+      "size": 11
+    },
+    "sandiego_chicago": {
+      "label": "1.8",
+      "at": [
+        465,
+        154
+      ],
+      "size": 11
+    },
+    "sandiego_topeka": {
+      "label": "1.4",
+      "at": [
+        465,
+        278
+      ],
+      "size": 11
+    },
+    "newyork": {
+      "label": "At least 325 cases",
+      "at": [
+        360,
+        109
+      ],
+      "size": 11,
+      "bold": true
+    },
+    "chicago": {
+      "label": "At least 300 cases",
+      "at": [
+        360,
+        233
+      ],
+      "size": 11,
+      "bold": true
+    },
+    "topeka": {
+      "label": "At least 275 cases",
+      "at": [
+        360,
+        357
+      ],
+      "size": 11,
+      "bold": true
+    }
+  },
+  "keys": {
+    "purchase": {
+      "at": [
+        30,
+        0
+      ]
+    },
+    "dispatch": {
+      "at": [
+        172,
+        0
+      ]
+    },
+    "supply": {
+      "at": [
+        310,
+        0
+      ]
+    },
+    "cases": {
+      "at": [
+        430,
+        0
+      ]
+    },
+    "release": {
+      "at": [
+        574,
+        0
+      ]
+    }
+  }
+}

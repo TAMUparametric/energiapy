@@ -1,0 +1,55 @@
+{
+  "family": "tiny-v1",
+  "frames": {
+    "labor": {
+      "viewport": [0, 0, 720, 159],
+      "site": [144, 12, 420, 79],
+      "keys_y": 110
+    },
+    "paper": {
+      "viewport": [0, 0, 720, 294],
+      "site": [144, 48, 420, 185],
+      "keys_y": 263
+    }
+  },
+  "lines": {
+    "labor": {"color": "#555555", "dash": [8, 2.5], "label": "Labor"},
+    "minutes": {"color": "#555555", "dash": [8, 2.5], "label": "Minutes"},
+    "paper": {"color": "#000000", "dash": [], "label": "Paper"}
+  },
+  "nodes": {
+    "sort": {"box": [268, 64, 170, 62], "pattern": "materials", "label": "Sort paper", "at": [353, 95]},
+    "printer": {"box": [268, 155, 170, 62], "pattern": "materials", "label": "Get new paper", "at": [353, 186]}
+  },
+  "ports": {
+    "site.labor": [124, 62], "site.release": [584, 62],
+    "site.mixed": [124, 78], "sort.mixed": [268, 78],
+    "site.minutes": [124, 140], "time.shared": [210, 140],
+    "sort.time": [268, 111], "printer.time": [268, 170],
+    "site.new": [124, 202], "printer.new": [268, 202],
+    "sort.waste": [353, 64], "site.waste": [353, 29],
+    "sort.clean": [438, 95], "printer.clean": [438, 186],
+    "clean.shared": [498, 140], "site.clean": [584, 140]
+  },
+  "bends": {
+    "sorting_time": [[210, 111]], "printer_time": [[210, 170]],
+    "sorted": [[498, 95]], "printed": [[498, 186]]
+  },
+  "annotations": {
+    "supply": {"label": "Buy labor", "at": [71, 62]},
+    "prices": {"label": "Unit price from 7.86 to 8.89", "at": [354, 37], "bold": true, "accent": true},
+    "delivery": {"label": "Deliver\n2 units", "at": [649, 62]},
+    "declaration": {"label": "Candy sorting is declared but has no location.", "at": [354, 119], "bold": true},
+    "inactive": {"label": "It uses no labor in this model.", "at": [354, 141]},
+    "mixed": {"label": "Mixed paper", "at": [63, 78]},
+    "minutes": {"label": "Minutes", "at": [63, 140]},
+    "new": {"label": "New paper", "at": [63, 202]},
+    "waste": {"label": "Waste paper", "at": [353, 15]},
+    "clean": {"label": "Clean paper\nat least 20", "at": [650, 140]}
+  },
+  "keys": {
+    "materials": {"at": [121, 0], "label": "Paper routes"},
+    "minutes": {"at": [314, 0]},
+    "paper": {"at": [495, 0]}
+  }
+}

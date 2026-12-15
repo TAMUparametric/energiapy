@@ -11,12 +11,13 @@ import matplotlib as mpl
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
 from matplotlib.font_manager import FontProperties
-from matplotlib.patches import FancyArrowPatch, Rectangle
+from matplotlib.patches import FancyArrowPatch, PathPatch, Rectangle
+from matplotlib.path import Path as Curve
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
 DPI = 96
-LAYOUT = json.loads((ROOT / "energy.json").read_text())
+CARRIER = json.loads((ROOT / "energy.json").read_text())
 STYLE = json.loads((ASSETS / "encodings.json").read_text())
 INK = STYLE["palette"]["ink"]
 FONTS = {
@@ -25,19 +26,34 @@ FONTS = {
 }
 
 
-def check_view(scene):
-    """Check that the complete view retains every operation, edge and boundary."""
+def layout_for(family):
+    """Read a named family layout, optionally retaining specific carrier anchors."""
+    if family == CARRIER["family"]:
+        return CARRIER
+    if not re.fullmatch("[a-z0-9_-]+", family):
+        raise ValueError(family)
+    layout = json.loads((ROOT / "layouts" / f"{family}.json").read_text())
+    if family != layout["family"]:
+        raise ValueError(family)
+    for section, names in layout.get("carrier_anchors", {}).items():
+        for name in names:
+            layout[section][name] = CARRIER[section][name]
+    return layout
+
+
+def check_view(scene, *, complete=True):
+    """Validate selections, including all boundary ports on the selected edges."""
     view = scene["view"]
-    if scene["layout"] != LAYOUT["family"]:
-        raise ValueError(scene["layout"])
     for label, master in (("nodes", "operations"), ("edges", "edges")):
-        if sorted(view[label]) != sorted(scene[master]):
+        if not set(view[label]) <= scene[master].keys():
+            raise ValueError(label)
+        if complete and sorted(view[label]) != sorted(scene[master]):
             raise ValueError(label)
     boundary = [
-        edge[end]
-        for edge in scene["edges"].values()
+        port
+        for name in view["edges"]
         for end in ("from", "to")
-        if edge[end].startswith("site.")
+        if (port := scene["edges"][name][end]).startswith("site.")
     ]
     if sorted(view["boundary"]) != sorted(boundary):
         raise ValueError(boundary)
@@ -46,7 +62,8 @@ def check_view(scene):
 class Drawing:
     """One fixed projection of a network in color or black ink."""
 
-    def __init__(self, frame, monochrome):
+    def __init__(self, layout, frame, monochrome):
+        self.layout = layout
         x, y, width, height = frame["viewport"]
         self.figure = Figure(figsize=(width / DPI, height / DPI), dpi=DPI)
         FigureCanvasAgg(self.figure)
@@ -58,10 +75,17 @@ class Drawing:
         self.axes.set_axis_off()
         self.monochrome = monochrome
         self.frame = frame
+        if "site" in frame:
+            self.boundary(frame["site"])
+        for bounds in frame.get("groups", {}).values():
+            self.boundary(bounds)
+
+    def boundary(self, box):
+        """A site or a region groups operations without connecting them."""
         self.axes.add_patch(
             Rectangle(
-                frame["site"][:2],
-                *frame["site"][2:],
+                box[:2],
+                *box[2:],
                 fill=False,
                 lw=0.85,
                 ec=STYLE["palette"]["muted"],
@@ -97,7 +121,7 @@ class Drawing:
         )
 
     def pattern(self, box, name):
-        pattern = STYLE["patterns"][name]
+        pattern = self.layout.get("patterns", {}).get(name) or STYLE["patterns"][name]
         color = INK if self.monochrome else STYLE["palette"][pattern["color"]]
         self.axes.add_patch(
             Rectangle(
@@ -113,9 +137,32 @@ class Drawing:
             Rectangle(box[:2], *box[2:], fill=False, ec=INK, lw=0.95, zorder=3),
         )
 
+    def brace(self, start, end, y):
+        """Bind a construction label to the width of one operation."""
+        mid = (start + end) / 2
+        points = [
+            (start, y),
+            (start, y + 5),
+            (start + 7, y + 5),
+            (mid - 7, y + 5),
+            (mid, y + 5),
+            (mid, y + 11),
+            (mid, y + 5),
+            (mid + 7, y + 5),
+            (end - 7, y + 5),
+            (end, y + 5),
+            (end, y),
+        ]
+        bend = [Curve.CURVE3, Curve.CURVE3]
+        codes = [Curve.MOVETO, *bend, Curve.LINETO, *bend, *bend, Curve.LINETO, *bend]
+        color = INK if self.monochrome else STYLE["palette"]["red"]
+        self.axes.add_patch(
+            PathPatch(Curve(points, codes), lw=1, ec=color, fill=False),
+        )
+
     def node(self, node, label):
         self.pattern(node["box"], node["pattern"])
-        self.text(node["at"], label, size=13, bold=True, clear=True)
+        self.text(node["at"], label, size=node.get("size", 13), bold=True, clear=True)
         if "cells" in node:
             # Arrows inside the storage strip use the same ports as the source record.
             x, y, width, height = node["box"]
@@ -136,7 +183,7 @@ class Drawing:
 
     def route(self, points, family, *, directed=True, junction=False):
         """Place the arrow on the last segment, keeping bends orthogonal."""
-        line = STYLE["lines"][family]
+        line = self.layout.get("lines", {}).get(family) or STYLE["lines"][family]
         color = INK if self.monochrome else line["color"]
         style = (0, tuple(line["dash"])) if line["dash"] else "-"
         self.axes.plot(
@@ -173,18 +220,19 @@ class Drawing:
             )
 
     def connect(self, scene):
-        ports = LAYOUT["ports"]
+        ports = self.layout["ports"]
+        resources = scene["resources"] | scene.get("states", {})
         view = scene["view"]
         for name in view["rails"]:
-            points = [ports[p] for p in LAYOUT["rails"][name]]
-            self.route(points, scene["resources"][name]["family"], directed=False)
+            points = [ports[p] for p in self.layout["rails"][name]]
+            self.route(points, resources[name]["family"], directed=False)
         for key in view["edges"]:
             edge = scene["edges"][key]
-            via = LAYOUT["bends"].get(key, [])
+            via = self.layout["bends"].get(key, [])
             points = [ports[edge["from"]], *via, ports[edge["to"]]]
             self.route(
                 points,
-                scene["resources"][edge["resource"]]["family"],
+                resources[edge["resource"]]["family"],
                 directed=key not in view.get("joined", []),
                 junction=edge["to"] in view["junctions"],
             )
@@ -192,26 +240,33 @@ class Drawing:
             self.axes.plot(*ports[port], "o", ms=3, color=INK, zorder=6)
 
     def key(self, name):
-        key = LAYOUT["keys"][name]
+        key = self.layout["keys"][name]
         x, offset = self.frame.get("key_at", {}).get(name, key["at"])
         y = self.frame["keys_y"] + offset
-        if name in STYLE["patterns"]:
+        name = key.get("style", name)
+        if name in STYLE["patterns"] or name in self.layout.get("patterns", {}):
             self.pattern([x, y - 9, 32, 18], name)
-            default = STYLE["patterns"][name]["label"]
+            default = (
+                self.layout.get("patterns", {}).get(name) or STYLE["patterns"][name]
+            )["label"]
         else:
             self.route([(x, y), (x + 32, y)], name)
-            default = STYLE["lines"][name]["label"]
+            default = (self.layout.get("lines", {}).get(name) or STYLE["lines"][name])[
+                "label"
+            ]
         self.text((x + 42, y), key.get("label", default), size=11.5, align="left")
 
     def draw(self, scene):
         view = scene["view"]
         for key in view["nodes"]:
-            node = LAYOUT["nodes"][key]
+            node = self.layout["nodes"][key]
             label = scene.get("node_labels", {}).get(key, node["label"])
             self.node(node, label)
         self.connect(scene)
+        for name in view.get("braces", []):
+            self.brace(**self.layout["braces"][name])
         for name in view["annotations"]:
-            self.text(**LAYOUT["annotations"][name])
+            self.text(**self.layout["annotations"][name])
         for name in view["keys"]:
             self.key(name)
         self.figure.canvas.draw()
@@ -240,13 +295,24 @@ def finish_svg(path, alt):
 
 def render(path, args):
     scene = json.loads(path.read_text())
+    layout = layout_for(scene["layout"])
     check_view(scene)
+    export(scene, layout, path.stem, args)
+    if not args.compare:
+        for detail in scene.get("details", []):
+            selected = scene | detail
+            check_view(selected, complete=False)
+            export(selected, layout, path.stem, args)
+
+
+def export(scene, layout, folder, args):
+    """Use the same positions for the complete view and its detail panels."""
     frame = scene["view"]["comparison_frame" if args.compare else "frame"]
-    out = args.output / path.stem
+    out = args.output / folder
     out.mkdir(parents=True, exist_ok=True)
     stem = "comparison" if args.compare else scene["view"]["name"]
     for edition in ("color", "bw"):
-        drawing = Drawing(LAYOUT["frames"][frame], edition == "bw")
+        drawing = Drawing(layout, layout["frames"][frame], edition == "bw")
         drawing.draw(scene)
         for fmt in args.formats:
             metadata = {"Title": scene["title"]}
@@ -281,6 +347,12 @@ def main():
         action="store_true",
         help="Keep the same viewport for all cases.",
     )
+    parser.add_argument(
+        "--scenes",
+        type=Path,
+        nargs="+",
+        help="Render only these scene files.",
+    )
     args = parser.parse_args()
     with mpl.rc_context(
         {
@@ -292,7 +364,7 @@ def main():
             "pdf.fonttype": 3,
         },
     ):
-        for path in sorted((ROOT / "scenes").glob("*.json")):
+        for path in args.scenes or sorted((ROOT / "scenes").glob("*.json")):
             render(path, args)
 
 

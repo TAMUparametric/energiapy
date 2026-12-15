@@ -50,6 +50,8 @@ you want to answer.
 
       * - Example
         - View
+      * - :doc:`Seattle to Topeka <../seattle_topeka>`
+        - Cases shipped, available supply, market orders and freight by route
       * - :doc:`coffee`
         - Daily cherry purchases and brewed coffee deliveries
       * - :doc:`ivanov_network`

@@ -1,0 +1,211 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "commit": "43cae0ce18a395a4421c0ef3096945063e7b6342",
+    "notebook": "docs/examples/tiny.ipynb",
+    "site": "m.network",
+    "time": "One period (m.horizon).",
+    "locate": "1ec65525"
+  },
+  "variant": "Minimize either time or new paper consumption with the same two routes.",
+  "scope": "All physical input, conversion and delivery connections. The arrows show which routes are available, regardless of the objective.",
+  "layout": "tiny-v1",
+  "resources": {
+    "paper_mix": {
+      "code": "m.paper_mix",
+      "family": "paper",
+      "period": "m.horizon"
+    },
+    "mins": {
+      "code": "m.mins",
+      "family": "minutes",
+      "period": "m.horizon"
+    },
+    "paper_new": {
+      "code": "m.paper_new",
+      "family": "paper",
+      "period": "m.horizon"
+    },
+    "paper_waste": {
+      "code": "m.paper_waste",
+      "family": "paper",
+      "period": "m.horizon"
+    },
+    "paper_clean": {
+      "code": "m.paper_clean",
+      "family": "paper",
+      "period": "m.horizon"
+    }
+  },
+  "operations": {
+    "sort": {
+      "code": "m.sorting",
+      "cell": "1ec65525"
+    },
+    "printer": {
+      "code": "m.get_new_paper_from_printer",
+      "cell": "1ec65525"
+    }
+  },
+  "edges": {
+    "mixed": {
+      "from": "site.mixed",
+      "to": "sort.mixed",
+      "resource": "paper_mix",
+      "links": [
+        [
+          "consume",
+          "1ec65525"
+        ],
+        [
+          "expend",
+          "1ec65525"
+        ]
+      ]
+    },
+    "minutes": {
+      "from": "site.minutes",
+      "to": "time.shared",
+      "resource": "mins",
+      "links": [
+        [
+          "consume",
+          "1ec65525"
+        ]
+      ]
+    },
+    "sorting_time": {
+      "from": "time.shared",
+      "to": "sort.time",
+      "resource": "mins",
+      "links": [
+        [
+          "expend",
+          "1ec65525"
+        ]
+      ]
+    },
+    "printer_time": {
+      "from": "time.shared",
+      "to": "printer.time",
+      "resource": "mins",
+      "links": [
+        [
+          "expend",
+          "1ec65525"
+        ]
+      ]
+    },
+    "new": {
+      "from": "site.new",
+      "to": "printer.new",
+      "resource": "paper_new",
+      "links": [
+        [
+          "consume",
+          "1ec65525"
+        ],
+        [
+          "expend",
+          "1ec65525"
+        ]
+      ]
+    },
+    "waste": {
+      "from": "sort.waste",
+      "to": "site.waste",
+      "resource": "paper_waste",
+      "links": [
+        [
+          "produce",
+          "1ec65525"
+        ],
+        [
+          "release",
+          "1ec65525"
+        ]
+      ]
+    },
+    "sorted": {
+      "from": "sort.clean",
+      "to": "clean.shared",
+      "resource": "paper_clean",
+      "links": [
+        [
+          "produce",
+          "1ec65525"
+        ]
+      ]
+    },
+    "printed": {
+      "from": "printer.clean",
+      "to": "clean.shared",
+      "resource": "paper_clean",
+      "links": [
+        [
+          "produce",
+          "1ec65525"
+        ]
+      ]
+    },
+    "delivery": {
+      "from": "clean.shared",
+      "to": "site.clean",
+      "resource": "paper_clean",
+      "links": [
+        [
+          "release",
+          "1ec65525"
+        ]
+      ]
+    }
+  },
+  "view": {
+    "name": "operating-network",
+    "frame": "paper",
+    "comparison_frame": "paper",
+    "nodes": [
+      "sort",
+      "printer"
+    ],
+    "edges": [
+      "mixed",
+      "minutes",
+      "sorting_time",
+      "printer_time",
+      "new",
+      "waste",
+      "sorted",
+      "printed",
+      "delivery"
+    ],
+    "boundary": [
+      "site.mixed",
+      "site.minutes",
+      "site.new",
+      "site.waste",
+      "site.clean"
+    ],
+    "junctions": [
+      "time.shared",
+      "clean.shared"
+    ],
+    "rails": [],
+    "joined": [],
+    "annotations": [
+      "mixed",
+      "minutes",
+      "new",
+      "waste",
+      "clean"
+    ],
+    "keys": [
+      "materials",
+      "minutes",
+      "paper"
+    ]
+  },
+  "title": "Two routes to clean paper",
+  "caption": "We can sort mixed paper or get new paper from the printer. Both routes take time and contribute to the same minimum delivery.",
+  "alt": "Sorting takes mixed paper and minutes and yields clean paper and waste. The printer takes new paper and minutes and yields clean paper. Together they must deliver at least 20 units of clean paper."
+}
