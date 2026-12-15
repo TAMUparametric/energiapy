@@ -1,0 +1,25 @@
+{
+  "family": "first-model-v1",
+  "carrier_anchors": {
+    "nodes": ["wind_farm"],
+    "ports": ["site.wind", "wind_farm.in", "wind_farm.out", "power.middle", "site.electricity"],
+    "annotations": ["wind", "power"],
+    "keys": ["power_generation"]
+  },
+  "frames": {
+    "full": {"viewport": [0, 0, 720, 244], "site": [74, 42, 525, 150], "keys_y": 216}
+  },
+  "nodes": {},
+  "ports": {"site.grid": [252, 29]},
+  "bends": {},
+  "annotations": {
+    "grid": {"label": "Grid purchases", "at": [252, 14]},
+    "delivery": {"label": "Factory\ndemand", "at": [670, 146]},
+    "balance": {"label": "Each hour", "at": [425, 66], "bold": true, "accent": true},
+    "supply": {"label": "Generation + purchases = delivery", "at": [425, 92]}
+  },
+  "keys": {
+    "feed": {"at": [291, 0], "label": "Wind"},
+    "electricity": {"at": [450, 0]}
+  }
+}

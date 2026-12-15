@@ -1,0 +1,42 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "notebook": "docs/tutorials/getting_started/first_optimization_model.ipynb",
+    "object": "wind_and_grid",
+    "site": "m.network",
+    "time": "Four one-hour periods (m.hour) in one shift (m.shift).",
+    "locate": "build-model"
+  },
+  "variant": "Original and rescheduled factory demand use the same wind farm and grid connection.",
+  "scope": "The physical network shows both sources of electricity. Financial accounting and solved amounts are omitted.",
+  "layout": "first-model-v1",
+  "resources": {
+    "wind": {"code": "m.wind", "family": "feed", "period": "m.hour"},
+    "power": {"code": "m.power", "family": "electricity", "period": "m.hour"}
+  },
+  "operations": {
+    "wind_farm": {"code": "m.farm", "cell": "build-model"}
+  },
+  "edges": {
+    "wind_input": {"from": "site.wind", "to": "wind_farm.in", "resource": "wind", "links": [["consume", "build-model"], ["expend", "build-model"]]},
+    "wind_power": {"from": "wind_farm.out", "to": "power.middle", "resource": "power", "links": [["produce", "build-model"]]},
+    "grid": {"from": "site.grid", "to": "power.middle", "resource": "power", "links": [["consume", "build-model"]]},
+    "delivery": {"from": "power.middle", "to": "site.electricity", "resource": "power", "links": [["release", "build-model"]]}
+  },
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "layers": ["site", "operations", "resources", "boundaries", "key"],
+    "nodes": ["wind_farm"],
+    "edges": ["wind_input", "wind_power", "grid", "delivery"],
+    "boundary": ["site.wind", "site.grid", "site.electricity"],
+    "rails": [],
+    "junctions": ["power.middle"],
+    "annotations": ["wind", "power", "grid", "delivery", "balance", "supply"],
+    "keys": ["power_generation", "feed", "electricity"]
+  },
+  "title": "Electricity for a factory",
+  "caption": "The dot marks the electricity balance. Wind generation and grid purchases together supply the factory each hour.",
+  "alt": "Wind enters the farm. Its electricity joins purchases from the grid and leaves the site to meet the factory demand."
+}
