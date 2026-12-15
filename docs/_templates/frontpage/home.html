@@ -14,10 +14,10 @@
 
   <section aria-labelledby="ep-title" class="ep-opening" id="ep-start">
     <div class="ep-lead" id="decision-making-with-energia">
-      <h1 aria-label="Say, you want to make hydrogen from the Sun and Wind." id="ep-title">
-        <span>Say, you want to make</span>
-        <span>H<sub aria-hidden="true">2</sub>ydrogen</span>
-        <span>from the <span class="ep-sun-word">Sun</span> and <span class="ep-wind-word">Wind</span>.</span>
+      <h1 aria-label="Say, how would you make hydrogen from the Sun and Wind?" id="ep-title">
+        <span>Say, how would you make</span>
+        <span class="ep-hydrogen-word">H<sub aria-hidden="true">2</sub>ydrogen</span>
+        <span>from the <span class="ep-sun-word">Sun</span> and <span class="ep-wind-word">Wind</span>?</span>
       </h1>
       <p class="ep-intro">You’ll need an electrolyzer powered by electricity from solar and wind farms.
         Water serves as the chemical feedstock. The electrolyzer produces both hydrogen and oxygen.</p>
@@ -49,8 +49,8 @@
       <h2 id="ep-close-title">What are you building?</h2>
       <p id="background-and-theory">
         {%- for doc, label, phrase in energia_navigation %}
-          {%- if loop.last %}or {% endif -%}
-          <a href="{{ pathto(doc) }}"{% if doc == 'api' %} id="the-api"{% endif %}>{{ phrase }}</a>
+          {%- if loop.last %}or&nbsp;{% endif -%}
+          <a href="{{ pathto(doc) }}"{% if doc == 'api' %} id="the-api"{% endif %}>{{ phrase }}<span aria-hidden="true">&nbsp;↗</span></a>
           {{- '.' if loop.last else ', ' }}
         {%- endfor -%}
       </p>
