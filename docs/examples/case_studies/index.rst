@@ -56,8 +56,16 @@ you want to answer.
         - Daily cherry purchases and brewed coffee deliveries
       * - :doc:`ivanov_network`
         - Disruption cost and emergency supply
+      * - :doc:`multiscale_network`
+        - Hourly hydrogen receipts and two-hour production totals against A’s budget
       * - :doc:`houston_design`
         - Electricity generation, delivery and stored energy
+      * - :doc:`capacity_expansion`
+        - Annual capacity, additions, retirements and cost components
+      * - :doc:`flexible_dispatch`
+        - Thermal and backup supply, hourly changes and ramp limits
+      * - :doc:`storage_chronology`
+        - Prices, purchases, battery operation and end-of-hour inventory
       * - :doc:`multilocation_hydrogen`
         - Shipments by origin, with separate hydrogen and electricity panels
       * - :doc:`hydrogen_pathways`

@@ -1,0 +1,40 @@
+{
+  "family": "regional-v1",
+  "frames": {
+    "full": {
+      "viewport": [0, 0, 720, 312],
+      "groups": {
+        "country": [58, 12, 604, 198],
+        "west": [77, 53, 353, 139],
+        "east": [449, 53, 194, 139]
+      },
+      "keys_y": 286
+    }
+  },
+  "nodes": {
+    "a": {"box": [97, 102, 122, 62], "pattern": "dec_production", "label": "Plant at A", "at": [158, 133]},
+    "b": {"box": [501, 102, 122, 62], "pattern": "dec_production", "label": "Plant at B", "at": [562, 133]}
+  },
+  "ports": {
+    "site.feed_a": [47, 133], "a.in": [97, 133], "a.out": [219, 133], "market.a": [350, 133],
+    "site.feed_b": [673, 133], "b.in": [623, 133], "b.out": [501, 133], "market.b": [350, 133],
+    "market.pool": [350, 133], "site.demand": [350, 234]
+  },
+  "bends": {},
+  "annotations": {
+    "country": {"label": "Country", "at": [360, 32], "bold": true, "accent": true, "size": 14},
+    "west": {"label": "West", "at": [253, 73], "bold": true},
+    "east": {"label": "East", "at": [546, 73], "bold": true},
+    "feed_a": {"label": "Feed", "at": [23, 133]},
+    "feed_b": {"label": "Feed", "at": [697, 133]},
+    "truck_a": {"label": "Truck\n10 km", "at": [280, 106]},
+    "truck_b": {"label": "Truck\n100 km", "at": [397, 106]},
+    "market": {"label": "Market", "at": [388, 160], "bold": true},
+    "demand": {"label": "Fixed hydrogen delivery", "at": [350, 248]}
+  },
+  "keys": {
+    "dec_production": {"at": [83, 0], "label": "Hydrogen production"},
+    "feed": {"at": [327, 0], "label": "Feed"},
+    "hydrogen": {"at": [475, 0]}
+  }
+}

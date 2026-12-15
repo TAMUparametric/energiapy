@@ -1,0 +1,211 @@
+{
+  "source": {
+    "notebook": "docs/examples/case_studies/multiscale_network.ipynb",
+    "repository": "TAMUparametric/energiapy",
+    "site": "m.country contains m.west (m.a and m.market) and m.east (m.b).",
+    "time": "Four consecutive hours (m.hour) grouped into two two-hour reporting days (m.day).",
+    "locate": "supply-routes"
+  },
+  "variant": "Two directed, lossless truck routes to one market. Only plant A has daily production budgets.",
+  "layout": "regional-v1",
+  "operations": {
+    "a": {
+      "code": "m.plant",
+      "cell": "supply-routes",
+      "site": "m.a"
+    },
+    "b": {
+      "code": "m.plant",
+      "cell": "supply-routes",
+      "site": "m.b"
+    }
+  },
+  "resources": {
+    "feed": {
+      "code": "m.feed",
+      "family": "feed",
+      "period": "m.hour"
+    },
+    "hydrogen": {
+      "code": "m.hydrogen",
+      "family": "hydrogen",
+      "period": "m.hour"
+    }
+  },
+  "edges": {
+    "feed_a": {
+      "from": "site.feed_a",
+      "to": "a.in",
+      "resource": "feed",
+      "links": [
+        [
+          "consume",
+          "supply-routes"
+        ],
+        [
+          "expend",
+          "locations"
+        ]
+      ]
+    },
+    "feed_b": {
+      "from": "site.feed_b",
+      "to": "b.in",
+      "resource": "feed",
+      "links": [
+        [
+          "consume",
+          "supply-routes"
+        ],
+        [
+          "expend",
+          "locations"
+        ]
+      ]
+    },
+    "truck_a": {
+      "from": "a.out",
+      "to": "market.a",
+      "resource": "hydrogen",
+      "links": [
+        [
+          "produce",
+          "locations"
+        ],
+        [
+          "ship_out",
+          "supply-routes"
+        ],
+        [
+          "ship_in",
+          "supply-routes"
+        ]
+      ],
+      "code": "m.truck.operate",
+      "route": "m.a - m.market",
+      "distance_km": 10
+    },
+    "truck_b": {
+      "from": "b.out",
+      "to": "market.b",
+      "resource": "hydrogen",
+      "links": [
+        [
+          "produce",
+          "locations"
+        ],
+        [
+          "ship_out",
+          "supply-routes"
+        ],
+        [
+          "ship_in",
+          "supply-routes"
+        ]
+      ],
+      "code": "m.truck.operate",
+      "route": "m.b - m.market",
+      "distance_km": 100
+    },
+    "delivery": {
+      "from": "market.pool",
+      "to": "site.demand",
+      "resource": "hydrogen",
+      "links": [
+        [
+          "release",
+          "meet-demand"
+        ]
+      ]
+    }
+  },
+  "title": "Daily production budgets and hourly shipments",
+  "alt": "West contains plant A and the market, 10 km apart. Plant B in East supplies the same market over a 100 km route. Both regions belong to Country.",
+  "caption": "The boxes group locations for reporting. Each truck route goes from a plant to the market. Plant A can produce at most 6 tonnes on the first day and 4 on the second.",
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "nodes": [
+      "a",
+      "b"
+    ],
+    "edges": [
+      "feed_a",
+      "feed_b",
+      "truck_a",
+      "truck_b",
+      "delivery"
+    ],
+    "boundary": [
+      "site.feed_a",
+      "site.feed_b",
+      "site.demand"
+    ],
+    "junctions": [
+      "market.a",
+      "market.b",
+      "market.pool"
+    ],
+    "rails": [],
+    "joined": [],
+    "annotations": [
+      "country",
+      "west",
+      "east",
+      "feed_a",
+      "feed_b",
+      "truck_a",
+      "truck_b",
+      "market",
+      "demand"
+    ],
+    "keys": [
+      "dec_production",
+      "feed",
+      "hydrogen"
+    ]
+  },
+  "scope": "The boundaries show reporting groups. Each plant and each route can handle 5 tonnes per hour. The market receives the sum of the two routes.",
+  "relations": {
+    "daily": {
+      "code": [
+        "m.plant.operate",
+        "daily.V()"
+      ],
+      "cells": [
+        "locations",
+        "supply-routes",
+        "daily-sums"
+      ],
+      "hours": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "budget_tonnes": {
+        "a": [
+          6,
+          4
+        ]
+      }
+    },
+    "regions": {
+      "code": [
+        "m.country",
+        "m.west",
+        "m.east"
+      ],
+      "cells": [
+        "locations",
+        "region-reports",
+        "hourly-sums"
+      ]
+    }
+  }
+}
