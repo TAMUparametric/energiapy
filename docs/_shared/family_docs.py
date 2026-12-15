@@ -5,9 +5,9 @@ import tomllib
 from pathlib import Path
 
 FAMILY = (
-    ("gana", "Gana", "Mathematical programming", "gana"),
-    ("energia", "Energia", "Energy systems", "energiapy"),
-    ("vaelchi", "Vaelchi", "Time-series reduction", "vaelchi"),
+    ("gana", "Gana", "For writing mathematical Programs", "gana"),
+    ("energia", "Energia", "For Energy systems Modeling and Optimization", "energiapy"),
+    ("vaelchi", "Vaelchi", "For Time-series clustering", "vaelchi"),
 )
 
 
