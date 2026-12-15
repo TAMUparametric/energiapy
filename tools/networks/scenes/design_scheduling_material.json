@@ -1,0 +1,263 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "commit": "43cae0ce18a395a4421c0ef3096945063e7b6342",
+    "notebook": "docs/examples/design_scheduling_material.ipynb",
+    "site": "m.network",
+    "time": "Four quarters (m.q) in one year (m.y).",
+    "locate": "cb7e5496"
+  },
+  "variant": "Annual design with cement, quarterly scheduling and separate objectives for impact and cost.",
+  "scope": "The three braces show construction requirements per unit of installed size. The arrows show operating flows. The indicator is an account.",
+  "layout": "materials-v1",
+  "resources": {
+    "wind": {
+      "code": "m.wind",
+      "family": "feed",
+      "period": "m.y"
+    },
+    "power": {
+      "code": "m.power",
+      "family": "electricity",
+      "period": "m.q"
+    },
+    "solar": {
+      "code": "m.solar",
+      "family": "feed",
+      "period": "m.q"
+    },
+    "stored": {
+      "code": "m.lii.stored",
+      "family": "electricity",
+      "period": "m.q"
+    }
+  },
+  "operations": {
+    "wind_farm": {
+      "code": "m.wf",
+      "cell": "1ceac5e6"
+    },
+    "pv": {
+      "code": "m.pv",
+      "cell": "1ceac5e6"
+    },
+    "battery": {
+      "code": "m.lii",
+      "cell": "1ceac5e6",
+      "charge": "m.lii.charge",
+      "inventory": "m.lii.inventory",
+      "discharge": "m.lii.discharge"
+    }
+  },
+  "edges": {
+    "wind_input": {
+      "from": "site.wind",
+      "to": "wind_farm.in",
+      "resource": "wind",
+      "links": [
+        [
+          "consume",
+          "1ceac5e6"
+        ],
+        [
+          "expend",
+          "1ceac5e6"
+        ]
+      ]
+    },
+    "wind_power": {
+      "from": "wind_farm.out",
+      "to": "power.middle",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "1ceac5e6"
+        ]
+      ]
+    },
+    "delivery": {
+      "from": "power.middle",
+      "to": "site.electricity",
+      "resource": "power",
+      "links": [
+        [
+          "release",
+          "1ceac5e6"
+        ]
+      ]
+    },
+    "solar_input": {
+      "from": "site.solar",
+      "to": "pv.in",
+      "resource": "solar",
+      "links": [
+        [
+          "consume",
+          "1ceac5e6"
+        ],
+        [
+          "expend",
+          "1ceac5e6"
+        ]
+      ]
+    },
+    "solar_power": {
+      "from": "pv.out",
+      "to": "power.top",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "1ceac5e6"
+        ]
+      ]
+    },
+    "charging": {
+      "from": "power.battery",
+      "to": "charge.in",
+      "resource": "power",
+      "links": [
+        [
+          "expend",
+          "1ceac5e6"
+        ]
+      ]
+    },
+    "into_store": {
+      "from": "charge.out",
+      "to": "stored.in",
+      "resource": "stored",
+      "links": [
+        [
+          "produce",
+          "1ceac5e6"
+        ]
+      ]
+    },
+    "withdrawal": {
+      "from": "stored.out",
+      "to": "discharge.in",
+      "resource": "stored",
+      "links": [
+        [
+          "expend",
+          "1ceac5e6"
+        ]
+      ]
+    },
+    "return": {
+      "from": "discharge.out",
+      "to": "power.return",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "1ceac5e6"
+        ]
+      ]
+    }
+  },
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "layers": [
+      "site",
+      "operations",
+      "resources",
+      "boundaries",
+      "key",
+      "construction"
+    ],
+    "nodes": [
+      "wind_farm",
+      "pv",
+      "battery"
+    ],
+    "edges": [
+      "wind_input",
+      "wind_power",
+      "delivery",
+      "solar_input",
+      "solar_power",
+      "charging",
+      "into_store",
+      "withdrawal",
+      "return"
+    ],
+    "boundary": [
+      "site.wind",
+      "site.electricity",
+      "site.solar"
+    ],
+    "rails": [
+      "power"
+    ],
+    "junctions": [
+      "power.top",
+      "power.middle",
+      "power.battery",
+      "power.return"
+    ],
+    "annotations": [
+      "wind",
+      "power",
+      "minimum",
+      "solar",
+      "cement",
+      "cement_basis",
+      "impact",
+      "pv_cement",
+      "wf_cement",
+      "battery_cement"
+    ],
+    "keys": [
+      "power_generation",
+      "feed",
+      "electricity",
+      "energy_storage"
+    ],
+    "braces": [
+      "pv",
+      "wind_farm",
+      "battery"
+    ]
+  },
+  "title": "Cement for wind, solar and battery construction",
+  "caption": "The braces give the cement needed per unit of installed capacity. Follow the arrows to see which inputs we use when we operate the plants.",
+  "alt": "Solar PV, wind and battery capacity require 560, 400 and 300 units of cement per unit of size. Both generators serve the load and can charge storage.",
+  "node_labels": {
+    "battery": "Li-ion battery"
+  },
+  "construction": {
+    "wind_farm": {
+      "source": "m.wf.capacity",
+      "usage": "m.cement.use",
+      "coefficient": 400,
+      "cell": "35dc4891"
+    },
+    "pv": {
+      "source": "m.pv.capacity",
+      "usage": "m.cement.use",
+      "coefficient": 560,
+      "cell": "35dc4891"
+    },
+    "battery": {
+      "source": "m.lii.capacity",
+      "usage": "m.cement.use",
+      "coefficient": 300,
+      "cell": "35dc4891"
+    }
+  },
+  "accounting": {
+    "capacity": {
+      "code": "m.gwp.emit",
+      "cell": "2db70e09"
+    },
+    "cement": {
+      "code": "m.gwp.emit(m.cement.consume)",
+      "cell": "9ce76f6f"
+    }
+  }
+}

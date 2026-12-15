@@ -1,0 +1,124 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "notebook": "docs/examples/temporal_clustering.ipynb",
+    "site": "One site",
+    "time": "One hour per time step",
+    "locate": "dispatch"
+  },
+  "variant": "The same network serves the full chronology, selected observations and cluster means.",
+  "scope": "No exports or storage. Unused solar potential can be curtailed.",
+  "layout": "representative_periods-v1",
+  "operations": {
+    "pv": {
+      "code": "m.pv",
+      "cell": "dispatch"
+    }
+  },
+  "resources": {
+    "solar": {
+      "code": "m.sun",
+      "family": "feed",
+      "period": "m.hour"
+    },
+    "power": {
+      "code": "m.power",
+      "family": "electricity",
+      "period": "m.hour"
+    }
+  },
+  "edges": {
+    "sunlight": {
+      "from": "site.solar",
+      "to": "pv.in",
+      "resource": "solar",
+      "links": [
+        [
+          "consume",
+          "dispatch"
+        ],
+        [
+          "expend",
+          "dispatch"
+        ]
+      ]
+    },
+    "generation": {
+      "from": "pv.out",
+      "to": "power.middle",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "dispatch"
+        ],
+        [
+          "operate",
+          "dispatch"
+        ]
+      ]
+    },
+    "purchase": {
+      "from": "site.grid",
+      "to": "power.middle",
+      "resource": "power",
+      "links": [
+        [
+          "consume",
+          "dispatch"
+        ]
+      ]
+    },
+    "load": {
+      "from": "power.middle",
+      "to": "site.electricity",
+      "resource": "power",
+      "links": [
+        [
+          "release",
+          "dispatch"
+        ]
+      ]
+    }
+  },
+  "title": "Solar and grid supply at a single site",
+  "caption": "The same plant and grid serve the load in all three models. Only the hourly inputs and their counts change.",
+  "alt": "A 30 MW solar plant and grid purchases at USD 50 per MWh supply a single electricity load. There is no storage or export route.",
+  "view": {
+    "name": "operating-network",
+    "frame": "dispatch",
+    "comparison_frame": "dispatch",
+    "nodes": [
+      "pv"
+    ],
+    "edges": [
+      "sunlight",
+      "generation",
+      "purchase",
+      "load"
+    ],
+    "boundary": [
+      "site.solar",
+      "site.grid",
+      "site.electricity"
+    ],
+    "junctions": [
+      "power.middle"
+    ],
+    "rails": [],
+    "joined": [],
+    "annotations": [
+      "solar",
+      "grid",
+      "power",
+      "load",
+      "capacity",
+      "price"
+    ],
+    "keys": [
+      "power_generation",
+      "feed",
+      "electricity"
+    ]
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "family": "weather-dispatch-v1",
+  "carrier_anchors": {
+    "nodes": [
+      "pv",
+      "wind_farm"
+    ],
+    "ports": [
+      "site.solar",
+      "pv.in",
+      "pv.out",
+      "site.wind",
+      "wind_farm.in",
+      "wind_farm.out",
+      "power.middle",
+      "site.electricity"
+    ],
+    "annotations": [
+      "solar",
+      "wind",
+      "power"
+    ]
+  },
+  "frames": {
+    "physical": {
+      "viewport": [
+        0,
+        0,
+        720,
+        276
+      ],
+      "site": [
+        74,
+        12,
+        525,
+        180
+      ],
+      "keys_y": 252
+    },
+    "inputs": {
+      "viewport": [
+        0,
+        0,
+        720,
+        150
+      ]
+    }
+  },
+  "nodes": {
+    "weather": {
+      "box": [
+        12,
+        49,
+        161,
+        52
+      ],
+      "at": [
+        92.5,
+        75
+      ],
+      "label": "Hourly weather\nSan Jose",
+      "pattern": "data",
+      "size": 12
+    },
+    "inverter": {
+      "box": [
+        218,
+        10,
+        204,
+        52
+      ],
+      "at": [
+        320.0,
+        36
+      ],
+      "label": "PV inverter\nAC output (W)",
+      "pattern": "data",
+      "size": 12
+    },
+    "turbine": {
+      "box": [
+        218,
+        88,
+        204,
+        52
+      ],
+      "at": [
+        320.0,
+        114
+      ],
+      "label": "Wind turbine\nOutput (W)",
+      "pattern": "data",
+      "size": 12
+    },
+    "pv_fraction": {
+      "box": [
+        466,
+        10,
+        242,
+        52
+      ],
+      "at": [
+        587.0,
+        36
+      ],
+      "label": "PV fraction\nDivide by 250 W",
+      "pattern": "data",
+      "size": 12
+    },
+    "wind_fraction": {
+      "box": [
+        466,
+        88,
+        242,
+        52
+      ],
+      "at": [
+        587.0,
+        114
+      ],
+      "label": "Wind fraction\nDivide by 1,800,000 W",
+      "pattern": "data",
+      "size": 12
+    }
+  },
+  "ports": {
+    "site.grid": [
+      252,
+      209
+    ],
+    "weather.sun": [
+      173,
+      63
+    ],
+    "weather.wind": [
+      173,
+      87
+    ],
+    "inverter.in": [
+      218,
+      36
+    ],
+    "inverter.out": [
+      422,
+      36
+    ],
+    "turbine.in": [
+      218,
+      114
+    ],
+    "turbine.out": [
+      422,
+      114
+    ],
+    "pv_fraction.in": [
+      466,
+      36
+    ],
+    "wind_fraction.in": [
+      466,
+      114
+    ]
+  },
+  "bends": {
+    "solar_output": [
+      [
+        252,
+        60
+      ]
+    ],
+    "solar_data": [
+      [
+        195,
+        63
+      ],
+      [
+        195,
+        36
+      ]
+    ],
+    "wind_data": [
+      [
+        195,
+        87
+      ],
+      [
+        195,
+        114
+      ]
+    ]
+  },
+  "annotations": {
+    "grid": {
+      "at": [
+        252,
+        223
+      ],
+      "label": "Grid purchases"
+    },
+    "demand": {
+      "at": [
+        670,
+        146
+      ],
+      "label": "4 MW\nload"
+    },
+    "capacity": {
+      "at": [
+        427,
+        53
+      ],
+      "label": "Installed capacity",
+      "accent": true,
+      "bold": true
+    },
+    "sizes": {
+      "at": [
+        427,
+        78
+      ],
+      "label": "5 MW solar PV and 3.6 MW wind"
+    }
+  },
+  "keys": {
+    "power_generation": {
+      "at": [
+        74,
+        0
+      ]
+    },
+    "feed": {
+      "at": [
+        299,
+        0
+      ],
+      "label": "Sun and wind"
+    },
+    "electricity": {
+      "at": [
+        504,
+        0
+      ]
+    }
+  },
+  "patterns": {
+    "data": {
+      "color": "ink",
+      "hatch": null,
+      "label": "Data"
+    }
+  },
+  "lines": {
+    "mapping": {
+      "color": "#416C88",
+      "dash": [
+        4,
+        2
+      ],
+      "label": "Data transformation"
+    }
+  }
+}

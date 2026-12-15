@@ -1,0 +1,167 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "notebook": "docs/examples/case_studies/sustainable_design.ipynb",
+    "site": "m.network",
+    "time": "One annual period, using the model horizon.",
+    "locate": "indicators"
+  },
+  "variant": "Cost alone and the combined policy use the same solar, wind and annual delivery options.",
+  "layout": "sustainable-design-v1",
+  "operations": {
+    "pv": {
+      "code": "m.solar",
+      "cell": "site"
+    },
+    "wind_farm": {
+      "code": "m.wind",
+      "cell": "site"
+    }
+  },
+  "node_labels": {
+    "pv": "Solar",
+    "wind_farm": "Wind"
+  },
+  "resources": {
+    "sun": {
+      "code": "m.sun",
+      "family": "feed",
+      "period": "m.horizon"
+    },
+    "wind_resource": {
+      "code": "m.wind_resource",
+      "family": "feed",
+      "period": "m.horizon"
+    },
+    "service": {
+      "code": "m.service",
+      "family": "service",
+      "period": "m.horizon"
+    }
+  },
+  "edges": {
+    "sunlight": {
+      "from": "site.solar",
+      "to": "pv.in",
+      "resource": "sun",
+      "links": [
+        [
+          "consume",
+          "site"
+        ],
+        [
+          "expend",
+          "site"
+        ]
+      ]
+    },
+    "wind_input": {
+      "from": "site.wind",
+      "to": "wind_farm.in",
+      "resource": "wind_resource",
+      "links": [
+        [
+          "consume",
+          "site"
+        ],
+        [
+          "expend",
+          "site"
+        ]
+      ]
+    },
+    "solar_output": {
+      "from": "pv.out",
+      "to": "service.junction",
+      "resource": "service",
+      "links": [
+        [
+          "produce",
+          "site"
+        ]
+      ]
+    },
+    "wind_output": {
+      "from": "wind_farm.out",
+      "to": "service.junction",
+      "resource": "service",
+      "links": [
+        [
+          "produce",
+          "site"
+        ]
+      ]
+    },
+    "deliver_service": {
+      "from": "service.junction",
+      "to": "site.service",
+      "resource": "service",
+      "links": [
+        [
+          "release",
+          "site"
+        ]
+      ]
+    }
+  },
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "nodes": [
+      "pv",
+      "wind_farm"
+    ],
+    "edges": [
+      "sunlight",
+      "wind_input",
+      "solar_output",
+      "wind_output",
+      "deliver_service"
+    ],
+    "boundary": [
+      "site.solar",
+      "site.wind",
+      "site.service"
+    ],
+    "junctions": [
+      "service.junction"
+    ],
+    "rails": [],
+    "annotations": [
+      "solar",
+      "wind",
+      "delivery",
+      "service",
+      "title",
+      "decision",
+      "accounts",
+      "measures"
+    ],
+    "keys": [
+      "power_generation",
+      "feed",
+      "service"
+    ]
+  },
+  "relations": {
+    "accounts": {
+      "code": [
+        "m.land.use",
+        "m.land.dispose",
+        "m.jobs.benefit",
+        "m.carbon.emit",
+        "m.budget.spend"
+      ],
+      "cells": [
+        "site",
+        "equipment",
+        "policy"
+      ]
+    }
+  },
+  "scope": "The arrows represent operation. Land occupancy, employment, embodied emissions and cost are based on capacity and are shown outside the physical network.",
+  "title": "Solar and wind for an annual service requirement",
+  "caption": "Solar and wind supply the same service. We account for land, jobs, embodied emissions and cost once, on installed capacity.",
+  "alt": "Sun and wind feed separate processes. Their outputs join to deliver ten service units. The accounting quantities below the site depend on the installed design."
+}

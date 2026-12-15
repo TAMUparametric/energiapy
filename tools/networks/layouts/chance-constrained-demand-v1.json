@@ -1,0 +1,119 @@
+{
+  "family": "chance-constrained-demand-v1",
+  "frames": {
+    "full": {
+      "viewport": [
+        0,
+        0,
+        720,
+        342
+      ],
+      "site": [
+        74,
+        12,
+        517,
+        268
+      ],
+      "keys_y": 311
+    }
+  },
+  "nodes": {},
+  "ports": {},
+  "bends": {},
+  "rails": {
+    "power": [
+      "power.top",
+      "power.lower"
+    ]
+  },
+  "keys": {
+    "power_generation": {
+      "at": [
+        34,
+        0
+      ]
+    },
+    "feed": {
+      "at": [
+        270,
+        0
+      ],
+      "label": "Sun, wind and gas"
+    },
+    "electricity": {
+      "at": [
+        550,
+        0
+      ]
+    }
+  },
+  "annotations": {
+    "load": {
+      "at": [
+        666,
+        146
+      ],
+      "label": "Load"
+    },
+    "target": {
+      "at": [
+        418,
+        48
+      ],
+      "label": "Service target per block",
+      "bold": true,
+      "accent": true
+    },
+    "level": {
+      "at": [
+        418,
+        74
+      ],
+      "label": "50%, 90%, 95% or 99%"
+    },
+    "bound": {
+      "at": [
+        418,
+        216
+      ],
+      "label": "Minimum delivery",
+      "bold": true,
+      "accent": true
+    },
+    "quantile": {
+      "at": [
+        418,
+        241
+      ],
+      "label": "Demand quantile for that block"
+    }
+  },
+  "carrier_anchors": {
+    "nodes": [
+      "pv",
+      "wind_farm",
+      "gas_generator"
+    ],
+    "ports": [
+      "site.solar",
+      "pv.in",
+      "pv.out",
+      "site.wind",
+      "wind_farm.in",
+      "wind_farm.out",
+      "site.gas",
+      "gas_generator.in",
+      "gas_generator.out",
+      "power.top",
+      "power.middle",
+      "power.lower",
+      "site.electricity"
+    ],
+    "annotations": [
+      "solar",
+      "wind",
+      "gas",
+      "power"
+    ]
+  }
+}

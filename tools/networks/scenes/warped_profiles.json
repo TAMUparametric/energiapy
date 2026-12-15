@@ -1,0 +1,131 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "commit": "43cae0ce18a395a4421c0ef3096945063e7b6342",
+    "notebook": "docs/examples/case_studies/warped_profiles.ipynb",
+    "site": "m.network",
+    "time": "m.block. Each occurrence lasts two hours.",
+    "locate": "cell-5"
+  },
+  "variant": "The solar plant has fixed capacity and the grid supplies the balance in each block.",
+  "scope": "The same site serves the detailed and reduced load profiles. No storage or exports.",
+  "layout": "warped-profiles-v1",
+  "resources": {
+    "solar": {
+      "code": "m.sun",
+      "family": "feed",
+      "period": "m.block"
+    },
+    "power": {
+      "code": "m.power",
+      "family": "electricity",
+      "period": "m.block"
+    }
+  },
+  "operations": {
+    "pv": {
+      "code": "m.pv",
+      "cell": "cell-5"
+    }
+  },
+  "edges": {
+    "sunlight": {
+      "from": "site.solar",
+      "to": "pv.in",
+      "resource": "solar",
+      "links": [
+        [
+          "consume",
+          "cell-5"
+        ],
+        [
+          "expend",
+          "cell-5"
+        ]
+      ]
+    },
+    "generation": {
+      "from": "pv.out",
+      "to": "power.middle",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "cell-5"
+        ],
+        [
+          "operate",
+          "cell-5"
+        ]
+      ]
+    },
+    "purchase": {
+      "from": "site.grid",
+      "to": "power.middle",
+      "resource": "power",
+      "links": [
+        [
+          "consume",
+          "cell-5"
+        ]
+      ]
+    },
+    "load": {
+      "from": "power.middle",
+      "to": "site.electricity",
+      "resource": "power",
+      "links": [
+        [
+          "release",
+          "cell-5"
+        ]
+      ]
+    }
+  },
+  "title": "Dispatch for each load and solar profile",
+  "caption": "We dispatch the same 95 MW plant twice. The grid covers any load that PV cannot supply.",
+  "alt": "A 95 MW solar plant and grid purchases feed the same electricity balance. The site delivers the specified load. No power moves between blocks.",
+  "view": {
+    "name": "operating-network",
+    "frame": "dispatch",
+    "comparison_frame": "dispatch",
+    "layers": [
+      "site",
+      "operations",
+      "resources",
+      "boundaries",
+      "key"
+    ],
+    "nodes": [
+      "pv"
+    ],
+    "edges": [
+      "sunlight",
+      "generation",
+      "purchase",
+      "load"
+    ],
+    "boundary": [
+      "site.solar",
+      "site.grid",
+      "site.electricity"
+    ],
+    "rails": [],
+    "junctions": [
+      "power.middle"
+    ],
+    "annotations": [
+      "solar",
+      "power",
+      "load",
+      "grid",
+      "capacity",
+      "unit"
+    ],
+    "keys": [
+      "power_generation",
+      "feed",
+      "electricity"
+    ]
+  }
+}

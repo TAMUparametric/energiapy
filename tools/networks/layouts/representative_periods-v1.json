@@ -1,0 +1,253 @@
+{
+  "family": "representative_periods-v1",
+  "carrier_anchors": {
+    "nodes": [
+      "pv"
+    ],
+    "ports": [
+      "site.solar",
+      "pv.in",
+      "pv.out",
+      "power.top",
+      "power.middle",
+      "site.electricity"
+    ],
+    "annotations": [
+      "solar",
+      "power",
+      "load"
+    ]
+  },
+  "frames": {
+    "dispatch": {
+      "viewport": [
+        0,
+        0,
+        720,
+        225
+      ],
+      "site": [
+        74,
+        12,
+        525,
+        174
+      ],
+      "keys_y": 207
+    },
+    "groups": {
+      "viewport": [
+        0,
+        0,
+        720,
+        187
+      ]
+    }
+  },
+  "patterns": {
+    "data": {
+      "color": "ink",
+      "hatch": null,
+      "label": "Data"
+    }
+  },
+  "lines": {
+    "mapping": {
+      "color": "#416C88",
+      "dash": [
+        4,
+        2
+      ],
+      "label": "Data transformation"
+    }
+  },
+  "nodes": {
+    "pairs": {
+      "box": [
+        10.0,
+        38.5,
+        178,
+        80
+      ],
+      "pattern": "data",
+      "label": "8 hourly pairs",
+      "at": [
+        99,
+        64.5
+      ]
+    },
+    "ahc": {
+      "box": [
+        226.0,
+        38.5,
+        196,
+        80
+      ],
+      "pattern": "data",
+      "label": "2 groups",
+      "at": [
+        324,
+        64.5
+      ]
+    },
+    "pick": {
+      "box": [
+        489.0,
+        5.0,
+        220,
+        62
+      ],
+      "pattern": "data",
+      "label": "Select hours 1 and 5",
+      "at": [
+        599,
+        36
+      ]
+    },
+    "means": {
+      "box": [
+        489.0,
+        90.0,
+        220,
+        62
+      ],
+      "pattern": "data",
+      "label": "Average each group",
+      "at": [
+        599,
+        121
+      ]
+    }
+  },
+  "ports": {
+    "site.grid": [
+      51,
+      146
+    ],
+    "pairs.out": [
+      188,
+      78.5
+    ],
+    "ahc.in": [
+      226,
+      78.5
+    ],
+    "ahc.selected": [
+      422,
+      60
+    ],
+    "ahc.mean": [
+      422,
+      97
+    ],
+    "pick.in": [
+      489,
+      36
+    ],
+    "means.in": [
+      489,
+      121
+    ]
+  },
+  "bends": {
+    "generation": [
+      [
+        252,
+        60
+      ]
+    ],
+    "select": [
+      [
+        465,
+        60
+      ],
+      [
+        465,
+        36
+      ]
+    ],
+    "average": [
+      [
+        465,
+        97
+      ],
+      [
+        465,
+        121
+      ]
+    ]
+  },
+  "annotations": {
+    "grid": {
+      "label": "Grid",
+      "at": [
+        25,
+        146
+      ]
+    },
+    "capacity": {
+      "label": "Solar capacity of 30 MW",
+      "at": [
+        423,
+        52
+      ],
+      "accent": true,
+      "bold": true
+    },
+    "price": {
+      "label": "Grid purchases at USD 50/MWh",
+      "at": [
+        423,
+        82
+      ]
+    },
+    "pair": {
+      "label": "Demand and solar",
+      "at": [
+        99,
+        94
+      ],
+      "size": 11.5
+    },
+    "groups": {
+      "label": "Hours 0–3 and 4–7",
+      "at": [
+        324,
+        94
+      ],
+      "size": 11.5
+    },
+    "counts": {
+      "label": "Each group represents four hours.",
+      "at": [
+        360,
+        170
+      ],
+      "bold": true,
+      "accent": true,
+      "size": 13
+    }
+  },
+  "keys": {
+    "power_generation": {
+      "at": [
+        87,
+        0
+      ],
+      "label": "Power generation"
+    },
+    "feed": {
+      "at": [
+        312,
+        0
+      ],
+      "label": "Sunlight"
+    },
+    "electricity": {
+      "at": [
+        479,
+        0
+      ],
+      "label": "Electricity"
+    }
+  }
+}

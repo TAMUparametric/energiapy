@@ -1,0 +1,291 @@
+{
+  "family": "solution-workflow-v1",
+  "frames": {
+    "service": {
+      "viewport": [
+        0,
+        0,
+        720,
+        150
+      ],
+      "site": [
+        144,
+        12,
+        420,
+        79
+      ]
+    },
+    "recovery": {
+      "viewport": [
+        0,
+        0,
+        720,
+        210
+      ]
+    }
+  },
+  "nodes": {
+    "original": {
+      "box": [
+        10,
+        78,
+        168,
+        54
+      ],
+      "at": [
+        94.0,
+        105
+      ],
+      "label": "Solved model\n6 service units",
+      "pattern": "data",
+      "size": 12
+    },
+    "mps": {
+      "box": [
+        226,
+        9,
+        194,
+        54
+      ],
+      "at": [
+        323.0,
+        36
+      ],
+      "label": "Formulation\nMPS",
+      "pattern": "data",
+      "size": 12
+    },
+    "json": {
+      "box": [
+        226,
+        78,
+        194,
+        54
+      ],
+      "at": [
+        323.0,
+        105
+      ],
+      "label": "Solution record\nJSON",
+      "pattern": "data",
+      "size": 12
+    },
+    "binary": {
+      "box": [
+        226,
+        147,
+        194,
+        54
+      ],
+      "at": [
+        323.0,
+        174
+      ],
+      "label": "Saved solution\n.energia",
+      "pattern": "data",
+      "size": 12
+    },
+    "restored": {
+      "box": [
+        472,
+        43,
+        238,
+        54
+      ],
+      "at": [
+        591.0,
+        70
+      ],
+      "label": "Rebuild with 6 units\nImport solution",
+      "pattern": "data",
+      "size": 12
+    },
+    "changed": {
+      "box": [
+        472,
+        113,
+        238,
+        54
+      ],
+      "at": [
+        591.0,
+        140
+      ],
+      "label": "Rebuild with 7 units\nReject solution",
+      "pattern": "data",
+      "size": 12
+    }
+  },
+  "ports": {
+    "site.purchase": [
+      124,
+      62
+    ],
+    "site.release": [
+      584,
+      62
+    ],
+    "original.mps": [
+      178,
+      90
+    ],
+    "original.json": [
+      178,
+      105
+    ],
+    "original.binary": [
+      178,
+      120
+    ],
+    "mps.in": [
+      226,
+      36
+    ],
+    "json.in": [
+      226,
+      105
+    ],
+    "binary.in": [
+      226,
+      174
+    ],
+    "json.same": [
+      420,
+      91
+    ],
+    "json.change": [
+      420,
+      119
+    ],
+    "restored.in": [
+      472,
+      70
+    ],
+    "changed.in": [
+      472,
+      140
+    ]
+  },
+  "bends": {
+    "matrix": [
+      [
+        201,
+        90
+      ],
+      [
+        201,
+        36
+      ]
+    ],
+    "binary_save": [
+      [
+        201,
+        120
+      ],
+      [
+        201,
+        174
+      ]
+    ],
+    "recover": [
+      [
+        446,
+        91
+      ],
+      [
+        446,
+        70
+      ]
+    ],
+    "reject": [
+      [
+        446,
+        119
+      ],
+      [
+        446,
+        140
+      ]
+    ]
+  },
+  "annotations": {
+    "supply": {
+      "label": "Buy service",
+      "at": [
+        62,
+        62
+      ]
+    },
+    "delivery": {
+      "label": "Deliver\n6 units",
+      "at": [
+        649,
+        62
+      ]
+    },
+    "service": {
+      "label": "Service balance",
+      "at": [
+        354,
+        37
+      ],
+      "bold": true,
+      "accent": true
+    },
+    "price": {
+      "label": "Purchase cost",
+      "at": [
+        214,
+        113
+      ],
+      "bold": true,
+      "accent": true
+    },
+    "cost_rate": {
+      "label": "3 per unit bought",
+      "at": [
+        214,
+        135
+      ]
+    },
+    "score": {
+      "label": "Service score",
+      "at": [
+        506,
+        113
+      ],
+      "bold": true,
+      "accent": true
+    },
+    "credit_rate": {
+      "label": "2 points per unit delivered",
+      "at": [
+        506,
+        135
+      ]
+    }
+  },
+  "patterns": {
+    "data": {
+      "color": "ink",
+      "hatch": null,
+      "label": "Data"
+    }
+  },
+  "lines": {
+    "mapping": {
+      "color": "#416C88",
+      "dash": [
+        4,
+        2
+      ],
+      "label": "Data operation"
+    },
+    "service": {
+      "color": "#303030",
+      "dash": [],
+      "label": "Service"
+    }
+  },
+  "keys": {}
+}

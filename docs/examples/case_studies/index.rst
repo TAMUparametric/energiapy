@@ -50,30 +50,54 @@ you want to answer.
 
       * - Example
         - View
+      * - :doc:`Material and operating modes <../material_process_modes>`
+        - Construction choices, electricity output, electrolyzer demand and price bands
+      * - :doc:`Seattle to Topeka <../seattle_topeka>`
+        - Cases shipped, available supply, market orders and freight by route
+      * - :doc:`Weighted representative periods <../temporal_clustering>`
+        - Hourly profiles, grid purchases and the cost of using representative hours
+      * - :doc:`Weather to dispatch <../weather_to_dispatch>`
+        - Hourly availability, solar and wind generation, grid purchases and demand
       * - :doc:`coffee`
-        - Daily cherry purchases and brewed coffee deliveries
+        - Daily cherry purchases and brewed coffee deliveries in tonnes
       * - :doc:`ivanov_network`
-        - Disruption cost and emergency supply
+        - Disruption cost, emergency supply and arrivals by route
+      * - :doc:`multiscale_network`
+        - Hourly hydrogen receipts and two-hour production totals against A’s budget
       * - :doc:`houston_design`
-        - Electricity generation, delivery and stored energy
+        - Installed capacities, power and hydrogen delivery, and battery inventory
+      * - :doc:`capacity_expansion`
+        - Annual capacity, additions, retirements and cost components
+      * - :doc:`flexible_dispatch`
+        - Thermal and backup supply, hourly changes and ramp limits
+      * - :doc:`storage_chronology`
+        - Prices, purchases, battery operation and end-of-hour inventory
+      * - :doc:`industrial_energy_hub`
+        - Hourly electricity, heat and cooling, energy purchases, cost and gas emissions
+      * - :doc:`sustainable_design`
+        - Solar and wind capacity, cost, land, employment and emissions under policy limits
       * - :doc:`multilocation_hydrogen`
-        - Shipments by origin, with separate hydrogen and electricity panels
+        - Hydrogen and electricity shipments by origin for rail and grid service
       * - :doc:`hydrogen_pathways`
-        - Planning cost and residual emissions
+        - Capacity additions, installed capacity, planning cost and vented carbon dioxide
       * - :doc:`materials_and_emissions`
-        - Cost and embodied emissions at three solved designs
+        - PV capacity, battery space, cost and embodied emissions for three designs
+      * - :doc:`time_varying_emissions`
+        - Hourly grid factors, hydrogen deliveries and costs of daily emissions reductions
+      * - :doc:`scope_three_emissions`
+        - Plant capacities, hourly hydrogen supply, construction emissions and annual costs
       * - :doc:`materials_mobility_nexus`
         - Vehicle materials, electricity schedules and Texas mobility
       * - :doc:`renewable_production`
-        - Sales, unmet demand and electricity purchases
+        - Stage production, sales, unmet demand, inventories and grid purchases
       * - :doc:`parametric_hydrogen`
-        - Generation mix at two evaluated parameter realizations
+        - Dispatch regions and generation for two combinations of demand and available water
       * - :doc:`chance_constrained_demand`
-        - Demand intervals, a one-sided service threshold and reliability cost
+        - Demand intervals, service thresholds, daily cost and installed capacity
       * - :doc:`hydrogen_flexibility`
-        - Supply cost and unmet demand across shortage penalties
+        - Supply cost, unmet hydrogen and the two production routes by block
       * - :doc:`warped_profiles`
-        - Original and reduced profiles on the source coordinates
+        - Two-hour counts, aligned profiles, daily grid energy and peak purchases
 
 For help selecting a result or exporting a figure, see
 :doc:`../../tutorials/plotting/index`.

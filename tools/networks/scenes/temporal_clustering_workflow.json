@@ -1,0 +1,111 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "notebook": "docs/examples/temporal_clustering.ipynb",
+    "time": "Eight ordered pairs of demand and solar availability.",
+    "locate": "cluster"
+  },
+  "variant": "Two ways to represent the same groups.",
+  "scope": "The arrows describe transformations of the input data.",
+  "layout": "representative_periods-v1",
+  "operations": {
+    "pairs": {
+      "code": "data",
+      "cell": "observations"
+    },
+    "ahc": {
+      "code": "selection",
+      "cell": "cluster"
+    },
+    "pick": {
+      "code": "representatives",
+      "cell": "profiles"
+    },
+    "means": {
+      "code": "means",
+      "cell": "profiles"
+    }
+  },
+  "resources": {
+    "pairs": {
+      "code": "data",
+      "family": "mapping"
+    },
+    "groups": {
+      "code": "labels",
+      "family": "mapping"
+    }
+  },
+  "edges": {
+    "group": {
+      "from": "pairs.out",
+      "to": "ahc.in",
+      "resource": "pairs",
+      "links": [
+        [
+          "scaling",
+          "cluster"
+        ],
+        [
+          "ahc",
+          "cluster"
+        ]
+      ]
+    },
+    "select": {
+      "from": "ahc.selected",
+      "to": "pick.in",
+      "resource": "groups",
+      "links": [
+        [
+          "representative_indices",
+          "profiles"
+        ]
+      ]
+    },
+    "average": {
+      "from": "ahc.mean",
+      "to": "means.in",
+      "resource": "groups",
+      "links": [
+        [
+          "labels",
+          "profiles"
+        ],
+        [
+          "mean",
+          "profiles"
+        ]
+      ]
+    }
+  },
+  "title": "Two reduced profiles from the same groups of hours",
+  "caption": "Both reductions use the same two groups. Each gives us two demand and solar pairs, with four occurrences per pair.",
+  "alt": "Eight pairs of readings form two consecutive groups, hours 0 to 3 and 4 to 7. We can take hours 1 and 5 or average each group. Each reduced point counts four times.",
+  "view": {
+    "name": "reduction",
+    "frame": "groups",
+    "comparison_frame": "groups",
+    "nodes": [
+      "pairs",
+      "ahc",
+      "pick",
+      "means"
+    ],
+    "edges": [
+      "group",
+      "select",
+      "average"
+    ],
+    "boundary": [],
+    "junctions": [],
+    "rails": [],
+    "joined": [],
+    "annotations": [
+      "pair",
+      "groups",
+      "counts"
+    ],
+    "keys": []
+  }
+}

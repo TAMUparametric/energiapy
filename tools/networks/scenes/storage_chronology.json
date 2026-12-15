@@ -1,0 +1,158 @@
+{
+  "source": {
+    "notebook": "docs/examples/case_studies/storage_chronology.ipynb",
+    "repository": "TAMUparametric/energiapy",
+    "site": "m.network",
+    "time": "Six one-hour intervals (m.hour) in a day (m.day).",
+    "locate": "run-storage"
+  },
+  "variant": "The battery starts empty. The required final inventory is either 0 or 3 MWh.",
+  "layout": "chronology-v1",
+  "operations": {
+    "battery": {
+      "code": "m.battery",
+      "cell": "battery",
+      "charge": "m.battery.charge",
+      "inventory": "m.battery.inventory",
+      "discharge": "m.battery.discharge"
+    }
+  },
+  "resources": {
+    "power": {
+      "code": "m.power",
+      "family": "electricity",
+      "period": "m.hour"
+    },
+    "stored": {
+      "code": "m.battery.stored",
+      "family": "electricity",
+      "period": "m.hour"
+    }
+  },
+  "edges": {
+    "purchase": {
+      "from": "site.purchase",
+      "to": "power.middle",
+      "resource": "power",
+      "links": [
+        [
+          "consume",
+          "battery"
+        ]
+      ]
+    },
+    "charge": {
+      "from": "power.battery",
+      "to": "charge.in",
+      "resource": "power",
+      "links": [
+        [
+          "expend",
+          "battery"
+        ]
+      ]
+    },
+    "store": {
+      "from": "charge.out",
+      "to": "stored.in",
+      "resource": "stored",
+      "links": [
+        [
+          "produce",
+          "battery"
+        ]
+      ]
+    },
+    "withdraw": {
+      "from": "stored.out",
+      "to": "discharge.in",
+      "resource": "stored",
+      "links": [
+        [
+          "expend",
+          "battery"
+        ]
+      ]
+    },
+    "return": {
+      "from": "discharge.out",
+      "to": "power.return",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "battery"
+        ]
+      ]
+    },
+    "delivery": {
+      "from": "power.middle",
+      "to": "site.electricity",
+      "resource": "power",
+      "links": [
+        [
+          "release",
+          "battery"
+        ]
+      ]
+    }
+  },
+  "title": "Storage and terminal reserve",
+  "alt": "Purchases supply a fixed load and charge a battery. Energy returns to the load through a discharge process with 90% efficiency. Inventory starts at zero and ends at 0 or 3 MWh.",
+  "caption": "We measure charging at the battery inlet and discharge where electricity returns to the customer’s supply. The battery can hold 8 MWh.",
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "nodes": [
+      "battery"
+    ],
+    "edges": [
+      "purchase",
+      "charge",
+      "store",
+      "withdraw",
+      "return",
+      "delivery"
+    ],
+    "boundary": [
+      "site.purchase",
+      "site.electricity"
+    ],
+    "junctions": [
+      "power.middle",
+      "power.return"
+    ],
+    "rails": [
+      "power"
+    ],
+    "joined": [],
+    "annotations": [
+      "purchase",
+      "delivery",
+      "stock",
+      "opening",
+      "capacity",
+      "reserve",
+      "yield"
+    ],
+    "keys": [
+      "energy_storage",
+      "electricity"
+    ]
+  },
+  "scope": "One electricity balance links purchases, charging, delivered discharge and fixed demand. Inventory limits and endpoints refer to the stored resource.",
+  "relations": {
+    "inventory": {
+      "code": [
+        "m.battery.inventory",
+        "m.program.terminal_inventory"
+      ],
+      "cells": [
+        "battery",
+        "run-storage",
+        "compare-endpoints"
+      ]
+    }
+  }
+}

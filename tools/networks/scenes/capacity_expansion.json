@@ -1,0 +1,119 @@
+{
+  "source": {
+    "notebook": "docs/examples/case_studies/capacity_expansion.ipynb",
+    "repository": "TAMUparametric/energiapy",
+    "site": "m.network",
+    "time": "Three years (m.year) together or one at a time.",
+    "locate": "plan"
+  },
+  "variant": "Annual capacity additions and retirements with one unit of service per unit of feed.",
+  "layout": "capacity-v1",
+  "operations": {
+    "plant": {
+      "code": "m.plant",
+      "cell": "plant"
+    }
+  },
+  "resources": {
+    "feed": {
+      "code": "m.feed",
+      "family": "feed",
+      "period": "m.year"
+    },
+    "service": {
+      "code": "m.service",
+      "family": "service",
+      "period": "m.year"
+    }
+  },
+  "edges": {
+    "supply": {
+      "from": "site.feed",
+      "to": "plant.in",
+      "resource": "feed",
+      "links": [
+        [
+          "consume",
+          "plant"
+        ],
+        [
+          "expend",
+          "plant"
+        ]
+      ]
+    },
+    "delivery": {
+      "from": "plant.out",
+      "to": "site.service",
+      "resource": "service",
+      "links": [
+        [
+          "produce",
+          "plant"
+        ],
+        [
+          "release",
+          "plant"
+        ]
+      ]
+    }
+  },
+  "title": "Capacity expansion and retirement",
+  "alt": "Feed enters one plant and leaves as service. Each year we add new capacity to the opening stock and subtract retirements.",
+  "caption": "One unit of feed yields one unit of service. Capacity carries over to the next year. Unused service cannot be saved.",
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "nodes": [
+      "plant"
+    ],
+    "edges": [
+      "supply",
+      "delivery"
+    ],
+    "boundary": [
+      "site.feed",
+      "site.service"
+    ],
+    "junctions": [],
+    "rails": [],
+    "joined": [],
+    "annotations": [
+      "feed",
+      "service",
+      "stock",
+      "opening",
+      "addition",
+      "retirement",
+      "closing",
+      "plus",
+      "minus",
+      "becomes",
+      "initial",
+      "carry"
+    ],
+    "keys": [
+      "conversion",
+      "feed",
+      "service"
+    ]
+  },
+  "scope": "Physical operation above and annual stock changes below. The opening stock for year one is two units under both policies.",
+  "relations": {
+    "stock": {
+      "code": [
+        "m.plant.capacity",
+        "m.plant.setup",
+        "m.plant.dismantle"
+      ],
+      "cells": [
+        "plant",
+        "annual-stock",
+        "plan",
+        "solve-together",
+        "carry-the-stock"
+      ]
+    }
+  }
+}

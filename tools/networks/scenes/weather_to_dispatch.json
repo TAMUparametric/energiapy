@@ -1,0 +1,282 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "notebook": "docs/examples/weather_to_dispatch.ipynb",
+    "site": "m.network",
+    "time": "24 one-hour intervals (m.hour) in a single day (m.day).",
+    "locate": "plants"
+  },
+  "variant": "Fixed renewable capacity and load with hourly weather-dependent upper bounds.",
+  "scope": "The operating network is the physical site. The separate weather view describes only input calculations.",
+  "layout": "weather-dispatch-v1",
+  "resources": {
+    "sun": {
+      "code": "m.sun",
+      "family": "feed",
+      "period": "m.hour"
+    },
+    "wind_resource": {
+      "code": "m.wind_resource",
+      "family": "feed",
+      "period": "m.hour"
+    },
+    "power": {
+      "code": "m.power",
+      "family": "electricity",
+      "period": "m.hour"
+    }
+  },
+  "operations": {
+    "pv": {
+      "code": "m.pv",
+      "cell": "plants"
+    },
+    "wind_farm": {
+      "code": "m.wind",
+      "cell": "plants"
+    }
+  },
+  "edges": {
+    "sunlight": {
+      "from": "site.solar",
+      "to": "pv.in",
+      "resource": "sun",
+      "links": [
+        [
+          "consume",
+          "site"
+        ],
+        [
+          "expend",
+          "plants"
+        ]
+      ]
+    },
+    "wind_input": {
+      "from": "site.wind",
+      "to": "wind_farm.in",
+      "resource": "wind_resource",
+      "links": [
+        [
+          "consume",
+          "site"
+        ],
+        [
+          "expend",
+          "plants"
+        ]
+      ]
+    },
+    "solar_output": {
+      "from": "pv.out",
+      "to": "power.middle",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "plants"
+        ]
+      ]
+    },
+    "wind_output": {
+      "from": "wind_farm.out",
+      "to": "power.middle",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "plants"
+        ]
+      ]
+    },
+    "purchase": {
+      "from": "site.grid",
+      "to": "power.middle",
+      "resource": "power",
+      "links": [
+        [
+          "consume",
+          "site"
+        ]
+      ]
+    },
+    "delivery": {
+      "from": "power.middle",
+      "to": "site.electricity",
+      "resource": "power",
+      "links": [
+        [
+          "release",
+          "site"
+        ]
+      ]
+    }
+  },
+  "view": {
+    "name": "operating-network",
+    "frame": "physical",
+    "comparison_frame": "physical",
+    "layers": [
+      "site",
+      "operations",
+      "resources",
+      "boundaries",
+      "key"
+    ],
+    "nodes": [
+      "pv",
+      "wind_farm"
+    ],
+    "edges": [
+      "sunlight",
+      "wind_input",
+      "solar_output",
+      "wind_output",
+      "purchase",
+      "delivery"
+    ],
+    "boundary": [
+      "site.solar",
+      "site.wind",
+      "site.grid",
+      "site.electricity"
+    ],
+    "rails": [],
+    "junctions": [
+      "power.middle"
+    ],
+    "annotations": [
+      "solar",
+      "wind",
+      "grid",
+      "demand",
+      "power",
+      "capacity",
+      "sizes"
+    ],
+    "keys": [
+      "power_generation",
+      "feed",
+      "electricity"
+    ]
+  },
+  "title": "Hourly electricity supply",
+  "caption": "Solar, wind and grid purchases meet at the electricity balance. There is no storage or export.",
+  "alt": "A 5 MW solar plant, a 3.6 MW wind farm and grid purchases supply a constant 4 MW load.",
+  "details": [
+    {
+      "operations": {
+        "weather": {
+          "code": "weather",
+          "cell": "weather"
+        },
+        "inverter": {
+          "code": "pv_watts",
+          "cell": "adapters"
+        },
+        "turbine": {
+          "code": "wind_watts",
+          "cell": "adapters"
+        },
+        "pv_fraction": {
+          "code": "pv_factor",
+          "cell": "fractions"
+        },
+        "wind_fraction": {
+          "code": "wind_factor",
+          "cell": "fractions"
+        }
+      },
+      "resources": {
+        "weather": {
+          "code": "weather",
+          "family": "mapping"
+        },
+        "pv_watts": {
+          "code": "pv_watts",
+          "family": "mapping"
+        },
+        "wind_watts": {
+          "code": "wind_watts",
+          "family": "mapping"
+        }
+      },
+      "edges": {
+        "solar_data": {
+          "from": "weather.sun",
+          "to": "inverter.in",
+          "resource": "weather",
+          "links": [
+            [
+              "pvlib",
+              "adapters"
+            ]
+          ]
+        },
+        "wind_data": {
+          "from": "weather.wind",
+          "to": "turbine.in",
+          "resource": "weather",
+          "links": [
+            [
+              "windpowerlib",
+              "adapters"
+            ]
+          ]
+        },
+        "pv_rating": {
+          "from": "inverter.out",
+          "to": "pv_fraction.in",
+          "resource": "pv_watts",
+          "links": [
+            [
+              "pv_factor",
+              "fractions"
+            ]
+          ]
+        },
+        "wind_rating": {
+          "from": "turbine.out",
+          "to": "wind_fraction.in",
+          "resource": "wind_watts",
+          "links": [
+            [
+              "wind_factor",
+              "fractions"
+            ]
+          ]
+        }
+      },
+      "view": {
+        "name": "weather-inputs",
+        "frame": "inputs",
+        "comparison_frame": "inputs",
+        "layers": [
+          "data",
+          "transformations"
+        ],
+        "nodes": [
+          "weather",
+          "inverter",
+          "turbine",
+          "pv_fraction",
+          "wind_fraction"
+        ],
+        "edges": [
+          "solar_data",
+          "wind_data",
+          "pv_rating",
+          "wind_rating"
+        ],
+        "boundary": [],
+        "rails": [],
+        "junctions": [],
+        "annotations": [],
+        "keys": []
+      },
+      "title": "From weather to available fractions",
+      "caption": "Each dashed arrow is a calculation on the hourly data. Each branch gives one fraction per hour.",
+      "alt": "Weather determines watts per device. Dividing solar AC power by 250 W and turbine power by 1,800,000 W gives the two available fractions."
+    }
+  ]
+}

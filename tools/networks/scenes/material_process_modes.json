@@ -1,0 +1,277 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "commit": "43cae0ce18a395a4421c0ef3096945063e7b6342",
+    "notebook": "docs/examples/material_process_modes.ipynb",
+    "site": "m.network",
+    "time": "Four quarters (m.q) in one year (m.y).",
+    "locate": "155faa93"
+  },
+  "variant": "Quarterly operating modes and annual capacity by construction recipe. Generation availability limits apply to each plant total.",
+  "scope": "Arrows show operating connections. Braces list alternative construction recipes in source order, separately from operating-mode allocations and indicator accounts.",
+  "layout": "materials-v1",
+  "resources": {
+    "wind": {
+      "code": "m.wind",
+      "family": "feed",
+      "period": "m.y"
+    },
+    "power": {
+      "code": "m.power",
+      "family": "electricity",
+      "period": "m.q"
+    },
+    "solar": {
+      "code": "m.solar",
+      "family": "feed",
+      "period": "m.y"
+    },
+    "stored": {
+      "code": "m.lii.stored",
+      "family": "electricity",
+      "period": "m.q"
+    }
+  },
+  "operations": {
+    "wind_farm": {
+      "code": "m.wf",
+      "cell": "d1b3534f"
+    },
+    "pv": {
+      "code": "m.pv",
+      "cell": "9060424b"
+    },
+    "battery": {
+      "code": "m.lii",
+      "cell": "e75f80e3",
+      "charge": "m.lii.charge",
+      "inventory": "m.lii.inventory",
+      "discharge": "m.lii.discharge"
+    }
+  },
+  "edges": {
+    "wind_input": {
+      "from": "site.wind",
+      "to": "wind_farm.in",
+      "resource": "wind",
+      "links": [
+        [
+          "consume",
+          "0e78740e"
+        ],
+        [
+          "expend",
+          "71f60161"
+        ]
+      ]
+    },
+    "wind_power": {
+      "from": "wind_farm.out",
+      "to": "power.middle",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "71f60161"
+        ]
+      ]
+    },
+    "delivery": {
+      "from": "power.middle",
+      "to": "site.electricity",
+      "resource": "power",
+      "links": [
+        [
+          "release",
+          "0e78740e"
+        ]
+      ]
+    },
+    "solar_input": {
+      "from": "site.solar",
+      "to": "pv.in",
+      "resource": "solar",
+      "links": [
+        [
+          "consume",
+          "0e78740e"
+        ],
+        [
+          "expend",
+          "9060424b"
+        ]
+      ]
+    },
+    "solar_power": {
+      "from": "pv.out",
+      "to": "power.top",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "9060424b"
+        ]
+      ]
+    },
+    "charging": {
+      "from": "power.battery",
+      "to": "charge.in",
+      "resource": "power",
+      "links": [
+        [
+          "expend",
+          "e75f80e3"
+        ]
+      ]
+    },
+    "into_store": {
+      "from": "charge.out",
+      "to": "stored.in",
+      "resource": "stored",
+      "links": [
+        [
+          "produce",
+          "e75f80e3"
+        ]
+      ]
+    },
+    "withdrawal": {
+      "from": "stored.out",
+      "to": "discharge.in",
+      "resource": "stored",
+      "links": [
+        [
+          "expend",
+          "e75f80e3"
+        ]
+      ]
+    },
+    "return": {
+      "from": "discharge.out",
+      "to": "power.return",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "e75f80e3"
+        ]
+      ]
+    }
+  },
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "layers": [
+      "site",
+      "operations",
+      "resources",
+      "boundaries",
+      "key",
+      "construction"
+    ],
+    "nodes": [
+      "wind_farm",
+      "pv",
+      "battery"
+    ],
+    "edges": [
+      "wind_input",
+      "wind_power",
+      "delivery",
+      "solar_input",
+      "solar_power",
+      "charging",
+      "into_store",
+      "withdrawal",
+      "return"
+    ],
+    "boundary": [
+      "site.wind",
+      "site.electricity",
+      "site.solar"
+    ],
+    "rails": [
+      "power"
+    ],
+    "junctions": [
+      "power.top",
+      "power.middle",
+      "power.battery",
+      "power.return"
+    ],
+    "annotations": [
+      "wind",
+      "power",
+      "minimum",
+      "solar",
+      "options",
+      "mode_basis",
+      "mode_supply",
+      "pv_modes",
+      "wf_modes",
+      "battery_modes"
+    ],
+    "keys": [
+      "power_generation",
+      "feed",
+      "electricity",
+      "energy_storage"
+    ],
+    "braces": [
+      "pv",
+      "wind_farm",
+      "battery"
+    ]
+  },
+  "title": "Two construction recipes per technology",
+  "caption": "The first wind recipe uses more concrete and the second more steel. Each generator still feeds one electricity balance. The battery recipes apply to the storage space.",
+  "alt": "Wind can use more concrete or more steel, PV uses mono or poly silicon and the battery uses lib or lir alongside steel. Both generators can supply the customer and charge the battery.",
+  "node_labels": {
+    "battery": "Li-ion battery"
+  },
+  "construction": {
+    "wind_farm": {
+      "code": "m.wf.construction",
+      "cell": "5a781f1f",
+      "modes": [
+        {
+          "steel": 109.9,
+          "concrete": 398.7
+        },
+        {
+          "steel": 249.605,
+          "concrete": 12.4
+        }
+      ]
+    },
+    "pv": {
+      "code": "m.pv.construction",
+      "cell": "9060424b",
+      "modes": [
+        {
+          "glass": 70,
+          "si_mono": 7
+        },
+        {
+          "glass": 70,
+          "si_poly": 7
+        }
+      ]
+    },
+    "battery": {
+      "code": "m.lii.construction",
+      "cell": "e75f80e3",
+      "modes": [
+        {
+          "lib": 0.137,
+          "steel": 1.165
+        },
+        {
+          "lir": 0.137,
+          "steel": 1.165
+        }
+      ]
+    }
+  }
+}
