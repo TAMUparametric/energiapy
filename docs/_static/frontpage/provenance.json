@@ -1,0 +1,330 @@
+{
+  "source_repository": "TAMUparametric/energiapy",
+  "source_commit": "571b48255a6d6b972feb149640b03885f787bd66",
+  "runtime": {
+    "python": "3.12.16",
+    "energiapy": "2.3.0, source at pinned commit",
+    "gana": "1.7.0",
+    "highspy": "1.16.1",
+    "matplotlib": "3.10.8"
+  },
+  "export_policy": "Original plotted values and physical layout; outlined SVG, vector PDF, 600 dpi PNG. No raster enlargement or pixel-derived data.",
+  "figures": {
+    "mobility_frontier": {
+      "notebook": "docs/examples/case_studies/materials_mobility_nexus.ipynb",
+      "notebook_sha256": "a087d9e11a5e9bbd36c4342130ab67fb031c2ba32dc4c64626106d033b13f881",
+      "data_origin": "Exact full-precision literal arrays retained in notebook code",
+      "comparison": [
+        {
+          "status": "Exact literals used from source cells 89 and 91; no optimization rerun"
+        }
+      ],
+      "full_precision_data": {
+        "name": "mobility_frontier-data.json",
+        "sha256": "da43e90ae93d7cebd33ae5c4ad1bd9bcf5423ade7e2517b48cea88813ff80d0a"
+      },
+      "files": [
+        {
+          "name": "mobility_frontier.svg",
+          "bytes": 40200,
+          "sha256": "8331ee5446fc91deb30cba81d84702546fb225acef75c4f0d4358ff5f03c46fa",
+          "source_export_sha256": "7d9b0619d832728e6b414cf8342a9ced8d096ba9dceebb0dd7b5253b288aaa73",
+          "source_export_bytes": 41045
+        },
+        {
+          "name": "mobility_frontier.pdf",
+          "bytes": 16244,
+          "sha256": "02b15cb2bf56ec3597539d085ee72e4ed74170d4d87a7d986388576434577fe3"
+        },
+        {
+          "name": "mobility_frontier.png",
+          "bytes": 242713,
+          "sha256": "21e590d971dd63f50d98ce9c1df31eca822aa46777520df6e879aa4ecff95415",
+          "pixels": [
+            4320,
+            2280
+          ]
+        }
+      ],
+      "original_png_pixels": [
+        731,
+        391
+      ],
+      "svg_contains_raster_images": false,
+      "new_png_pixels": [
+        4320,
+        2280
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ]
+    },
+    "storage_inventory": {
+      "notebook": "docs/examples/case_studies/storage_chronology.ipynb",
+      "notebook_sha256": "900094ef67977dc126d89502ec8f0a8c2a138330603fb12bfadc784aba9ed005",
+      "data_origin": "Full-precision results from unchanged compact model; cached schedules and objectives checked at displayed precision",
+      "comparison": [
+        {
+          "cell_1_based": 27,
+          "rows": 6,
+          "columns": 4,
+          "max_displayed_numeric_difference": 0.0,
+          "status": "matches cached table at its displayed precision"
+        },
+        {
+          "cell_1_based": 29,
+          "rows": 3,
+          "columns": 4,
+          "max_displayed_numeric_difference": 0.0,
+          "status": "matches cached table at its displayed precision"
+        },
+        {
+          "cell_1_based": 40,
+          "rows": 2,
+          "columns": 3,
+          "max_displayed_numeric_difference": 0.0,
+          "status": "matches cached table at its displayed precision"
+        }
+      ],
+      "full_precision_data": {
+        "name": "storage_inventory-data.json",
+        "sha256": "e284829273dea76c3e5227859b66498a4ea62549667fdb180666b26b309ea201"
+      },
+      "files": [
+        {
+          "name": "storage_inventory.svg",
+          "bytes": 38665,
+          "sha256": "dd37a8f27cf1fd1adca8a08f206dea8d5996c4918411234c94f072aa47b27e4a",
+          "source_export_sha256": "6c00f48be7c627b74e6a7523d6062cdb70a12f5b0547e84fc9d57d6dcc102ef0",
+          "source_export_bytes": 39542
+        },
+        {
+          "name": "storage_inventory.pdf",
+          "bytes": 16610,
+          "sha256": "13a3f78299a4bce540d13cd2a0190d607db4f0f256c3478d27dd5e1bc23713df"
+        },
+        {
+          "name": "storage_inventory.png",
+          "bytes": 205410,
+          "sha256": "77439da18f9e546b538d89757c3e728a61e76e3d622a0fd0c5b15c1305dcf98e",
+          "pixels": [
+            3840,
+            2160
+          ]
+        }
+      ],
+      "original_png_pixels": [
+        651,
+        371
+      ],
+      "svg_contains_raster_images": false,
+      "new_png_pixels": [
+        3840,
+        2160
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ]
+    },
+    "industrial_dispatch": {
+      "notebook": "docs/examples/case_studies/industrial_energy_hub.ipynb",
+      "notebook_sha256": "cadc30373a0e93bf09ff06eff01cf039466e35dd47f141de73d4c61379b39559",
+      "data_origin": "Full-precision results from unchanged compact model; cached dispatch tables checked at displayed precision and objective accounting checked independently",
+      "comparison": [
+        {
+          "cell_1_based": 27,
+          "rows": 4,
+          "columns": 3,
+          "max_displayed_numeric_difference": 0.0,
+          "status": "matches cached table at its displayed precision"
+        },
+        {
+          "cell_1_based": 29,
+          "rows": 2,
+          "columns": 4,
+          "max_displayed_numeric_difference": 0.0,
+          "status": "matches cached table at its displayed precision"
+        },
+        {
+          "objective_accounting": [
+            {
+              "case": "low",
+              "objective": 1339.93399339934,
+              "independent_cost_residual": 0.0
+            },
+            {
+              "case": "high",
+              "objective": 3926.6666666666665,
+              "independent_cost_residual": 0.0
+            }
+          ],
+          "saved_objective_precision": "No separate numerical objective is printed in the cached notebook; saved dispatch tables checked above"
+        }
+      ],
+      "full_precision_data": {
+        "name": "industrial_dispatch-data.json",
+        "sha256": "1979b57a6b4ec98ea1b50fdc71e52c382e4e16d76bde0c4bb3001d3d10035ffe"
+      },
+      "files": [
+        {
+          "name": "industrial_dispatch.svg",
+          "bytes": 376854,
+          "sha256": "a11797213ca5d06961185a3e78c7570461b04be3f4bedb18dd0ce69a76b353b1",
+          "source_export_sha256": "c1f2ce5cd5059765da4c06d4ac4f968533d4f99f0885b0e8998e26bf1bd019e9",
+          "source_export_bytes": 384404
+        },
+        {
+          "name": "industrial_dispatch.pdf",
+          "bytes": 72318,
+          "sha256": "54ea3f1cf1eae29222d55b9befdbb5aa9059a5723f7095c854d9b2cd494b1018"
+        },
+        {
+          "name": "industrial_dispatch.png",
+          "bytes": 559325,
+          "sha256": "888d0831da55af4dc30a4f6bac23ca7b79ac9c337354498427615787acf90aa9",
+          "pixels": [
+            4320,
+            4680
+          ]
+        }
+      ],
+      "original_png_pixels": [
+        731,
+        791
+      ],
+      "svg_contains_raster_images": false,
+      "new_png_pixels": [
+        4320,
+        4680
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ]
+    },
+    "regional_shipments": {
+      "notebook": "docs/examples/case_studies/multilocation_hydrogen.ipynb",
+      "notebook_sha256": "10f6a755fb899e471e4ab04321d0d65cf222dfa5d95e7a83db6bec0f65d62c8a",
+      "data_origin": "Full-precision results from unchanged compact model; cached shipments, receipts, capacities, and objectives checked at displayed precision",
+      "comparison": [
+        {
+          "cell_1_based": 40,
+          "rows": 4,
+          "columns": 4,
+          "max_displayed_numeric_difference": 0.0,
+          "status": "matches cached table at its displayed precision"
+        },
+        {
+          "cell_1_based": 44,
+          "rows": 4,
+          "columns": 4,
+          "max_displayed_numeric_difference": 0.0,
+          "status": "matches cached table at its displayed precision"
+        },
+        {
+          "cell_1_based": 46,
+          "rows": 2,
+          "columns": 7,
+          "max_displayed_numeric_difference": 0.0,
+          "status": "matches cached table at its displayed precision"
+        },
+        {
+          "cell_1_based": 48,
+          "rows": 4,
+          "columns": 5,
+          "max_displayed_numeric_difference": 0.0,
+          "status": "matches cached table at its displayed precision"
+        },
+        {
+          "cell_1_based": 54,
+          "rows": 4,
+          "columns": 3,
+          "max_displayed_numeric_difference": 0.0,
+          "status": "matches cached table at its displayed precision"
+        }
+      ],
+      "full_precision_data": {
+        "name": "regional_shipments-data.json",
+        "sha256": "9fbb290f334e709b2421b325fe62b4ecfdea88b5307e7670f712f3a25b4d8d85"
+      },
+      "files": [
+        {
+          "name": "regional_shipments.svg",
+          "bytes": 317762,
+          "sha256": "4a3d9b52c987ff5e5590946cccfe20e70c57d1cab39b3304285c78c0599ee722",
+          "source_export_sha256": "b97b5f6e6e4b12bd3f7eec0e352880ee5eec22a1412fe7ae1cd8ca303e4fb3dd",
+          "source_export_bytes": 324705
+        },
+        {
+          "name": "regional_shipments.pdf",
+          "bytes": 67455,
+          "sha256": "ec4a83e1740c11b77f466658c840a565bb3e36483d322e4f88530d01ac5e576a"
+        },
+        {
+          "name": "regional_shipments.png",
+          "bytes": 355067,
+          "sha256": "e79434ebbe3299a41cdc03a263beef663b17803494875a84dd526cca352cdd25",
+          "pixels": [
+            4320,
+            2160
+          ]
+        }
+      ],
+      "original_png_pixels": [
+        731,
+        371
+      ],
+      "svg_contains_raster_images": false,
+      "new_png_pixels": [
+        4320,
+        2160
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ]
+    },
+    "hydrogen_regions": {
+      "notebook": "docs/examples/case_studies/parametric_hydrogen.ipynb",
+      "notebook_sha256": "cb18822b832613a595aed5ad243c0043153a77761aa2cba69d393c7ef1896a99",
+      "data_origin": "Original compact parametric model rerun with unchanged source coefficients; saved results and actual region vertices checked.",
+      "evidence": "hydrogen_regions-evidence.json",
+      "geometry": "hydrogen_regions-geometry.json",
+      "files": [
+        {
+          "name": "hydrogen_regions.svg",
+          "bytes": 33763,
+          "sha256": "cbc3a7d3f173b8f229942e8993e4a5d52e64db60f81ad8bacf494593b3cca1ad",
+          "source_export_sha256": "c0d09ef552cbaa29446a71ec3ceaa159e31dc5520e6d1e548077ab5c3c329307",
+          "source_export_bytes": 34401
+        },
+        {
+          "name": "hydrogen_regions.png",
+          "bytes": 241937,
+          "sha256": "6eaebf9503458a3b5120be08c2f01b1e14acb24fb2612e92f37c506b96fb4d79"
+        },
+        {
+          "name": "hydrogen_regions.pdf",
+          "bytes": 13062,
+          "sha256": "cdb3b38f2509d68a10f84ed9f0a6f15a6bd9db78f964ffed1b9c3901a5627457"
+        }
+      ],
+      "original_png_pixels": [
+        731,
+        411
+      ],
+      "svg_contains_raster_images": false,
+      "new_png_pixels": [
+        4320,
+        2400
+      ],
+      "png_dpi": [
+        599.9988,
+        599.9988
+      ]
+    }
+  },
+  "website_integration": "SVG trailing whitespace normalized without changing parsed elements, attributes, paths, or text. Source export hashes retained; PNG, PDF, and data files are unchanged."
+}

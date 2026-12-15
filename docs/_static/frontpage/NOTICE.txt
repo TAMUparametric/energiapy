@@ -4,15 +4,24 @@ Front page assets
 Result figures
 --------------
 
-Each PNG is an unmodified image/png output from docs/examples/case_studies
-in TAMUparametric/energiapy at 8d7c037669a24f25c5c6792f976d3fb278c57661.
-Cell and output positions are zero-based.
+The five result figures are vector SVG/PDF and 600-dpi PNG exports from
+TAMUparametric/energiapy at 571b48255a6d6b972feb149640b03885f787bd66.
+Original source values, labels, units, and full plotted extents are preserved.
+The notebook files and their saved outputs are unchanged.
 
-storage_inventory.png — storage_chronology.ipynb, cell 37 (inventory-plot), output 0
-industrial_dispatch.png — industrial_energy_hub.ipynb, cell 36 (plot-supply), output 0
-regional_shipments.png — multilocation_hydrogen.ipynb, cell 51 (multilocation-hydrogen-plot), output 0
-hydrogen_regions.png — parametric_hydrogen.ipynb, cell 35 (boundaries), output 0
-mobility_frontier.png — materials_mobility_nexus.ipynb, cell 90 (478c6666), output 0
+storage_inventory — storage_chronology.ipynb
+industrial_dispatch — industrial_energy_hub.ipynb
+regional_shipments — multilocation_hydrogen.ipynb
+hydrogen_regions — parametric_hydrogen.ipynb
+mobility_frontier — materials_mobility_nexus.ipynb
+
+README.md and provenance.json record the source versions, numerical comparisons,
+export hashes, and per-figure data. The mobility figure uses exact source arrays;
+the other four use the unchanged compact models. The comparisons are limited
+to the available recorded results, as described in provenance.json.
+
+SVG text is outlined and PDF fonts are embedded. FONT-LICENSE.txt preserves
+the Latin Modern font license used in these exports.
 
 Branding and type
 -----------------

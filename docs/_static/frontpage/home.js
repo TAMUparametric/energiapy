@@ -1,7 +1,3 @@
-// On the landing page the documentation tree starts collapsed. Book Theme
-// owns the sidebar toggle, the mobile dialog and the color mode controls.
-document.getElementById("pst-primary-sidebar").classList.add("pst-sidebar-hidden");
-
 (() => {
   // Third-party badge services can be unavailable. Preserve a usable text
   // link without displaying a cached version, download count or CI result.
@@ -31,7 +27,7 @@ document.getElementById("pst-primary-sidebar").classList.add("pst-sidebar-hidden
     const w = Math.round(network.getBoundingClientRect().width);
     if (!w) return;
     const narrow = w < 700;
-    const h = narrow ? 354 : 253;
+    const h = narrow ? 358 : 257;
     network.setAttribute("viewBox", `0 0 ${w} ${h}`);
     network.setAttribute("height", h);
 
@@ -83,17 +79,17 @@ document.getElementById("pst-primary-sidebar").classList.add("pst-sidebar-hidden
       label(wind, 151, "30.263 MWh", "solved", "end");
       line(`M${center} 164V213`);
       label(center + 10, 184, "Electricity", "ep-resource-label", "start");
-      label(center + 10, 204, "105.263 MWh", "solved", "start");
+      label(center + 10, 208, "105.263 MWh", "solved", "start");
       process(center - 62, 216, 124, 52, "Electrolyzer", "hydrogen");
       line(`M12 242H${center - 65}`, "water");
       label(side, 231, "Water");
       label(side, 264, "18 t", "solved");
-      line(`M${center + 62} 242H${w - 12}`);
+      line(`M${center + 62} 242H${w - 12}`, "oxygen");
       label(w - side, 231, "Oxygen");
       label(w - side, 264, "16 t", "solved");
       line(`M${center} 268V301`, "goal");
       output(center, 322);
-      label(center, 340, "2 t", "solved");
+      label(center, 346, "2 t", "solved");
     } else {
       const farmX = Math.max(102, w * 0.153);
       const farmWidth = w < 800 ? 124 : 139;
@@ -119,10 +115,10 @@ document.getElementById("pst-primary-sidebar").classList.add("pst-sidebar-hidden
       process(plantX, 94, plantWidth, 62, "Electrolyzer", "hydrogen");
       line(`M${center} 204V160`, "water");
       label(center, 225, "Water");
-      label(center, 244, "18 t", "solved");
-      line(`M${center} 94V61`);
+      label(center, 249, "18 t", "solved");
+      line(`M${center} 94V61`, "oxygen");
       label(center, 51, "Oxygen");
-      label(center, 31, "16 t", "solved");
+      label(center, 25, "16 t", "solved");
       line(`M${plantX + plantWidth} 125H${end}`, "goal");
       output(product, 111);
       label(product, 149, "2 t", "solved");
@@ -179,11 +175,11 @@ document.getElementById("pst-primary-sidebar").classList.add("pst-sidebar-hidden
   select(0, false);
   new ResizeObserver(drawNetwork).observe(network);
 
-  // Both links still open the original PNG when a dialog isn't available.
+  // Figure links open the vector export when a dialog isn't available.
   const dialog = document.getElementById("ep-figure-dialog");
   if (dialog.showModal) {
     const full = document.getElementById("ep-full-figure");
-    document.querySelectorAll(".ep-app figure a").forEach(link => {
+    document.querySelectorAll(".ep-figure-button, .ep-figure-zoom").forEach(link => {
       link.setAttribute("aria-haspopup", "dialog");
       link.addEventListener("click", event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -192,6 +188,8 @@ document.getElementById("pst-primary-sidebar").classList.add("pst-sidebar-hidden
         const image = article.querySelector("img");
         full.src = image.src;
         full.alt = image.alt;
+        full.width = Number(image.getAttribute("width"));
+        full.height = Number(image.getAttribute("height"));
         document.getElementById("ep-figure-dialog-title").textContent = article.querySelector("h3").textContent;
         document.getElementById("ep-full-caption").textContent = article.querySelector("figcaption span").textContent;
         dialog.showModal();

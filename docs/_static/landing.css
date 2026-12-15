@@ -1,0 +1,28 @@
+/* Page introductions and model/reference lists share the documentation type. */
+.energia-page-lead { margin: 1.25rem 0 1.75rem; max-width: 47rem; }
+.energia-page-lead p { font-size: 1.3rem; line-height: 1.45; color: var(--ep-body); }
+.energia-model-list dl,
+.energia-reference-list dl { margin: 1.4rem 0 2rem; }
+.energia-model-list dt,
+.energia-reference-list dt {
+  border-top: 1px solid var(--ep-rule);
+  padding-top: 1rem;
+  margin-top: 1rem;
+  font-size: 1.15rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+.energia-model-list dd,
+.energia-reference-list dd { margin: .4rem 0 1.1rem; max-width: 46rem; }
+.energia-model-list dd p,
+.energia-reference-list dd p { margin-bottom: 0; }
+.energia-reference-list dt code { font-size: .9em; }
+.energia-study-meta { color: var(--ep-muted); font-size: .9rem; }
+.energia-study-meta p { margin-bottom: 1rem; }
+.energia-page-next { border-top: 1px solid var(--ep-rule); margin-top: 2.4rem; padding-top: 1.25rem; }
+.energia-page-next p:last-child { margin-bottom: 0; }
+@media (max-width: 575px) {
+  .energia-page-lead p { font-size: 1.2rem; }
+  .energia-model-list dt,
+  .energia-reference-list dt { font-size: 1.1rem; }
+}
