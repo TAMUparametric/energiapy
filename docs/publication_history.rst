@@ -142,20 +142,10 @@ Planning energy transitions
 Foundations and methods
 -----------------------
 
-These papers provide background on the mathematics of energy systems
-planning. Allen and colleagues show how to choose infrastructure capacity
-and schedule operations together. Kakodkar and colleagues review methods
-for modeling energy transitions across spatial and temporal scales.
+Kakodkar and colleagues review methods for modeling energy transitions
+across spatial and temporal scales.
 
-.. bibliography::
-   :list: enumerated
-   :start: continue
-   :filter: key == "allen2021optimization"
-
-.. bibliography::
-   :list: enumerated
-   :start: continue
-   :filter: key == "allen2023multi"
+.. _ref-kakodkar2022review-15:
 
 .. bibliography::
    :list: enumerated
