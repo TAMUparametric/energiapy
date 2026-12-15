@@ -81,13 +81,13 @@ you want to answer.
       * - :doc:`renewable_production`
         - Sales, unmet demand and electricity purchases
       * - :doc:`parametric_hydrogen`
-        - Generation mix at two evaluated parameter realizations
+        - Dispatch regions and generation for two combinations of demand and available water
       * - :doc:`chance_constrained_demand`
-        - Demand intervals, a one-sided service threshold and reliability cost
+        - Demand intervals, service thresholds, daily cost and installed capacity
       * - :doc:`hydrogen_flexibility`
         - Supply cost, unmet hydrogen and the two production routes by block
       * - :doc:`warped_profiles`
-        - Original and reduced profiles on the source coordinates
+        - Two-hour counts, aligned profiles, daily grid energy and peak purchases
 
 For help selecting a result or exporting a figure, see
 :doc:`../../tutorials/plotting/index`.

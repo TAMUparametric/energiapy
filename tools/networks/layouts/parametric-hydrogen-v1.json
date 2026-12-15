@@ -1,0 +1,179 @@
+{
+  "family": "parametric-hydrogen-v1",
+  "frames": {
+    "full": {
+      "viewport": [
+        0,
+        0,
+        720,
+        292
+      ],
+      "site": [
+        74,
+        12,
+        517,
+        178
+      ],
+      "keys_y": 241
+    }
+  },
+  "nodes": {},
+  "ports": {
+    "site.water": [
+      336,
+      204
+    ],
+    "electrolyzer.water": [
+      336,
+      91
+    ],
+    "site.load": [
+      617,
+      60
+    ],
+    "electrolyzer.oxygen": [
+      395,
+      91
+    ],
+    "site.oxygen": [
+      617,
+      146
+    ]
+  },
+  "bends": {
+    "oxygen": [
+      [
+        395,
+        146
+      ]
+    ]
+  },
+  "rails": {
+    "power": [
+      "power.top",
+      "power.middle"
+    ]
+  },
+  "keys": {
+    "power_generation": {
+      "at": [
+        40,
+        0
+      ]
+    },
+    "dec_production": {
+      "at": [
+        252,
+        0
+      ],
+      "label": "Electrolysis"
+    },
+    "feed": {
+      "at": [
+        475,
+        0
+      ],
+      "label": "Sun and wind"
+    },
+    "electricity": {
+      "at": [
+        40,
+        30
+      ]
+    },
+    "hydrogen": {
+      "at": [
+        215,
+        30
+      ]
+    },
+    "water": {
+      "at": [
+        391,
+        30
+      ]
+    },
+    "oxygen": {
+      "at": [
+        550,
+        30
+      ]
+    }
+  },
+  "annotations": {
+    "power": {
+      "at": [
+        252,
+        42
+      ],
+      "label": "Power"
+    },
+    "hydrogen": {
+      "at": [
+        669,
+        60
+      ],
+      "label": "Hydrogen"
+    },
+    "demand": {
+      "at": [
+        501,
+        43
+      ],
+      "label": "Demand 0.5 to 2.5",
+      "bold": true,
+      "accent": true
+    },
+    "water": {
+      "at": [
+        336,
+        218
+      ],
+      "label": "Water available 6 to 28",
+      "bold": true,
+      "accent": true
+    },
+    "oxygen": {
+      "at": [
+        669,
+        146
+      ],
+      "label": "Oxygen"
+    }
+  },
+  "carrier_anchors": {
+    "nodes": [
+      "pv",
+      "wind_farm",
+      "electrolyzer"
+    ],
+    "ports": [
+      "site.solar",
+      "pv.in",
+      "pv.out",
+      "site.wind",
+      "wind_farm.in",
+      "wind_farm.out",
+      "power.top",
+      "power.middle",
+      "electrolyzer.power",
+      "electrolyzer.out"
+    ],
+    "annotations": [
+      "solar",
+      "wind"
+    ]
+  },
+  "lines": {
+    "oxygen": {
+      "color": "#555555",
+      "dash": [
+        4,
+        2,
+        1,
+        2
+      ],
+      "label": "Oxygen"
+    }
+  }
+}
