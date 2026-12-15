@@ -379,7 +379,7 @@ def page_navigation(app, pagename, templatename, context, doctree):
         app.add_css_file("frontpage/home.css")
         app.add_js_file("frontpage/home.js", loading_method="defer")
     elif pagename == "tutorials/index":
-        app.add_css_file("tutorials/landing.css")
+        app.add_css_file("tutorials/landing.css", priority=900)
 
 
 def setup(app):
@@ -396,7 +396,7 @@ configure(globals(), Path(__file__).resolve().parent, incompatible=("vaelchi",))
 globals()["html_static_path"].append("../tools/networks/assets/fonts")
 globals()["html_css_files"].append("frontpage/header.css")
 globals()["html_css_files"].append("landing.css")
-html_js_files = [("navigation.js", {"loading_method": "defer"})]
+html_js_files = [("navigation.js", {"defer": "defer"})]
 html_sidebars = {"**": ["energia-sidebar.html", "energia-family.html"]}
 html_theme_options.update({
     "article_header_start": ["energia-breadcrumbs.html"],
