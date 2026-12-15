@@ -22,7 +22,7 @@ html[data-theme="dark"] {
   --ep-code: #b7cfe0;
 }
 
-html {
+html, html[data-theme] {
   --pst-header-height: var(--ep-header-height);
   --pst-color-background: var(--ep-paper);
   --pst-color-on-background: var(--ep-paper);

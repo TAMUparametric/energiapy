@@ -15,7 +15,7 @@
             </div>
           </details>
         {% else %}
-          <a href="{{ pathto(item.doc) }}{% if item.anchor %}#{{ item.anchor | e }}{% endif %}"{% if current %} aria-current="page"{% endif %}>
+          <a href="{% if not item.anchor or pagename != item.doc %}{{ pathto(item.doc) }}{% endif %}{% if item.anchor %}#{{ item.anchor | e }}{% endif %}"{% if current %} aria-current="page"{% endif %}>
             {% if item.number %}<span class="ep-lesson-number" aria-hidden="true">{{ item.number }}</span>{% endif %}
             <span>{{ item.title | e }}</span>
           </a>

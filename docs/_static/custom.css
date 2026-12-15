@@ -102,11 +102,11 @@ code, pre { font-family: var(--mono-font); }
 .ep-lesson-number { min-width: 12px; color: var(--ep-muted); font-size: 14px; font-weight: 400; }
 
 .family-nav.ep-related-tools { margin: 27px 0 0; padding-top: 16px; border-top: 1px solid var(--ep-rule); font-size: 14px; }
-.ep-related-tools .family-heading { color: var(--ep-muted); font-size: 14px; font-weight: 400; margin: 0 0 8px; }
-.ep-related-tools ul { display: flex; flex-wrap: wrap; gap: 6px 14px; }
-.ep-related-tools li { margin: 0; }
-.ep-related-tools a { text-decoration: none; }
-.ep-related-tools .family-current { font-weight: 400; color: var(--ep-muted); }
+.family-nav.ep-related-tools .family-heading { color: var(--ep-muted); font-size: 14px; font-weight: 400; margin: 0 0 8px; }
+.family-nav.ep-related-tools ul { display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.family-nav.ep-related-tools li { margin: 0; }
+.family-nav.ep-related-tools a { text-decoration: none; }
+.family-nav.ep-related-tools .family-current { font-weight: 400; color: var(--ep-muted); }
 
 .bd-main .prev-next-footer { padding: 28px 64px; }
 .prev-next-area a p.prev-next-title { font-size: 18px; }
