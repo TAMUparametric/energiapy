@@ -198,9 +198,9 @@ z
 " clip-path="url(#p2a6d07c1a0)" style="fill: #393c3f; stroke: #393c3f; stroke-width: 1.15; stroke-linecap: round"/>
    </g>
    <g id="patch_19">
-    <path d="M 288.673892 123.4333
+    <path id="oxygen-outlet-end" d="M 288.673892 123.4333
 Q 327.376552 123.4333 364.793473 123.4333
-" clip-path="url(#p2a6d07c1a0)" style="fill: none; stroke: #393c3f; stroke-width: 1.15; stroke-linecap: round"/>
+" clip-path="url(#p2a6d07c1a0)" style="fill: none; stroke: #393c3f; stroke-width: 1.15; stroke-dasharray: 0.6 3; stroke-linecap: round"/>
     <path d="M 361.193473 121.6333
 L 364.793473 123.4333
 L 361.193473 125.2333
@@ -266,10 +266,10 @@ L 224.902463 117.715862
 " clip-path="url(#p2a6d07c1a0)" style="fill: none; stroke: #393c3f; stroke-width: 1.15; stroke-linejoin: miter"/>
    </g>
    <g id="line2d_3">
-    <path d="M 273.280788 150.701084
+    <path id="oxygen-outlet" d="M 273.280788 150.701084
 L 288.673892 150.701084
 L 288.673892 123.4333
-" clip-path="url(#p2a6d07c1a0)" style="fill: none; stroke: #393c3f; stroke-width: 1.15; stroke-linejoin: miter"/>
+" clip-path="url(#p2a6d07c1a0)" style="fill: none; stroke: #393c3f; stroke-width: 1.15; stroke-dasharray: 0.6 3; stroke-linecap: round"/>
    </g>
    <g id="text_1">
     <!-- Production site -->

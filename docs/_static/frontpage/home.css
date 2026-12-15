@@ -116,7 +116,7 @@ html[data-theme="dark"] .ep-icons a { background: #282e34; }
 .ep-network text { fill: var(--ep-ink); font: 18px var(--main-font); }
 .ep-network .ep-line { fill: none; stroke: var(--ep-ink); stroke-width: 1.6; marker-end: url(#ep-neutral-arrow); }
 .ep-network .ep-join { marker-end: none; }
-.ep-network .ep-water { stroke-dasharray: 1 4; stroke-linecap: round; }
+.ep-network :is(.ep-water, .ep-oxygen) { stroke-dasharray: 1 4; stroke-linecap: round; }
 .ep-network .ep-goal { stroke-dasharray: 6 4; }
 .ep-network .ep-panel { fill: var(--ep-paper); stroke: var(--ep-ink); stroke-width: 1.4; }
 .ep-network .ep-node-label { font-size: 20px; font-weight: 700; }

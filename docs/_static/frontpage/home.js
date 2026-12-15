@@ -84,7 +84,7 @@
       line(`M12 242H${center - 65}`, "water");
       label(side, 231, "Water");
       label(side, 264, "18 t", "solved");
-      line(`M${center + 62} 242H${w - 12}`);
+      line(`M${center + 62} 242H${w - 12}`, "oxygen");
       label(w - side, 231, "Oxygen");
       label(w - side, 264, "16 t", "solved");
       line(`M${center} 268V301`, "goal");
@@ -116,7 +116,7 @@
       line(`M${center} 204V160`, "water");
       label(center, 225, "Water");
       label(center, 244, "18 t", "solved");
-      line(`M${center} 94V61`);
+      line(`M${center} 94V61`, "oxygen");
       label(center, 51, "Oxygen");
       label(center, 31, "16 t", "solved");
       line(`M${plantX + plantWidth} 125H${end}`, "goal");
