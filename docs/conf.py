@@ -7,6 +7,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+from docutils import nodes
+
 sys.setrecursionlimit(10000)
 
 # -- Project information -----------------------------------------------------
@@ -231,8 +233,17 @@ def include_model_operator(app, what, name, obj, skip, options):
     return None
 
 
+def defer_badges(app, doctree, docname):
+    """Keep the README's live badges out of the home page load event."""
+    if docname == app.config.root_doc:
+        for image in doctree.findall(nodes.image):
+            if image["uri"].startswith("https://"):
+                image["loading"] = "lazy"
+
+
 def setup(app):
     app.connect("autodoc-skip-member", include_model_operator)
+    app.connect("doctree-resolved", defer_badges)
 
 
 # Import only local build configuration; package APIs come from the installation.
@@ -240,3 +251,4 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "_shared"))
 from family_docs import configure
 
 configure(globals(), Path(__file__).resolve().parent, incompatible=("vaelchi",))
+globals()["html_static_path"].append("../tools/networks/assets/fonts")

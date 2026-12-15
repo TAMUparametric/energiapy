@@ -1,5 +1,16 @@
-/* Import the web font (Latin Modern from fonts.cdnfonts.com) */
-@import url("https://fonts.cdnfonts.com/css/latin-modern-roman");
+/* Use the same Latin Modern files as the network diagrams. */
+@font-face {
+  font-family: "Latin Modern Roman";
+  src: url("lmroman10-regular.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Roman";
+  src: url("lmroman10-bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
 
 /* Base font stack */
 :root {
@@ -69,6 +80,16 @@ code, pre {
 /* Adjust sidebar width */
 :root {
   --sb-width: 320px;  /* or whatever width you like */
+}
+
+/* Offset the theme's link padding so section titles align with the sidebar heading. */
+.bd-sidenav {
+  margin-inline-start: -0.65rem;
+}
+
+ul.bd-sidenav > li > a {
+  color: var(--pst-color-text-base);
+  font-weight: var(--pst-sidebar-header-font-weight);
 }
 
 /* Justify all normal text in Book Theme */

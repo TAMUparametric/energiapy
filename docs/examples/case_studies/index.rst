@@ -1,7 +1,8 @@
+.. _interactive-examples:
 .. _case-studies:
 
-Interactive Examples
-====================
+Case Studies
+============
 
 Suppose we know the size of a wind farm. How much power can we supply
 in each quarter? Start with :doc:`Scheduling <../scheduling>` to see how
