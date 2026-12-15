@@ -1,15 +1,10 @@
-energia.components.measure
-==========================
+.. _energia.components.measure:
+
+measure
+-------
 
 .. automodule:: energia.components.measure
 
-   
-   .. rubric:: Classes
-
-   .. autosummary::
-   
-      Unit
-   
 .. rubric:: Modules
 
 .. autosummary::

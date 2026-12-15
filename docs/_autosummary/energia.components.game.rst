@@ -1,16 +1,10 @@
-energia.components.game
-=======================
+.. _energia.components.game:
+
+game
+----
 
 .. automodule:: energia.components.game
 
-   
-   .. rubric:: Classes
-
-   .. autosummary::
-   
-      Interact
-      Player
-   
 .. rubric:: Modules
 
 .. autosummary::

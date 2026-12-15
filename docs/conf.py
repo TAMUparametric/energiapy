@@ -169,6 +169,10 @@ autosummary_context = {
 
 exclude_patterns = [
     '_build',
+    'validation/ahc/README.md',
+    'plotting-release.md',
+    'examples/case_studies/validation.rst',
+    'examples/case_studies/lignin_supply_chain.ipynb',
     'Thumbs.db',
     '.DS_Store',
     'jupyter_execute',

@@ -1,13 +1,12 @@
-﻿energia.components.commodities.resource
-=======================================
+.. _energia.components.commodities.resource:
+
+resource
+--------
 
 .. automodule:: energia.components.commodities.resource
 
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
-      Commodity
+
       Resource
-   

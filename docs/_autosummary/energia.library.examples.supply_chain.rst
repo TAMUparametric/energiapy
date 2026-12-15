@@ -1,24 +1,12 @@
-energia.library.examples.supply\_chain
-======================================
+.. _energia.library.examples.supply_chain:
+
+supply\_chain
+-------------
 
 .. automodule:: energia.library.examples.supply_chain
 
-   
    .. rubric:: Functions
 
    .. autosummary::
-   
-      seattle_topeka
-   
-   .. rubric:: Classes
 
-   .. autosummary::
-   
-      Currency
-      Location
-      Model
-      Process
-      Resource
-      Transport
-      product
-   
+      seattle_topeka

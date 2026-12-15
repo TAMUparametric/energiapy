@@ -1,9 +1,10 @@
-energia.modeling.variables
-==========================
+.. _energia.modeling.variables:
+
+variables
+---------
 
 .. automodule:: energia.modeling.variables
 
-   
 .. rubric:: Modules
 
 .. autosummary::

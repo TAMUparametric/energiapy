@@ -1,12 +1,12 @@
-energia.modeling.parameters.instruction
-=======================================
+.. _energia.modeling.parameters.instruction:
+
+instruction
+-----------
 
 .. automodule:: energia.modeling.parameters.instruction
 
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
+
       Instruction
-   

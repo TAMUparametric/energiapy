@@ -1,17 +1,10 @@
-energia.components.impact
-=========================
+.. _energia.components.impact:
+
+impact
+------
 
 .. automodule:: energia.components.impact
 
-   
-   .. rubric:: Classes
-
-   .. autosummary::
-   
-      Economic
-      Environ
-      Social
-   
 .. rubric:: Modules
 
 .. autosummary::

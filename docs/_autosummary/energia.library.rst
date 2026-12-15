@@ -1,9 +1,10 @@
-energia.library
-===============
+.. _energia.library:
+
+library
+-------
 
 .. automodule:: energia.library
 
-   
 .. rubric:: Modules
 
 .. autosummary::

@@ -1,9 +1,10 @@
-energia.modeling.constraints
-============================
+.. _energia.modeling.constraints:
+
+constraints
+-----------
 
 .. automodule:: energia.modeling.constraints
 
-   
 .. rubric:: Modules
 
 .. autosummary::

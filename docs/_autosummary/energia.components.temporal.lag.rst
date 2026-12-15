@@ -1,19 +1,12 @@
-energia.components.temporal.lag
-===============================
+.. _energia.components.temporal.lag:
+
+lag
+---
 
 .. automodule:: energia.components.temporal.lag
 
-   
-   .. rubric:: Functions
-
-   .. autosummary::
-   
-      is_
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
+
       Lag
-      cached_property
-   

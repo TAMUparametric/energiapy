@@ -1,9 +1,10 @@
-energia.modeling
-================
+.. _energia.modeling:
+
+modeling
+--------
 
 .. automodule:: energia.modeling
 
-   
 .. rubric:: Modules
 
 .. autosummary::

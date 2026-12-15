@@ -1,20 +1,12 @@
-energia.components.operations.process
-=====================================
+.. _energia.components.operations.process:
+
+process
+-------
 
 .. automodule:: energia.components.operations.process
 
-   
-   .. rubric:: Functions
-
-   .. autosummary::
-   
-      timer
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
-      Operation
+
       Process
-      Production
-   

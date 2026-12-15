@@ -1,14 +1,12 @@
-energia.components.temporal.modes
-=================================
+.. _energia.components.temporal.modes:
+
+modes
+-----
 
 .. automodule:: energia.components.temporal.modes
 
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
-      Idx
+
       Modes
-      cached_property
-   

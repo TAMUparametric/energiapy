@@ -1,15 +1,14 @@
-energia.components.impact.categories
-====================================
+.. _energia.components.impact.categories:
+
+categories
+----------
 
 .. automodule:: energia.components.impact.categories
 
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
+
       Economic
       Environ
-      Indicator
       Social
-   

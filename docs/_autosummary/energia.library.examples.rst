@@ -1,9 +1,10 @@
-energia.library.examples
-========================
+.. _energia.library.examples:
+
+examples
+--------
 
 .. automodule:: energia.library.examples
 
-   
 .. rubric:: Modules
 
 .. autosummary::

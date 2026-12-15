@@ -1,18 +1,12 @@
-energia.dimensions.system
-=========================
+.. _energia.dimensions.system:
+
+system
+------
 
 .. automodule:: energia.dimensions.system
 
-   
-   .. rubric:: Functions
-
-   .. autosummary::
-   
-      dataclass
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
+
       System
-   

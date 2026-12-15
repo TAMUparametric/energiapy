@@ -1,9 +1,10 @@
-energia.utils
-=============
+.. _energia.utils:
+
+utils
+-----
 
 .. automodule:: energia.utils
 
-   
 .. rubric:: Modules
 
 .. autosummary::
@@ -14,6 +15,7 @@ energia.utils
    decorators
    dictionary
    math
+   modeling
    nsrdb
    plot
    scaling

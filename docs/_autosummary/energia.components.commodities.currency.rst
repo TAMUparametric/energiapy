@@ -1,20 +1,12 @@
-energia.components.commodities.currency
-=======================================
+.. _energia.components.commodities.currency:
+
+currency
+--------
 
 .. automodule:: energia.components.commodities.currency
 
-   
-   .. rubric:: Functions
-
-   .. autosummary::
-   
-      is_
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
-      Commodity
-      Conversion
+
       Currency
-   

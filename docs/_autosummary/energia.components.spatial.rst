@@ -1,16 +1,10 @@
-energia.components.spatial
-==========================
+.. _energia.components.spatial:
+
+spatial
+-------
 
 .. automodule:: energia.components.spatial
 
-   
-   .. rubric:: Classes
-
-   .. autosummary::
-   
-      Linkage
-      Location
-   
 .. rubric:: Modules
 
 .. autosummary::

@@ -1,0 +1,56 @@
+{
+  "family": "carrier-v1",
+  "coordinates": "CSS pixels from the top left at 96 dpi. Rectangles use x, y, width, height.",
+  "frames": {
+    "full": {"viewport": [0, 0, 720, 366], "site": [74, 12, 525, 278], "keys_y": 314},
+    "wind": {"viewport": [0, 94, 720, 144], "site": [74, 100, 525, 92], "keys_y": 216, "key_at": {"feed": [274, 0], "electricity": [460, 0]}}
+  },
+  "nodes": {
+    "pv": {"box": [94, 29, 122, 62], "pattern": "power_generation", "label": "Solar PV", "at": [155, 60]},
+    "wind_farm": {"box": [94, 115, 122, 62], "pattern": "power_generation", "label": "Wind farm", "at": [155, 146]},
+    "gas_generator": {"box": [94, 201, 122, 62], "pattern": "power_generation", "label": "Gas\ngenerator", "at": [155, 232]},
+    "battery": {
+      "box": [300, 192, 256, 81], "pattern": "energy_storage", "label": "Battery", "at": [428, 215],
+      "strip_y": 238,
+      "cells": {
+        "charge": {"label": "charge", "at": [331, 256]},
+        "stored": {"label": "inventory", "at": [416, 256]},
+        "discharge": {"label": "discharge", "at": [512, 256]}
+      }
+    },
+    "electrolyzer": {"box": [294, 29, 124, 62], "pattern": "dec_production", "label": "Electrolyzer", "at": [356, 60]},
+    "compressor": {"box": [462, 29, 124, 62], "pattern": "dec_production", "label": "Compressor", "at": [524, 60]}
+  },
+  "ports": {
+    "site.solar": [51, 60], "pv.in": [94, 60], "pv.out": [216, 60], "power.top": [252, 60],
+    "site.wind": [51, 146], "wind_farm.in": [94, 146], "wind_farm.out": [216, 146], "power.middle": [252, 146],
+    "site.gas": [51, 232], "gas_generator.in": [94, 232], "gas_generator.out": [216, 232], "power.lower": [252, 232],
+    "power.battery": [252, 256], "power.return": [575, 146], "charge.in": [300, 256], "charge.out": [361, 256],
+    "stored.in": [377, 256], "stored.out": [455, 256], "discharge.in": [471, 256], "discharge.out": [556, 256],
+    "electrolyzer.power": [294, 60], "electrolyzer.out": [418, 60], "compressor.hydrogen": [462, 60],
+    "power.compression": [524, 146], "compressor.power": [524, 91], "compressor.out": [586, 60],
+    "site.electricity": [621, 146], "site.product": [621, 60]
+  },
+  "bends": {"return": [[575, 256]]},
+  "rails": {"power": ["power.top", "power.battery"]},
+  "annotations": {
+    "wind": {"label": "Wind", "at": [25, 146]},
+    "solar": {"label": "Sun", "at": [25, 60]},
+    "gas": {"label": "Gas", "at": [25, 232]},
+    "power": {"label": "Electricity", "at": [405, 129]},
+    "capacity": {"label": "Choose capacity for the year.", "at": [425, 47], "accent": true, "bold": true},
+    "timing": {"label": "Schedule operation each quarter.", "at": [425, 74]},
+    "minimum": {"label": "Minimum\ndelivery", "at": [670, 146]},
+    "load": {"label": "Electricity\nload", "at": [670, 146]},
+    "hydrogen": {"label": "H$_2$", "at": [440, 44]},
+    "product": {"label": "Compressed\nH$_2$ delivery", "at": [670, 60]}
+  },
+  "keys": {
+    "power_generation": {"at": [78, 0]},
+    "energy_storage": {"at": [274, 0]},
+    "dec_production": {"at": [460, 0], "label": "Hydrogen processing"},
+    "feed": {"at": [78, 31]},
+    "electricity": {"at": [274, 31]},
+    "hydrogen": {"at": [460, 31]}
+  }
+}

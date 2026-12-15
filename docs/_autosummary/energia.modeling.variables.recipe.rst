@@ -1,20 +1,12 @@
-energia.modeling.variables.recipe
-=================================
+.. _energia.modeling.variables.recipe:
+
+recipe
+------
 
 .. automodule:: energia.modeling.variables.recipe
 
-   
-   .. rubric:: Functions
-
-   .. autosummary::
-   
-      asdict
-      dataclass
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
-      Aspect
+
       Recipe
-   

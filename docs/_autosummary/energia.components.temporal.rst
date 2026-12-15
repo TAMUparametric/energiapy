@@ -1,16 +1,10 @@
-energia.components.temporal
-===========================
+.. _energia.components.temporal:
+
+temporal
+--------
 
 .. automodule:: energia.components.temporal
 
-   
-   .. rubric:: Classes
-
-   .. autosummary::
-   
-      Periods
-      TemporalScales
-   
 .. rubric:: Modules
 
 .. autosummary::

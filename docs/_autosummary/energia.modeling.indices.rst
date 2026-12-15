@@ -1,9 +1,10 @@
-energia.modeling.indices
-========================
+.. _energia.modeling.indices:
+
+indices
+-------
 
 .. automodule:: energia.modeling.indices
 
-   
 .. rubric:: Modules
 
 .. autosummary::

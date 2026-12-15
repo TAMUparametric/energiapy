@@ -22,42 +22,26 @@ Decision-making with Energia
 
 .. toctree::
    :maxdepth: 2
-   :caption: Tutorials & Guide
+   :caption: Tutorials
    :hidden:
+   :titlesonly:
 
    tutorials/getting_started/index
    tutorials/defining_components/index
-   tutorials/additional_features/index
-   tutorials/troubleshooting/index
    tutorials/handling_attributes/index
    tutorials/mathematical_program/index
-
+   tutorials/plotting/index
+   tutorials/additional_features/index
+   tutorials/troubleshooting/index
 
 .. toctree::
-   :maxdepth: 1
-   :caption: Interactive Examples
+   :maxdepth: 3
    :hidden:
+   :titlesonly:
 
-   examples/tiny
-   examples/scheduling
-   examples/design_scheduling_attrs
-   examples/design_scheduling
-   examples/design_scheduling_material
-   examples/material_process_modes
-   examples/seattle_topeka
-   examples/temporal_clustering
    examples/case_studies/index
-   validation/ahc/README
-
-
-.. toctree::
-   :maxdepth: 1
-   :caption: Stay Up To Date
-   :hidden:
-
    publication_history
    changelog
-   plotting-release
    license
 
 

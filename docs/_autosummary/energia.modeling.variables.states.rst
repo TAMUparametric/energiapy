@@ -1,20 +1,14 @@
-energia.modeling.variables.states
-=================================
+.. _energia.modeling.variables.states:
+
+states
+------
 
 .. automodule:: energia.modeling.variables.states
 
-   
-   .. rubric:: Functions
-
-   .. autosummary::
-   
-      dataclass
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
-      Aspect
+
       Consequence
       EndoStream
       ExoStream
@@ -24,4 +18,3 @@ energia.modeling.variables.states
       Size
       State
       Stream
-   

@@ -1,0 +1,63 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "commit": "43cae0ce18a395a4421c0ef3096945063e7b6342",
+    "notebook": "docs/examples/case_studies/houston_design.ipynb",
+    "site": "m.network",
+    "time": "Six four-hour blocks (m.block) in one day (m.day), July 15, 2019 in Houston.",
+    "locate": "cell-3"
+  },
+  "variant": "Single-site design with fixed electricity and compressed hydrogen deliveries per block.",
+  "scope": "All physical operating connections. The diagram omits accounting, time transitions and solution quantities.",
+  "layout": "carrier-v1",
+  "resources": {
+    "wind": {"code": "m.wind", "family": "feed", "period": "m.block"},
+    "power": {"code": "m.power", "family": "electricity", "period": "m.block"},
+    "solar": {"code": "m.sun", "family": "feed", "period": "m.block"},
+    "stored": {"code": "m.battery.stored", "family": "electricity", "period": "m.block"},
+    "gas": {"code": "m.gas", "family": "feed", "period": "m.block"},
+    "hydrogen": {"code": "m.hydrogen", "family": "hydrogen", "period": "m.block"},
+    "compressed": {"code": "m.compressed_hydrogen", "family": "hydrogen", "period": "m.block"}
+  },
+  "operations": {
+    "wind_farm": {"code": "m.wind_farm", "cell": "cell-3"},
+    "pv": {"code": "m.pv", "cell": "cell-3"},
+    "battery": {"code": "m.battery", "cell": "cell-3", "charge": "m.battery.charge", "inventory": "m.battery.inventory", "discharge": "m.battery.discharge"},
+    "gas_generator": {"code": "m.gas_generator", "cell": "cell-3"},
+    "electrolyzer": {"code": "m.electrolyzer", "cell": "cell-3"},
+    "compressor": {"code": "m.compressor", "cell": "cell-3"}
+  },
+  "edges": {
+    "wind_input": {"from": "site.wind", "to": "wind_farm.in", "resource": "wind", "links": [["consume", "cell-3"], ["expend", "cell-3"]]},
+    "wind_power": {"from": "wind_farm.out", "to": "power.middle", "resource": "power", "links": [["produce", "cell-3"]]},
+    "delivery": {"from": "power.middle", "to": "site.electricity", "resource": "power", "links": [["release", "cell-3"]]},
+    "solar_input": {"from": "site.solar", "to": "pv.in", "resource": "solar", "links": [["consume", "cell-3"], ["expend", "cell-3"]]},
+    "solar_power": {"from": "pv.out", "to": "power.top", "resource": "power", "links": [["produce", "cell-3"]]},
+    "charging": {"from": "power.battery", "to": "charge.in", "resource": "power", "links": [["expend", "cell-3"]]},
+    "into_store": {"from": "charge.out", "to": "stored.in", "resource": "stored", "links": [["produce", "cell-3"]]},
+    "withdrawal": {"from": "stored.out", "to": "discharge.in", "resource": "stored", "links": [["expend", "cell-3"]]},
+    "return": {"from": "discharge.out", "to": "power.return", "resource": "power", "links": [["produce", "cell-3"]]},
+    "gas_input": {"from": "site.gas", "to": "gas_generator.in", "resource": "gas", "links": [["consume", "cell-3"], ["expend", "cell-3"]]},
+    "gas_power": {"from": "gas_generator.out", "to": "power.lower", "resource": "power", "links": [["produce", "cell-3"]]},
+    "electrolysis": {"from": "power.top", "to": "electrolyzer.power", "resource": "power", "links": [["expend", "cell-3"]]},
+    "hydrogen": {"from": "electrolyzer.out", "to": "compressor.hydrogen", "resource": "hydrogen", "links": [["produce", "cell-3"], ["expend", "cell-3"]]},
+    "compression": {"from": "power.compression", "to": "compressor.power", "resource": "power", "links": [["expend", "cell-3"]]},
+    "hydrogen_delivery": {"from": "compressor.out", "to": "site.product", "resource": "compressed", "links": [["produce", "cell-3"], ["release", "cell-3"]]}
+  },
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "layers": ["site", "operations", "resources", "boundaries", "key"],
+    "nodes": ["wind_farm", "pv", "battery", "gas_generator", "electrolyzer", "compressor"],
+    "edges": ["wind_input", "wind_power", "delivery", "solar_input", "solar_power", "charging", "into_store", "withdrawal", "return", "gas_input", "gas_power", "electrolysis", "hydrogen", "compression", "hydrogen_delivery"],
+    "boundary": ["site.wind", "site.electricity", "site.solar", "site.gas", "site.product"],
+    "rails": ["power"],
+    "junctions": ["power.top", "power.middle", "power.battery", "power.return", "power.lower", "power.compression"],
+    "annotations": ["wind", "power", "load", "solar", "gas", "hydrogen", "product"],
+    "keys": ["power_generation", "feed", "electricity", "energy_storage", "dec_production", "hydrogen"]
+  },
+  "title": "Electricity and compressed hydrogen in Houston",
+  "caption": "Why can generation exceed the electricity load? Electrolysis and compression also draw electricity, as does battery charging.",
+  "alt": "Solar, wind and gas generators and a battery share one electricity pool. It supplies the external load, battery charging, electrolysis and compression. The compressor takes hydrogen from the electrolyzer and releases compressed hydrogen."
+}

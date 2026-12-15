@@ -1,22 +1,12 @@
-energia.dimensions.problem
-==========================
+.. _energia.dimensions.problem:
+
+problem
+-------
 
 .. automodule:: energia.dimensions.problem
 
-   
-   .. rubric:: Functions
-
-   .. autosummary::
-   
-      dataclass
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
-      Control
-      Domain
+
       Problem
-      cached_property
-      chain
-   

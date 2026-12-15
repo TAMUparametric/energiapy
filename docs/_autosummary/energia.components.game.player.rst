@@ -1,12 +1,12 @@
-energia.components.game.player
-==============================
+.. _energia.components.game.player:
+
+player
+------
 
 .. automodule:: energia.components.game.player
 
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
+
       Player
-   

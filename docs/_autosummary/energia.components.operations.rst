@@ -1,17 +1,10 @@
-energia.components.operations
-=============================
+.. _energia.components.operations:
+
+operations
+----------
 
 .. automodule:: energia.components.operations
 
-   
-   .. rubric:: Classes
-
-   .. autosummary::
-   
-      Process
-      Storage
-      Transport
-   
 .. rubric:: Modules
 
 .. autosummary::

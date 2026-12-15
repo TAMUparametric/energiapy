@@ -1,9 +1,10 @@
-energia.components.graph
-========================
+.. _energia.components.graph:
+
+graph
+-----
 
 .. automodule:: energia.components.graph
 
-   
 .. rubric:: Modules
 
 .. autosummary::

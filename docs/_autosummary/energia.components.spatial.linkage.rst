@@ -1,20 +1,12 @@
-energia.components.spatial.linkage
-==================================
+.. _energia.components.spatial.linkage:
+
+linkage
+-------
 
 .. automodule:: energia.components.spatial.linkage
 
-   
-   .. rubric:: Functions
-
-   .. autosummary::
-   
-      is_
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
-      I
+
       Linkage
-      cached_property
-   

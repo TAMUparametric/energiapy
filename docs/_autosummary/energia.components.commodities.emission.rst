@@ -1,13 +1,12 @@
-energia.components.commodities.emission
-=======================================
+.. _energia.components.commodities.emission:
+
+emission
+--------
 
 .. automodule:: energia.components.commodities.emission
 
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
-      Commodity
+
       Emission
-   

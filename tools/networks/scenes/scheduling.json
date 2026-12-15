@@ -1,0 +1,42 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "commit": "43cae0ce18a395a4421c0ef3096945063e7b6342",
+    "notebook": "docs/examples/scheduling.ipynb",
+    "site": "m.network",
+    "time": "Four quarters (m.q) in one year (m.y).",
+    "locate": "651cf1ae"
+  },
+  "variant": "Fixed wind operating limits and minimum quarterly electricity deliveries.",
+  "scope": "All physical operating connections. The diagram omits accounting, time transitions and solution quantities.",
+  "layout": "carrier-v1",
+  "resources": {
+    "wind": {"code": "m.wind", "family": "feed", "period": "m.y"},
+    "power": {"code": "m.power", "family": "electricity", "period": "m.q"}
+  },
+  "operations": {
+    "wind_farm": {"code": "m.wf", "cell": "5b1b0756"}
+  },
+  "edges": {
+    "wind_input": {"from": "site.wind", "to": "wind_farm.in", "resource": "wind", "links": [["consume", "1ea59eb2"], ["expend", "5b1b0756"]]},
+    "wind_power": {"from": "wind_farm.out", "to": "power.middle", "resource": "power", "links": [["produce", "5b1b0756"]]},
+    "delivery": {"from": "power.middle", "to": "site.electricity", "resource": "power", "links": [["release", "1ea59eb2"]]}
+  },
+  "view": {
+    "name": "operating-network",
+    "frame": "wind",
+    "comparison_frame": "full",
+    "layers": ["site", "operations", "resources", "boundaries", "key"],
+    "nodes": ["wind_farm"],
+    "edges": ["wind_input", "wind_power", "delivery"],
+    "boundary": ["site.wind", "site.electricity"],
+    "rails": [],
+    "joined": ["wind_power"],
+    "junctions": [],
+    "annotations": ["wind", "power", "minimum"],
+    "keys": ["power_generation", "feed", "electricity"]
+  },
+  "title": "Scheduling a wind farm",
+  "caption": "With the wind farm already sized, how much should we operate it each quarter? Wind availability limits generation, and demand sets a lower bound on electricity delivery.",
+  "alt": "Wind enters one wind farm. Electricity leaves the farm to meet a minimum delivery each quarter."
+}

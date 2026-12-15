@@ -1,18 +1,12 @@
-energia.represent.ations.scenario
-=================================
+.. _energia.represent.ations.scenario:
+
+scenario
+--------
 
 .. automodule:: energia.represent.ations.scenario
 
-   
-   .. rubric:: Functions
-
-   .. autosummary::
-   
-      merge_trees
-   
    .. rubric:: Classes
 
    .. autosummary::
-   
+
       Scenario
-   

@@ -1,0 +1,96 @@
+{
+  "palette": {
+    "ink": "#191919",
+    "title": "#416C88",
+    "muted": "#555555",
+    "gold": "#C49A20",
+    "red": "#CD5C5C",
+    "blue": "#507D9B",
+    "black": "#24272B",
+    "gray": "#929498"
+  },
+  "patterns": {
+    "utilities": {
+      "color": "gray",
+      "hatch": "....",
+      "label": "Utilities"
+    },
+    "power_generation": {
+      "color": "gold",
+      "hatch": "//////////",
+      "label": "Power generation"
+    },
+    "dec_production": {
+      "color": "blue",
+      "hatch": "\\\\\\\\\\\\\\\\\\\\",
+      "label": "DEC production"
+    },
+    "energy_storage": {
+      "color": "red",
+      "hatch": "oooo",
+      "label": "Energy storage"
+    },
+    "dec_storage": {
+      "color": "black",
+      "hatch": "OOOO",
+      "label": "DEC storage"
+    },
+    "carbon_management": {
+      "color": "gray",
+      "hatch": "xxxx",
+      "label": "Carbon management"
+    },
+    "transport_use": {
+      "hatch": null,
+      "color": "ink",
+      "label": "Vehicle use (Car)"
+    },
+    "materials": {
+      "hatch": "++++",
+      "color": "gray",
+      "label": "Materials"
+    }
+  },
+  "lines": {
+    "electricity": {
+      "color": "#000000",
+      "dash": [],
+      "label": "Electricity"
+    },
+    "water": {
+      "color": "#000000",
+      "dash": [
+        0.7,
+        2
+      ],
+      "label": "Water"
+    },
+    "hydrogen": {
+      "color": "#000000",
+      "dash": [
+        4.5,
+        2.3
+      ],
+      "label": "Hydrogen"
+    },
+    "carbon": {
+      "color": "#2E75B6",
+      "dash": [
+        5.5,
+        2,
+        0.7,
+        2
+      ],
+      "label": "Carbon family"
+    },
+    "feed": {
+      "color": "#555555",
+      "dash": [
+        8,
+        2.5
+      ],
+      "label": "External inputs",
+      "scope": "Directly labeled wind, solar and gas inputs. The gas composition is unspecified."
+    }
+  }
+}
