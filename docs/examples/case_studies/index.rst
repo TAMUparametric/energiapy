@@ -50,8 +50,12 @@ you want to answer.
 
       * - Example
         - View
+      * - :doc:`Material and operating modes <../material_process_modes>`
+        - Construction choices, electricity output, electrolyzer demand and price bands
       * - :doc:`Seattle to Topeka <../seattle_topeka>`
         - Cases shipped, available supply, market orders and freight by route
+      * - :doc:`Weighted representative periods <../temporal_clustering>`
+        - Hourly profiles, grid purchases and the cost of using representative hours
       * - :doc:`coffee`
         - Daily cherry purchases and brewed coffee deliveries
       * - :doc:`ivanov_network`
