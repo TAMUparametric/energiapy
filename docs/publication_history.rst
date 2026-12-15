@@ -4,6 +4,15 @@
 Publications
 ============
 
+.. container:: energia-page-lead
+
+   Research using Energia and the methods behind its formulation,
+   organized by the systems and questions they study.
+
+Follow the case-study links to inspect the corresponding model, data,
+and results. For a guided route through the implemented studies, start
+with :doc:`Case Studies <examples/case_studies/studies_from_papers>`.
+
 .. The numbered targets preserve links to the former topic list and citations.
 
 .. _references:
