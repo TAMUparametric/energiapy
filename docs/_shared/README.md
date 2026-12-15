@@ -1,4 +1,4 @@
-# Shared documentation baseline 1
+# Shared documentation baseline 2
 
 Canonical maintenance home: `cacodcar/gana`, `docs/_shared`. Energia and
 Vaelchi vendor the same directory. This is build configuration, not a package
