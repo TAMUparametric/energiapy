@@ -4,8 +4,9 @@ import argparse
 import json
 import math
 import re
+from dataclasses import dataclass
+from html import escape
 from pathlib import Path
-from xml.sax.saxutils import escape
 
 import matplotlib as mpl
 from matplotlib.backends.backend_agg import FigureCanvasAgg
@@ -59,10 +60,22 @@ def check_view(scene, *, complete=True):
         raise ValueError(boundary)
 
 
+@dataclass(frozen=True, kw_only=True)
+class _TextStyle:
+    """Typography and background options accepted by network labels."""
+
+    size: float = 12
+    bold: bool = False
+    clear: bool = False
+    align: str = "center"
+    accent: bool = False
+
+
 class Drawing:
     """One fixed projection of a network in color or black ink."""
 
     def __init__(self, layout, frame, monochrome):
+        """Set up the drawing canvas and boundaries in the frame's coordinates."""
         self.layout = layout
         x, y, width, height = frame["viewport"]
         self.figure = Figure(figsize=(width / DPI, height / DPI), dpi=DPI)
@@ -94,30 +107,23 @@ class Drawing:
             ),
         )
 
-    def text(
-        self,
-        at,
-        label,
-        *,
-        size=12,
-        bold=False,
-        clear=False,
-        align="center",
-        accent=False,
-    ):
+    def text(self, at, label, **options):
         """Use a white clearing only where the text overlays a pattern."""
+        style = _TextStyle(**options)
         box = {"boxstyle": "square,pad=0.12", "facecolor": "white", "edgecolor": "none"}
         self.axes.text(
             *at,
             label,
-            ha=align,
+            ha=style.align,
             va="center",
-            fontsize=size,
-            color=STYLE["palette"]["title"] if accent and not self.monochrome else INK,
-            fontproperties=FONTS["bold" if bold else "regular"],
+            fontsize=style.size,
+            color=STYLE["palette"]["title"]
+            if style.accent and not self.monochrome
+            else INK,
+            fontproperties=FONTS["bold" if style.bold else "regular"],
             zorder=9,
             linespacing=1.05,
-            bbox=box if clear else None,
+            bbox=box if style.clear else None,
         )
 
     def pattern(self, box, name):
@@ -282,7 +288,7 @@ def finish_svg(path, alt):
     """Expose the description to screen readers and keep each vector path on one line."""
     data = path.read_text().replace(
         "</title>",
-        f"</title>\n <desc>{escape(alt)}</desc>",
+        f"</title>\n <desc>{escape(alt, quote=False)}</desc>",
         1,
     )
     data = re.sub(
