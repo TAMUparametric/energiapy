@@ -1,0 +1,11 @@
+{% if pagename == 'tutorials/index' %}
+  <span class="ep-article-eyebrow">Learn with Energia</span>
+{% elif pagename == energia_section %}
+  <nav aria-label="Breadcrumb" class="ep-section-breadcrumb">
+    <a href="{{ pathto(root_doc) }}">Energia</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ energia_sidebar_title | e }}</span>
+  </nav>
+{% else %}
+  {% include "breadcrumbs.html" %}
+{% endif %}

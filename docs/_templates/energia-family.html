@@ -1,0 +1,14 @@
+<nav class="family-nav ep-related-tools" aria-label="Related tools">
+  <p class="family-heading">Related tools</p>
+  <ul>
+    {% for item in family_links %}
+      <li>
+        {% if item.current %}
+          <span class="family-current">{{ item.name }} <span class="visually-hidden">(current)</span></span>
+        {% else %}
+          <a href="{{ item.url }}">{{ item.name }}</a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</nav>

@@ -7,6 +7,9 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+from docutils import nodes
+from sphinx import addnodes
+
 sys.setrecursionlimit(10000)
 
 # -- Project information -----------------------------------------------------
@@ -234,25 +237,154 @@ def include_model_operator(app, what, name, obj, skip, options):
     return None
 
 
-def page_navigation(app, pagename, templatename, context, doctree):
-    """Use the document titles for both the site navigation and home links."""
-    destinations = (
-        ("tutorials/index", "Learn"),
-        ("examples/case_studies/applications", "start with an existing model"),
-        ("examples/case_studies/studies_from_papers", "read a case study"),
-        ("publication_history", "understand the math"),
-        ("api", "see what’s under the hood"),
+_navigation = (
+    ("tutorials/index", "Tutorials", "Learn how to"),
+    ("examples/case_studies/applications", "Built Models", "start with an existing model"),
+    ("examples/case_studies/studies_from_papers", "Case Studies", "read a case study"),
+    ("publication_history", "Publications", "understand the math"),
+    ("api", "API", "see what’s under the hood"),
+)
+
+
+def build_navigation(app, env):
+    """Derive section membership and contextual links from the document tree."""
+    def descendants(doc, visited=()):
+        if doc in visited:
+            return set()
+        result = {doc}
+        for child in env.toctree_includes.get(doc, ()):
+            result.update(descendants(child, (*visited, doc)))
+        return result
+
+    def entries(doc):
+        if doc not in env.found_docs:
+            return []
+        return [entry for tree in env.get_doctree(doc).findall(addnodes.toctree)
+                for entry in tree["entries"] if entry[1] in env.found_docs]
+
+    def link(doc, title=None, *, children=True, visited=()):
+        if doc not in env.found_docs or doc in visited:
+            return None
+        return {
+            "doc": doc,
+            "title": title or env.titles[doc].astext(),
+            "members": descendants(doc),
+            "children": [link(child, label, visited=(*visited, doc))
+                         for label, child in entries(doc)] if children else [],
+        }
+
+    def group(title, items, doc=None):
+        return {"title": title, "doc": doc, "items": [item for item in items if item]}
+
+    def groups(doc):
+        result = []
+        for tree in env.get_doctree(doc).findall(addnodes.toctree):
+            heading = tree.get("caption", "")
+            parent = tree.parent
+            while parent and not isinstance(parent, nodes.section):
+                parent = parent.parent
+            if not heading and parent and isinstance(parent.parent, nodes.section):
+                heading = parent[0].astext()
+            result.append(group(heading, [link(child, title)
+                                         for title, child in tree["entries"]]))
+        return result
+
+    lessons = (
+        ("first_optimization_model", "Wind and a factory"),
+        ("hydrogen_production", "Hydrogen production"),
+        ("solar_optionality", "Solar and optionality"),
+        ("hydrogen_storage", "Storage"),
+        ("hydrogen_transportation", "Transportation"),
     )
-    context["energia_navigation"] = [
-        (doc, app.env.titles[doc].astext(), phrase) for doc, phrase in destinations
+    lesson_links = []
+    for number, (doc, title) in enumerate(lessons, 1):
+        item = link(f"tutorials/getting_started/{doc}", title)
+        if item:
+            item["number"] = number
+            lesson_links.append(item)
+    tutorial_groups = [
+        group("Start here", [
+            link("tutorials/getting_started/installation", "Installation"),
+            link("tutorials/getting_started/trying_energia", "Try in your browser"),
+        ], "tutorials/getting_started/index"),
+        group("Build an energy system", lesson_links),
+        group("Modeling guide", [
+            link("tutorials/getting_started/initializing_models", "Model setup"),
+            link("tutorials/defining_components/index", "Components"),
+            link("tutorials/handling_attributes/index", "Attributes"),
+            link("tutorials/mathematical_program/index", "Formulation and solving"),
+            link("tutorials/plotting/index", "Plotting"),
+            link("tutorials/additional_features/index", "Weather data"),
+        ]),
+        group("Help", [link("tutorials/troubleshooting/common_issues", "Common issues")],
+              "tutorials/troubleshooting/index"),
     ]
+    applications = "examples/case_studies/applications"
+    studies = "examples/case_studies/studies_from_papers"
+    model_groups = groups(applications) + [group("General modeling", [
+        link("examples/modeling_examples", "Modeling examples"),
+        link("examples/case_studies/index", "Examples overview", children=False),
+    ])]
+    publication_topics = []
+    for section in env.get_doctree("publication_history").findall(nodes.section):
+        if isinstance(section.parent, nodes.section) and not isinstance(section.parent.parent, nodes.section):
+            item = link("publication_history", section[0].astext(), children=False)
+            item["anchor"] = section["ids"][0]
+            publication_topics.append(item)
+    api_root = "_autosummary/energia"
+    api_groups = [group("Modules", [
+        link(api_root, "Module index", children=False),
+        *(link(child, title) for title, child in entries(api_root)),
+    ])]
+    resources = [
+        group("Start here", [
+            link("tutorials/getting_started/installation", "Installation"),
+            link("tutorials/getting_started/trying_energia", "Try in your browser"),
+        ]),
+        group("About Energia", [
+            link("changelog", "What’s new"),
+            link("license", "License"),
+        ]),
+    ]
+    section_groups = [tutorial_groups, model_groups, groups(studies),
+                      [group("Research areas", publication_topics)], api_groups]
+    env.energia_sections = []
+    for (doc, title, _), sidebar in zip(_navigation, section_groups):
+        members = descendants(doc)
+        if doc == applications:
+            members.update(descendants("examples/case_studies/index") - descendants(studies))
+        if doc == "tutorials/index":
+            members.add("tutorials/getting_started/index")
+        env.energia_sections.append({"doc": doc, "title": title,
+                                     "members": members, "groups": sidebar})
+    env.energia_resources = resources
+
+
+def page_navigation(app, pagename, templatename, context, doctree):
+    """Apply the shared header and the current section's navigation."""
+    context["energia_navigation"] = _navigation
+    section = next((item for item in app.env.energia_sections
+                    if pagename in item["members"]), None)
+    if pagename.startswith("_modules/") or pagename in {"genindex", "py-modindex"}:
+        section = app.env.energia_sections[-1]
+    context["energia_section"] = section["doc"] if section else None
+    context["energia_sidebar_title"] = section["title"] if section else "Resources"
+    context["energia_sidebar_doc"] = section["doc"] if section else app.config.root_doc
+    context["energia_sidebar_groups"] = section["groups"] if section else app.env.energia_resources
+    context["energia_mobile_label"] = (
+        "Lessons & guides" if section and section["doc"] == "tutorials/index"
+        else f'{section["title"]} navigation' if section else "More resources"
+    )
     if pagename == app.config.root_doc:
         app.add_css_file("frontpage/home.css")
         app.add_js_file("frontpage/home.js", loading_method="defer")
+    elif pagename == "tutorials/index":
+        app.add_css_file("tutorials/landing.css")
 
 
 def setup(app):
     app.connect("autodoc-skip-member", include_model_operator)
+    app.connect("env-updated", build_navigation)
     app.connect("html-page-context", page_navigation)
 
 
@@ -263,3 +395,11 @@ from family_docs import configure
 configure(globals(), Path(__file__).resolve().parent, incompatible=("vaelchi",))
 globals()["html_static_path"].append("../tools/networks/assets/fonts")
 globals()["html_css_files"].append("frontpage/header.css")
+globals()["html_css_files"].append("landing.css")
+html_js_files = [("navigation.js", {"loading_method": "defer"})]
+html_sidebars = {"**": ["energia-sidebar.html", "energia-family.html"]}
+html_theme_options.update({
+    "article_header_start": ["energia-breadcrumbs.html"],
+    "article_header_end": ["energia-page-tools.html", "energia-page-outline.html"],
+    "secondary_sidebar_items": [],
+})

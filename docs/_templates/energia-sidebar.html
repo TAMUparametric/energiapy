@@ -1,0 +1,42 @@
+{% macro links(items) -%}
+  <ul class="ep-section-links">
+    {% for item in items if item %}
+      {% set current = pagename == item.doc and not item.anchor %}
+      <li{% if pagename in item.members %} class="ep-current-branch"{% endif %}>
+        {% if item.children %}
+          <details{% if pagename in item.members %} open{% endif %}>
+            <summary>
+              <span>{{ item.title | e }}</span>
+              <span class="ep-nav-chevron" aria-hidden="true">›</span>
+            </summary>
+            <div class="ep-section-children">
+              <a href="{{ pathto(item.doc) }}"{% if current %} aria-current="page"{% endif %}>Overview</a>
+              {{ links(item.children) }}
+            </div>
+          </details>
+        {% else %}
+          <a href="{{ pathto(item.doc) }}{% if item.anchor %}#{{ item.anchor | e }}{% endif %}"{% if current %} aria-current="page"{% endif %}>
+            {% if item.number %}<span class="ep-lesson-number" aria-hidden="true">{{ item.number }}</span>{% endif %}
+            <span>{{ item.title | e }}</span>
+          </a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{%- endmacro %}
+
+<div class="ep-sidebar-heading">
+  <a href="{{ pathto(energia_sidebar_doc) }}">{{ energia_sidebar_title | e }}</a>
+  <button class="ep-sidebar-close pst-js-only" type="button" aria-label="Close {{ energia_sidebar_title | e }} navigation">×</button>
+</div>
+<nav class="ep-context-nav" aria-label="{{ energia_sidebar_title | e }} navigation">
+  <a class="ep-section-overview" href="{{ pathto(energia_sidebar_doc) }}"{% if pagename == energia_sidebar_doc %} aria-current="page"{% endif %}>{% if energia_sidebar_doc == root_doc %}Home{% else %}Overview{% endif %}</a>
+  {% for group in energia_sidebar_groups %}
+    <div class="ep-nav-group">
+      {% if group.title %}
+        <p class="ep-nav-heading">{% if group.doc %}<a href="{{ pathto(group.doc) }}"{% if pagename == group.doc %} aria-current="page"{% endif %}>{{ group.title | e }}</a>{% else %}{{ group.title | e }}{% endif %}</p>
+      {% endif %}
+      {{ links(group['items']) }}
+    </div>
+  {% endfor %}
+</nav>

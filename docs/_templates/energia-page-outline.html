@@ -1,0 +1,7 @@
+{% set page_outline = generate_toc_html() %}
+{% if page_outline | length %}
+  <details class="ep-page-outline ep-article-menu">
+    <summary>On this page <span aria-hidden="true">⌄</span></summary>
+    <nav id="pst-page-toc-nav" aria-label="On this page">{{ page_outline }}</nav>
+  </details>
+{% endif %}

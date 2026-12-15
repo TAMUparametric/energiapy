@@ -1,0 +1,14 @@
+{% from "macros/buttons.html" import render_funcs with context %}
+{% if header_buttons %}
+  <details class="ep-page-tools ep-article-menu">
+    <summary>Page tools <span aria-hidden="true">⌄</span></summary>
+    <div class="ep-tools-panel article-header-buttons">
+      {% for button in header_buttons %}
+        {% set btype = button.get('type') %}
+        {% set bopts = button.copy() %}
+        {% set _ = bopts.pop('type') %}
+        {{ render_funcs[btype](**bopts) }}
+      {% endfor %}
+    </div>
+  </details>
+{% endif %}

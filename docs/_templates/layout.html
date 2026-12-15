@@ -1,25 +1,35 @@
 {% extends "!layout.html" %}
 
+{% block body_tag %}
+  <body data-default-mode="{{ default_mode }}" class="{% if pagename == root_doc %}ep-home{% else %}ep-docs{% endif %}">
+{% endblock %}
+
 {% block docs_navbar %}
-  {{ super() }}
-  <header class="ep-header d-print-none">
+  <header id="pst-header" class="bd-header ep-header d-print-none">
     <div class="ep-wrap ep-header-inner">
       {% include "navbar-logo.html" %}
       <nav class="ep-nav" aria-label="Documentation">
         {% for doc, label, phrase in energia_navigation %}
-          <a href="{{ pathto(doc) }}"{% if pagename == doc %} aria-current="page"{% endif %}>{{ label | e }}</a>
+          <a href="{{ pathto(doc) }}"{% if energia_section == doc %} aria-current="{% if pagename == doc %}page{% else %}true{% endif %}"{% endif %}>{{ label | e }}</a>
         {% endfor %}
       </nav>
-      {% if pagename == root_doc %}
-        {# On inner pages these controls live in Book Theme's article toolbar. #}
-        <div class="ep-controls">
-          {% include "toggle-primary-sidebar.html" %}
-          {% include "search-button.html" %}
-          {% include "theme-switcher.html" %}
-        </div>
-      {% endif %}
+      <div class="ep-controls">
+        <button class="btn search-button-field search-button__button pst-js-only ep-search" type="button" aria-label="Search Energia documentation">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <span class="search-button__default-text">Search the docs</span>
+          <span class="search-button__kbd-shortcut" aria-hidden="true"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+        </button>
+        <noscript><a href="{{ pathto('search') }}">Search the docs</a></noscript>
+        {% include "theme-switcher.html" %}
+      </div>
     </div>
   </header>
+  <div class="ep-mobile-tools d-print-none">
+    <button class="sidebar-toggle primary-toggle ep-section-toggle pst-js-only" type="button" aria-controls="pst-primary-sidebar-modal" aria-expanded="false">
+      {{ energia_mobile_label | e }} <span aria-hidden="true">⌄</span>
+    </button>
+    <span>{{ energia_sidebar_title | e }}</span>
+  </div>
 {% endblock %}
 
 {% block docs_main %}
@@ -30,3 +40,5 @@
     {{ super() }}
   {% endif %}
 {% endblock %}
+
+{% block docs_toc %}{% endblock %}
