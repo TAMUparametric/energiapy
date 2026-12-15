@@ -38,6 +38,8 @@ and a limit on emissions affect our choices.
    Capacity expansion and retirement <capacity_expansion>
    Dispatch with ramp limits <flexible_dispatch>
    Storage and terminal reserve <storage_chronology>
+   Electricity, heat and cooling <industrial_energy_hub>
+   Solar and wind under policy limits <sustainable_design>
    Multi-location hydrogen supply <multilocation_hydrogen>
    Hydrogen pathways <hydrogen_pathways>
    Materials and emissions budgets <materials_and_emissions>

@@ -1,0 +1,270 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "notebook": "docs/examples/case_studies/industrial_energy_hub.ipynb",
+    "site": "m.network",
+    "time": "Four one-hour intervals in m.day.",
+    "locate": "plants"
+  },
+  "variant": "Both gas prices use the same processes, feed purchases and fixed loads.",
+  "layout": "industrial-hub-v1",
+  "operations": {
+    "chp": {
+      "code": "m.chp",
+      "cell": "plants"
+    },
+    "boiler": {
+      "code": "m.boiler",
+      "cell": "plants"
+    },
+    "electric_chiller": {
+      "code": "m.electric_chiller",
+      "cell": "plants"
+    },
+    "absorption_chiller": {
+      "code": "m.absorption_chiller",
+      "cell": "plants"
+    }
+  },
+  "resources": {
+    "gas": {
+      "code": "m.gas",
+      "family": "feed",
+      "period": "m.hour"
+    },
+    "power": {
+      "code": "m.power",
+      "family": "electricity",
+      "period": "m.hour"
+    },
+    "heat": {
+      "code": "m.heat",
+      "family": "heat",
+      "period": "m.hour"
+    },
+    "cooling": {
+      "code": "m.cooling",
+      "family": "cooling",
+      "period": "m.hour"
+    }
+  },
+  "edges": {
+    "buy_gas": {
+      "from": "site.gas",
+      "to": "gas.pool",
+      "resource": "gas",
+      "links": [
+        [
+          "consume",
+          "site"
+        ]
+      ]
+    },
+    "fuel_chp": {
+      "from": "gas.pool",
+      "to": "chp.in",
+      "resource": "gas",
+      "links": [
+        [
+          "expend",
+          "plants"
+        ]
+      ]
+    },
+    "fuel_boiler": {
+      "from": "gas.pool",
+      "to": "boiler.in",
+      "resource": "gas",
+      "links": [
+        [
+          "expend",
+          "plants"
+        ]
+      ]
+    },
+    "cogenerate_power": {
+      "from": "chp.power",
+      "to": "power.pool",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "plants"
+        ]
+      ]
+    },
+    "buy_power": {
+      "from": "site.grid",
+      "to": "power.pool",
+      "resource": "power",
+      "links": [
+        [
+          "consume",
+          "site"
+        ]
+      ]
+    },
+    "deliver_power": {
+      "from": "power.branch",
+      "to": "site.power",
+      "resource": "power",
+      "links": [
+        [
+          "release",
+          "site"
+        ]
+      ]
+    },
+    "cool_with_power": {
+      "from": "power.branch",
+      "to": "electric_chiller.in",
+      "resource": "power",
+      "links": [
+        [
+          "expend",
+          "plants"
+        ]
+      ]
+    },
+    "cogenerate_heat": {
+      "from": "chp.heat",
+      "to": "heat.pool",
+      "resource": "heat",
+      "links": [
+        [
+          "produce",
+          "plants"
+        ]
+      ]
+    },
+    "boil": {
+      "from": "boiler.out",
+      "to": "heat.pool",
+      "resource": "heat",
+      "links": [
+        [
+          "produce",
+          "plants"
+        ]
+      ]
+    },
+    "deliver_heat": {
+      "from": "heat.pool",
+      "to": "site.heat",
+      "resource": "heat",
+      "links": [
+        [
+          "release",
+          "site"
+        ]
+      ]
+    },
+    "cool_with_heat": {
+      "from": "heat.pool",
+      "to": "absorption_chiller.in",
+      "resource": "heat",
+      "links": [
+        [
+          "expend",
+          "plants"
+        ]
+      ]
+    },
+    "electric_cooling": {
+      "from": "electric_chiller.out",
+      "to": "cooling.pool",
+      "resource": "cooling",
+      "links": [
+        [
+          "produce",
+          "plants"
+        ]
+      ]
+    },
+    "absorption_cooling": {
+      "from": "absorption_chiller.out",
+      "to": "cooling.pool",
+      "resource": "cooling",
+      "links": [
+        [
+          "produce",
+          "plants"
+        ]
+      ]
+    },
+    "deliver_cooling": {
+      "from": "cooling.pool",
+      "to": "site.cooling",
+      "resource": "cooling",
+      "links": [
+        [
+          "release",
+          "site"
+        ]
+      ]
+    }
+  },
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "nodes": [
+      "chp",
+      "boiler",
+      "electric_chiller",
+      "absorption_chiller"
+    ],
+    "edges": [
+      "buy_gas",
+      "fuel_chp",
+      "fuel_boiler",
+      "cogenerate_power",
+      "buy_power",
+      "deliver_power",
+      "cool_with_power",
+      "cogenerate_heat",
+      "boil",
+      "deliver_heat",
+      "cool_with_heat",
+      "electric_cooling",
+      "absorption_cooling",
+      "deliver_cooling"
+    ],
+    "boundary": [
+      "site.gas",
+      "site.grid",
+      "site.power",
+      "site.heat",
+      "site.cooling"
+    ],
+    "junctions": [
+      "gas.pool",
+      "power.pool",
+      "power.branch",
+      "heat.pool",
+      "cooling.pool"
+    ],
+    "rails": [
+      "power"
+    ],
+    "annotations": [
+      "gas",
+      "grid",
+      "electricity",
+      "heat",
+      "cooling"
+    ],
+    "keys": [
+      "power_generation",
+      "utilities",
+      "feed",
+      "electricity",
+      "heat",
+      "cooling"
+    ]
+  },
+  "scope": "Four hourly resource balances. Prices and gas-related emissions are accounted for separately.",
+  "title": "Electricity, heat and cooling for an industrial site",
+  "caption": "The CHP unit produces both electricity and heat. Each can serve a load directly or drive a chiller. The two chillers supply the same cooling load.",
+  "alt": "Gas supplies the combined heat and power unit and the boiler. Grid electricity joins the electrical balance. Electricity and heat feed separate chillers, and the site delivers electricity, heat and cooling."
+}

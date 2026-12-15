@@ -70,6 +70,10 @@ you want to answer.
         - Thermal and backup supply, hourly changes and ramp limits
       * - :doc:`storage_chronology`
         - Prices, purchases, battery operation and end-of-hour inventory
+      * - :doc:`industrial_energy_hub`
+        - Hourly electricity, heat and cooling, energy purchases, cost and gas emissions
+      * - :doc:`sustainable_design`
+        - Solar and wind capacity, cost, land, employment and emissions under policy limits
       * - :doc:`multilocation_hydrogen`
         - Hydrogen and electricity shipments by origin for rail and grid service
       * - :doc:`hydrogen_pathways`
