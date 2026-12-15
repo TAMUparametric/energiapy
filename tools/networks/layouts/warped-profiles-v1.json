@@ -1,0 +1,256 @@
+{
+  "family": "warped-profiles-v1",
+  "frames": {
+    "dispatch": {
+      "viewport": [
+        0,
+        0,
+        720,
+        225
+      ],
+      "site": [
+        74,
+        12,
+        525,
+        174
+      ],
+      "keys_y": 207
+    },
+    "groups": {
+      "viewport": [
+        0,
+        0,
+        720,
+        200
+      ]
+    }
+  },
+  "nodes": {
+    "observations": {
+      "box": [
+        9,
+        6,
+        178,
+        65
+      ],
+      "at": [
+        98.0,
+        38.5
+      ],
+      "label": "Source day\n12 × 2 hours",
+      "pattern": "data",
+      "size": 12
+    },
+    "guide": {
+      "box": [
+        9,
+        94,
+        178,
+        65
+      ],
+      "at": [
+        98.0,
+        126.5
+      ],
+      "label": "Reference day\n6 × 4 hours",
+      "pattern": "data",
+      "size": 12
+    },
+    "alignment": {
+      "box": [
+        229,
+        38.5,
+        190,
+        88
+      ],
+      "at": [
+        324.0,
+        67
+      ],
+      "label": "Align with DTW",
+      "pattern": "data",
+      "size": 12
+    },
+    "means": {
+      "box": [
+        474,
+        38.5,
+        235,
+        88
+      ],
+      "at": [
+        591.5,
+        67
+      ],
+      "label": "6 pairs of means",
+      "pattern": "data",
+      "size": 12
+    }
+  },
+  "ports": {
+    "site.grid": [
+      51,
+      146
+    ],
+    "observations.out": [
+      187,
+      38.5
+    ],
+    "alignment.source": [
+      229,
+      63
+    ],
+    "guide.out": [
+      187,
+      126.5
+    ],
+    "alignment.reference": [
+      229,
+      102
+    ],
+    "alignment.out": [
+      419,
+      82.5
+    ],
+    "means.in": [
+      474,
+      82.5
+    ]
+  },
+  "bends": {
+    "generation": [
+      [
+        252,
+        60
+      ]
+    ],
+    "align_source": [
+      [
+        207,
+        38.5
+      ],
+      [
+        207,
+        63
+      ]
+    ],
+    "align_ref": [
+      [
+        207,
+        126.5
+      ],
+      [
+        207,
+        102
+      ]
+    ]
+  },
+  "rails": {},
+  "keys": {
+    "power_generation": {
+      "at": [
+        87,
+        0
+      ]
+    },
+    "feed": {
+      "at": [
+        312,
+        0
+      ],
+      "label": "Sunlight"
+    },
+    "electricity": {
+      "at": [
+        479,
+        0
+      ]
+    }
+  },
+  "annotations": {
+    "grid": {
+      "at": [
+        25,
+        146
+      ],
+      "label": "Grid"
+    },
+    "capacity": {
+      "at": [
+        423,
+        52
+      ],
+      "label": "Solar capacity of 95 MW",
+      "accent": true,
+      "bold": true
+    },
+    "unit": {
+      "at": [
+        423,
+        82
+      ],
+      "label": "Two hours per occurrence"
+    },
+    "match": {
+      "at": [
+        324,
+        96
+      ],
+      "label": "Group source rows",
+      "size": 11.5
+    },
+    "averages": {
+      "at": [
+        591.5,
+        96
+      ],
+      "label": "Load and solar availability",
+      "size": 11.5
+    },
+    "counts": {
+      "at": [
+        360,
+        181
+      ],
+      "label": "Occurrences per group    4, 1, 1, 1, 1, 4",
+      "size": 12,
+      "accent": true,
+      "bold": true
+    }
+  },
+  "carrier_anchors": {
+    "nodes": [
+      "pv"
+    ],
+    "ports": [
+      "site.solar",
+      "pv.in",
+      "pv.out",
+      "power.top",
+      "power.middle",
+      "site.electricity"
+    ],
+    "annotations": [
+      "solar",
+      "power",
+      "load"
+    ]
+  },
+  "patterns": {
+    "data": {
+      "color": "ink",
+      "hatch": null,
+      "label": "Data"
+    }
+  },
+  "lines": {
+    "mapping": {
+      "color": "#416C88",
+      "dash": [
+        4,
+        2
+      ],
+      "label": "Data transformation"
+    }
+  }
+}

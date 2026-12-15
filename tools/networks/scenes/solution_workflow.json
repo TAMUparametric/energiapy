@@ -1,0 +1,204 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "notebook": "docs/examples/solution_workflow.ipynb",
+    "site": "m.network",
+    "time": "One model horizon (m.horizon).",
+    "locate": null,
+    "declaration": "service"
+  },
+  "variant": "One solved six-unit delivery. The seven-unit formulation is only a target for testing compatibility.",
+  "scope": "The service is the only balanced resource. Spending and score are accounts. The file diagram describes only data operations.",
+  "layout": "solution-workflow-v1",
+  "resources": {
+    "service": {
+      "code": "m.service",
+      "family": "service",
+      "period": "m.horizon"
+    }
+  },
+  "operations": {},
+  "edges": {
+    "service": {
+      "from": "site.purchase",
+      "to": "site.release",
+      "resource": "service",
+      "links": [
+        [
+          "consume",
+          "service"
+        ],
+        [
+          "release",
+          "service"
+        ]
+      ]
+    }
+  },
+  "view": {
+    "name": "operating-network",
+    "frame": "service",
+    "comparison_frame": "service",
+    "layers": [
+      "site",
+      "resources",
+      "boundaries"
+    ],
+    "nodes": [],
+    "edges": [
+      "service"
+    ],
+    "boundary": [
+      "site.purchase",
+      "site.release"
+    ],
+    "rails": [],
+    "junctions": [],
+    "annotations": [
+      "supply",
+      "delivery",
+      "service",
+      "price",
+      "cost_rate",
+      "score",
+      "credit_rate"
+    ],
+    "keys": []
+  },
+  "title": "Purchasing and delivering a service",
+  "caption": "The service passes straight through the site. We charge for purchases and award points for deliveries.",
+  "alt": "Six units of service enter the site and six leave. Each purchase costs three currency units. Each delivery earns two points.",
+  "details": [
+    {
+      "operations": {
+        "original": {
+          "code": "original",
+          "cell": "solve"
+        },
+        "mps": {
+          "code": "formulation.mps",
+          "cell": "exports"
+        },
+        "json": {
+          "code": "result.json",
+          "cell": "exports"
+        },
+        "binary": {
+          "code": "result.energia",
+          "cell": "exports"
+        },
+        "restored": {
+          "code": "restored",
+          "cell": "recover"
+        },
+        "changed": {
+          "code": "changed",
+          "cell": "recover"
+        }
+      },
+      "resources": {
+        "program": {
+          "code": "original.program",
+          "family": "mapping"
+        },
+        "solution": {
+          "code": "original.program.solution",
+          "family": "mapping"
+        },
+        "record": {
+          "code": "result.json",
+          "family": "mapping"
+        }
+      },
+      "edges": {
+        "matrix": {
+          "from": "original.mps",
+          "to": "mps.in",
+          "resource": "program",
+          "links": [
+            [
+              "mps",
+              "exports"
+            ]
+          ]
+        },
+        "json_save": {
+          "from": "original.json",
+          "to": "json.in",
+          "resource": "solution",
+          "links": [
+            [
+              "save",
+              "exports"
+            ]
+          ]
+        },
+        "binary_save": {
+          "from": "original.binary",
+          "to": "binary.in",
+          "resource": "solution",
+          "links": [
+            [
+              "save",
+              "exports"
+            ]
+          ]
+        },
+        "recover": {
+          "from": "json.same",
+          "to": "restored.in",
+          "resource": "record",
+          "links": [
+            [
+              "import_solution",
+              "recover"
+            ]
+          ]
+        },
+        "reject": {
+          "from": "json.change",
+          "to": "changed.in",
+          "resource": "record",
+          "links": [
+            [
+              "import_solution",
+              "recover"
+            ]
+          ]
+        }
+      },
+      "view": {
+        "name": "solution-files",
+        "frame": "recovery",
+        "comparison_frame": "recovery",
+        "layers": [
+          "data",
+          "transformations"
+        ],
+        "nodes": [
+          "original",
+          "mps",
+          "json",
+          "binary",
+          "restored",
+          "changed"
+        ],
+        "edges": [
+          "matrix",
+          "json_save",
+          "binary_save",
+          "recover",
+          "reject"
+        ],
+        "boundary": [],
+        "rails": [],
+        "junctions": [],
+        "annotations": [],
+        "keys": []
+      },
+      "title": "Exporting a program and recovering a solution",
+      "caption": "Dashed arrows show file operations. Only the JSON record goes into the two import attempts.",
+      "alt": "The solved model supplies an MPS formulation and two solution files, JSON and .energia. The six-unit rebuild accepts the JSON result. The seven-unit rebuild rejects it."
+    }
+  ]
+}

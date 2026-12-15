@@ -1,0 +1,399 @@
+{
+  "family": "materials-emissions-v1",
+  "frames": {
+    "full": {
+      "viewport": [
+        0,
+        0,
+        720,
+        527
+      ],
+      "site": [
+        48,
+        12,
+        551,
+        453
+      ],
+      "keys_y": 489
+    }
+  },
+  "nodes": {
+    "mono_pv": {
+      "box": [
+        94,
+        29,
+        122,
+        62
+      ],
+      "at": [
+        155.0,
+        60.0
+      ],
+      "label": "Mono PV",
+      "pattern": "power_generation"
+    },
+    "poly_pv": {
+      "box": [
+        94,
+        177,
+        122,
+        62
+      ],
+      "at": [
+        155.0,
+        208.0
+      ],
+      "label": "Poly PV",
+      "pattern": "power_generation"
+    },
+    "thin_film_pv": {
+      "box": [
+        94,
+        325,
+        122,
+        62
+      ],
+      "at": [
+        155.0,
+        356.0
+      ],
+      "label": "Thin film",
+      "pattern": "power_generation"
+    },
+    "rock_battery": {
+      "box": [
+        300,
+        192,
+        256,
+        81
+      ],
+      "pattern": "energy_storage",
+      "label": "Rock battery",
+      "at": [
+        428,
+        215
+      ],
+      "strip_y": 238,
+      "cells": {
+        "charge": {
+          "label": "charge",
+          "at": [
+            331,
+            256
+          ]
+        },
+        "stored": {
+          "label": "inventory",
+          "at": [
+            416,
+            256
+          ]
+        },
+        "discharge": {
+          "label": "discharge",
+          "at": [
+            512,
+            256
+          ]
+        }
+      }
+    },
+    "brine_battery": {
+      "box": [
+        300,
+        340,
+        256,
+        81
+      ],
+      "pattern": "energy_storage",
+      "label": "Brine battery",
+      "at": [
+        428,
+        363
+      ],
+      "strip_y": 386,
+      "cells": {
+        "charge": {
+          "label": "charge",
+          "at": [
+            331,
+            404
+          ]
+        },
+        "stored": {
+          "label": "inventory",
+          "at": [
+            416,
+            404
+          ]
+        },
+        "discharge": {
+          "label": "discharge",
+          "at": [
+            512,
+            404
+          ]
+        }
+      }
+    }
+  },
+  "ports": {
+    "site.sun": [
+      38,
+      208
+    ],
+    "sun.middle": [
+      72,
+      208
+    ],
+    "sun.mono_pv": [
+      72,
+      60
+    ],
+    "mono_pv.in": [
+      94,
+      60
+    ],
+    "mono_pv.out": [
+      216,
+      60
+    ],
+    "power.top": [
+      252,
+      60
+    ],
+    "sun.poly_pv": [
+      72,
+      208
+    ],
+    "poly_pv.in": [
+      94,
+      208
+    ],
+    "poly_pv.out": [
+      216,
+      208
+    ],
+    "power.poly": [
+      252,
+      208
+    ],
+    "sun.thin_film_pv": [
+      72,
+      356
+    ],
+    "thin_film_pv.in": [
+      94,
+      356
+    ],
+    "thin_film_pv.out": [
+      216,
+      356
+    ],
+    "power.film": [
+      252,
+      356
+    ],
+    "power.battery": [
+      252,
+      256
+    ],
+    "rock_battery.charge.in": [
+      300,
+      256
+    ],
+    "rock_battery.charge.out": [
+      361,
+      256
+    ],
+    "rock_battery.stored.in": [
+      377,
+      256
+    ],
+    "rock_battery.stored.out": [
+      455,
+      256
+    ],
+    "rock_battery.discharge.in": [
+      471,
+      256
+    ],
+    "rock_battery.discharge.out": [
+      556,
+      256
+    ],
+    "rock_battery.return": [
+      575,
+      256
+    ],
+    "power.brine": [
+      252,
+      404
+    ],
+    "brine_battery.charge.in": [
+      300,
+      404
+    ],
+    "brine_battery.charge.out": [
+      361,
+      404
+    ],
+    "brine_battery.stored.in": [
+      377,
+      404
+    ],
+    "brine_battery.stored.out": [
+      455,
+      404
+    ],
+    "brine_battery.discharge.in": [
+      471,
+      404
+    ],
+    "brine_battery.discharge.out": [
+      556,
+      404
+    ],
+    "brine_battery.return": [
+      575,
+      404
+    ]
+  },
+  "bends": {},
+  "rails": {
+    "sun": [
+      "sun.mono_pv",
+      "sun.thin_film_pv"
+    ],
+    "power": [
+      "power.top",
+      "power.brine"
+    ]
+  },
+  "keys": {
+    "power_generation": {
+      "at": [
+        36,
+        0
+      ]
+    },
+    "energy_storage": {
+      "at": [
+        218,
+        0
+      ]
+    },
+    "feed": {
+      "at": [
+        385,
+        0
+      ]
+    },
+    "electricity": {
+      "at": [
+        554,
+        0
+      ]
+    }
+  },
+  "annotations": {
+    "sun": {
+      "at": [
+        20,
+        208
+      ],
+      "label": "Sun"
+    },
+    "title": {
+      "at": [
+        422,
+        44
+      ],
+      "label": "Construction inputs",
+      "accent": true,
+      "bold": true
+    },
+    "basis": {
+      "at": [
+        422,
+        80
+      ],
+      "label": "Units of each material\nper unit of capacity"
+    },
+    "mono_pv_use": {
+      "at": [
+        155,
+        125
+      ],
+      "label": "0.4 mono Si"
+    },
+    "poly_pv_use": {
+      "at": [
+        155,
+        273
+      ],
+      "label": "0.36 poly Si"
+    },
+    "thin_film_pv_use": {
+      "at": [
+        155,
+        421
+      ],
+      "label": "0.02 CdTe"
+    },
+    "rock_battery_use": {
+      "at": [
+        428,
+        307
+      ],
+      "label": "20 rock lithium"
+    },
+    "brine_battery_use": {
+      "at": [
+        428,
+        455
+      ],
+      "label": "20 brine lithium"
+    }
+  },
+  "carrier_anchors": {
+    "ports": [
+      "power.middle",
+      "power.top",
+      "power.return",
+      "power.battery",
+      "site.electricity"
+    ],
+    "annotations": [
+      "power",
+      "load"
+    ]
+  },
+  "braces": {
+    "mono_pv": {
+      "start": 94,
+      "end": 216,
+      "y": 97
+    },
+    "poly_pv": {
+      "start": 94,
+      "end": 216,
+      "y": 245
+    },
+    "thin_film_pv": {
+      "start": 94,
+      "end": 216,
+      "y": 393
+    },
+    "rock_battery": {
+      "start": 300,
+      "end": 556,
+      "y": 279
+    },
+    "brine_battery": {
+      "start": 300,
+      "end": 556,
+      "y": 427
+    }
+  }
+}

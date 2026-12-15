@@ -1,0 +1,524 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "commit": "43cae0ce18a395a4421c0ef3096945063e7b6342",
+    "notebook": "docs/examples/case_studies/multilocation_hydrogen.ipynb",
+    "site": [
+      "m.houston",
+      "m.san_diego",
+      "m.new_york"
+    ],
+    "time": "Four six-hour UTC blocks in one representative day.",
+    "locate": "cell-3"
+  },
+  "variant": "Both origins can ship hydrogen to New York. The second design can also transmit electricity. Grid routes and the grid loss process are absent from the rail-only design.",
+  "scope": "Schematic of both production sites, the two rail routes, the optional grid routes and the two receiving losses. Dots denote common resource balances. Distances are not to scale.",
+  "layout": "multilocation-hydrogen-v1",
+  "resources": {
+    "sun": {
+      "code": "m.sun",
+      "family": "feed",
+      "period": "m.block"
+    },
+    "gas": {
+      "code": "m.gas",
+      "family": "feed",
+      "period": "m.block"
+    },
+    "power": {
+      "code": "m.power",
+      "family": "electricity",
+      "period": "m.block"
+    },
+    "lost_power": {
+      "code": "m.lost_power",
+      "family": "electricity",
+      "period": "m.block"
+    },
+    "hydrogen": {
+      "code": "m.hydrogen",
+      "family": "hydrogen",
+      "period": "m.block"
+    },
+    "vented_hydrogen": {
+      "code": "m.vented_hydrogen",
+      "family": "hydrogen",
+      "period": "m.block"
+    },
+    "houston_power": {
+      "code": "m.power",
+      "family": "electricity",
+      "location": "m.houston",
+      "period": "m.block"
+    },
+    "san_diego_power": {
+      "code": "m.power",
+      "family": "electricity",
+      "location": "m.san_diego",
+      "period": "m.block"
+    }
+  },
+  "operations": {
+    "houston_pv": {
+      "code": "m.houston_pv",
+      "cell": "cell-3"
+    },
+    "houston_gas": {
+      "code": "m.houston_gas",
+      "cell": "cell-3"
+    },
+    "houston_electrolysis": {
+      "code": "m.houston_electrolysis",
+      "cell": "cell-3"
+    },
+    "san_diego_pv": {
+      "code": "m.san_diego_pv",
+      "cell": "cell-3"
+    },
+    "san_diego_gas": {
+      "code": "m.san_diego_gas",
+      "cell": "cell-3"
+    },
+    "san_diego_electrolysis": {
+      "code": "m.san_diego_electrolysis",
+      "cell": "cell-3"
+    },
+    "rail_loss": {
+      "code": "m.rail_loss",
+      "cell": "cell-3"
+    },
+    "fuel_cell": {
+      "code": "m.fuel_cell",
+      "cell": "cell-3"
+    },
+    "grid_loss": {
+      "code": "m.grid_loss",
+      "cell": "cell-3"
+    }
+  },
+  "edges": {
+    "houston_pv_in": {
+      "from": "site.houston_pv",
+      "to": "houston_pv.in",
+      "resource": "sun",
+      "links": [
+        [
+          "consume",
+          "cell-3"
+        ],
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "houston_pv_out": {
+      "from": "houston_pv.out",
+      "to": "houston_bus.pv",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ]
+      ]
+    },
+    "houston_gas_in": {
+      "from": "site.houston_gas",
+      "to": "houston_gas.in",
+      "resource": "gas",
+      "links": [
+        [
+          "consume",
+          "cell-3"
+        ],
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "houston_gas_out": {
+      "from": "houston_gas.out",
+      "to": "houston_bus.gas",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ]
+      ]
+    },
+    "houston_electrolysis_in": {
+      "from": "houston_bus.el",
+      "to": "houston_electrolysis.in",
+      "resource": "power",
+      "links": [
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "houston_rail": {
+      "from": "houston_electrolysis.out",
+      "to": "houston_receipts",
+      "resource": "hydrogen",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ],
+        [
+          "rail",
+          "cell-3"
+        ]
+      ]
+    },
+    "houston_grid": {
+      "from": "houston_bus.pv",
+      "to": "houston_grid",
+      "resource": "power",
+      "links": [
+        [
+          "grid",
+          "cell-3"
+        ]
+      ]
+    },
+    "san_diego_pv_in": {
+      "from": "site.san_diego_pv",
+      "to": "san_diego_pv.in",
+      "resource": "sun",
+      "links": [
+        [
+          "consume",
+          "cell-3"
+        ],
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "san_diego_pv_out": {
+      "from": "san_diego_pv.out",
+      "to": "san_diego_bus.pv",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ]
+      ]
+    },
+    "san_diego_gas_in": {
+      "from": "site.san_diego_gas",
+      "to": "san_diego_gas.in",
+      "resource": "gas",
+      "links": [
+        [
+          "consume",
+          "cell-3"
+        ],
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "san_diego_gas_out": {
+      "from": "san_diego_gas.out",
+      "to": "san_diego_bus.gas",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ]
+      ]
+    },
+    "san_diego_electrolysis_in": {
+      "from": "san_diego_bus.el",
+      "to": "san_diego_electrolysis.in",
+      "resource": "power",
+      "links": [
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "san_diego_rail": {
+      "from": "san_diego_electrolysis.out",
+      "to": "san_diego_receipts",
+      "resource": "hydrogen",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ],
+        [
+          "rail",
+          "cell-3"
+        ]
+      ]
+    },
+    "san_diego_grid": {
+      "from": "san_diego_bus.gas",
+      "to": "san_diego_grid",
+      "resource": "power",
+      "links": [
+        [
+          "grid",
+          "cell-3"
+        ]
+      ]
+    },
+    "loss_rail": {
+      "from": "houston_receipts",
+      "to": "rail_loss.in",
+      "resource": "hydrogen",
+      "links": [
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "vented": {
+      "from": "rail_loss.out",
+      "to": "site.vent",
+      "resource": "vented_hydrogen",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ],
+        [
+          "release",
+          "cell-3"
+        ]
+      ]
+    },
+    "conversion": {
+      "from": "fuel_port",
+      "to": "fuel_cell.in",
+      "resource": "hydrogen",
+      "links": [
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "fuel_power": {
+      "from": "fuel_cell.out",
+      "to": "delivery_port",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ]
+      ]
+    },
+    "served": {
+      "from": "delivery_port",
+      "to": "site.load",
+      "resource": "power",
+      "links": [
+        [
+          "release",
+          "cell-3"
+        ]
+      ]
+    },
+    "loss_grid": {
+      "from": "loss_port",
+      "to": "grid_loss.in",
+      "resource": "power",
+      "links": [
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "grid_lost": {
+      "from": "grid_loss.out",
+      "to": "site.loss",
+      "resource": "lost_power",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ],
+        [
+          "release",
+          "cell-3"
+        ]
+      ]
+    }
+  },
+  "title": "Two routes to meet the New York electricity load",
+  "caption": "The two rail lines carry hydrogen. We add both grid lines in the second design. At New York the dots mark shared balances. The two loss processes remove part of what arrives.",
+  "alt": "Houston and San Diego each use solar and gas to supply an electrolyzer or a direct grid link. New York converts rail hydrogen in a fuel cell and removes losses from both arriving carriers.",
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "layers": [
+      "site",
+      "operations",
+      "resources",
+      "boundaries",
+      "key"
+    ],
+    "nodes": [
+      "houston_pv",
+      "houston_gas",
+      "houston_electrolysis",
+      "san_diego_pv",
+      "san_diego_gas",
+      "san_diego_electrolysis",
+      "rail_loss",
+      "fuel_cell",
+      "grid_loss"
+    ],
+    "edges": [
+      "houston_pv_in",
+      "houston_pv_out",
+      "houston_gas_in",
+      "houston_gas_out",
+      "houston_electrolysis_in",
+      "houston_rail",
+      "houston_grid",
+      "san_diego_pv_in",
+      "san_diego_pv_out",
+      "san_diego_gas_in",
+      "san_diego_gas_out",
+      "san_diego_electrolysis_in",
+      "san_diego_rail",
+      "san_diego_grid",
+      "loss_rail",
+      "vented",
+      "conversion",
+      "fuel_power",
+      "served",
+      "loss_grid",
+      "grid_lost"
+    ],
+    "boundary": [
+      "site.houston_pv",
+      "site.houston_gas",
+      "site.san_diego_pv",
+      "site.san_diego_gas",
+      "site.vent",
+      "site.load",
+      "site.loss"
+    ],
+    "rails": [
+      "houston_power",
+      "san_diego_power",
+      "hydrogen",
+      "power"
+    ],
+    "junctions": [
+      "houston_bus.pv",
+      "houston_bus.el",
+      "houston_bus.gas",
+      "san_diego_bus.pv",
+      "san_diego_bus.el",
+      "san_diego_bus.gas",
+      "houston_receipts",
+      "fuel_port",
+      "san_diego_receipts",
+      "houston_grid",
+      "delivery_port",
+      "loss_port",
+      "san_diego_grid"
+    ],
+    "annotations": [
+      "houston",
+      "houston_pv",
+      "houston_gas",
+      "houston_r",
+      "houston_g",
+      "san_diego",
+      "san_diego_pv",
+      "san_diego_gas",
+      "san_diego_r",
+      "san_diego_g",
+      "ny",
+      "vent",
+      "load",
+      "power_loss"
+    ],
+    "keys": [
+      "power_generation",
+      "dec_production",
+      "loss",
+      "feed",
+      "electricity",
+      "hydrogen"
+    ]
+  },
+  "locations": {
+    "houston": "m.houston",
+    "san_diego": "m.san_diego",
+    "new_york": "m.new_york"
+  },
+  "links": {
+    "houston": {
+      "code": "m.houston - m.new_york",
+      "miles": 2366,
+      "services": [
+        "m.rail",
+        "m.grid"
+      ]
+    },
+    "san_diego": {
+      "code": "m.san_diego - m.new_york",
+      "miles": 2620,
+      "services": [
+        "m.rail",
+        "m.grid"
+      ]
+    }
+  },
+  "variants": {
+    "rail_only": {
+      "omit_edges": [
+        "houston_grid",
+        "san_diego_grid",
+        "loss_grid",
+        "grid_lost"
+      ],
+      "omit_nodes": [
+        "grid_loss"
+      ]
+    },
+    "rail_and_grid": {
+      "omit_edges": [],
+      "omit_nodes": []
+    }
+  },
+  "services": {
+    "rail": {
+      "code": "m.rail",
+      "resource": "hydrogen",
+      "cell": "cell-3",
+      "limit": 10,
+      "delivery_fraction": 0.97
+    },
+    "grid": {
+      "code": "m.grid",
+      "resource": "power",
+      "cell": "cell-3",
+      "limit": 16,
+      "delivery_fraction": 0.999,
+      "optional": true
+    }
+  }
+}

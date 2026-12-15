@@ -1,0 +1,286 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "commit": "43cae0ce18a395a4421c0ef3096945063e7b6342",
+    "notebook": "docs/examples/case_studies/materials_mobility_nexus.ipynb",
+    "data": "docs/examples/case_studies/data/nexus.json",
+    "cell": "3cedf143",
+    "object": "build",
+    "site": "One site with shared hourly resource balances.",
+    "time": "8,760 consecutive hours in one year."
+  },
+  "variant": "mobility",
+  "scope": "Complete operating superstructure with all available modes. Braces identify materials for construction capacity, chosen independently of operating mode. Costs and impact accounting are omitted.",
+  "layout": "nexus-v1",
+  "title": "Vehicles and driving in the Texas mobility system",
+  "caption": "Electricity, vehicle batteries, gasoline and formed parts support two ways to deliver miles. Repeated labels identify a single balance for each resource. Braces show construction inputs.",
+  "alt": "Solar, wind and stationary storage supply electricity. NMC and battery production, gasoline production and HDPE processing supply the vehicle system. Electric and combustion vehicles use electricity and gasoline respectively to deliver miles. Vent carbon dioxide leaves the system.",
+  "resources": {
+    "Battery": {"code": "resources[\"Battery\"]", "family": "goods", "period": "m.hour"},
+    "CO2_Vent": {"code": "resources[\"CO2_Vent\"]", "family": "carbon", "period": "m.hour"},
+    "EV": {"code": "resources[\"EV\"]", "family": "goods", "period": "m.hour"},
+    "Electric charging station": {"code": "resources[\"Electric charging station\"]", "family": "goods", "period": "m.hour"},
+    "Gasoline": {"code": "resources[\"Gasoline\"]", "family": "carbon", "period": "m.hour"},
+    "HDPE_CM": {"code": "resources[\"HDPE_CM\"]", "family": "goods", "period": "m.hour"},
+    "HDPE_E": {"code": "resources[\"HDPE_E\"]", "family": "goods", "period": "m.hour"},
+    "HDPE_IM": {"code": "resources[\"HDPE_IM\"]", "family": "goods", "period": "m.hour"},
+    "High density polyethylene": {"code": "resources[\"High density polyethylene\"]", "family": "carbon", "period": "m.hour"},
+    "ICE": {"code": "resources[\"ICE\"]", "family": "goods", "period": "m.hour"},
+    "Miles": {"code": "resources[\"Miles\"]", "family": "goods", "period": "m.hour"},
+    "NMC": {"code": "resources[\"NMC\"]", "family": "goods", "period": "m.hour"},
+    "Natural Gas": {"code": "resources[\"Natural Gas\"]", "family": "carbon", "period": "m.hour"},
+    "Oil": {"code": "resources[\"Oil\"]", "family": "carbon", "period": "m.hour"},
+    "Power": {"code": "resources[\"Power\"]", "family": "electricity", "period": "m.hour"},
+    "Solar": {"code": "resources[\"Solar\"]", "family": "feed", "period": "m.hour"},
+    "Wind": {"code": "resources[\"Wind\"]", "family": "feed", "period": "m.hour"}
+  },
+  "states": {
+    "LiIPower": {"state": "m.program.inventory", "family": "electricity", "period": "m.hour", "limit": "spec[\"resources\"][\"LiIPower\"][\"store_max\"]"}
+  },
+  "operations": {
+    "pv": {"group": "PV", "modes": ["Mo", "Po"]},
+    "wind_farm": {"group": "WF", "modes": ["WF_L", "WF_O"]},
+    "stationary": {
+      "charge": {"group": "LiI", "modes": ["Brine", "Rock"]},
+      "stored": {"state": "m.program.inventory"},
+      "discharge": {"group": "LiI_d", "modes": ["A"]}
+    },
+    "nmc": {"group": "NMC production", "modes": ["NMC production"]},
+    "traction": {"group": "Battery production", "modes": ["Battery production"]},
+    "gasoline": {"group": "Gasoline production", "modes": ["D"]},
+    "conventional": {"group": "HDPE BAU", "modes": ["HDPE BAU"]},
+    "compression": {"group": "Compression molding", "modes": ["HDPE CM"]},
+    "extrusion": {"group": "Extrusion", "modes": ["HDPE E"]},
+    "injection": {"group": "Injection molding", "modes": ["HDPE IM"]},
+    "station": {"group": "Electric Charging station", "modes": ["I"]},
+    "ev": {"group": "EV_prod", "modes": ["F"]},
+    "ice": {"group": "ICE_prod", "modes": ["E"]},
+    "drive_ev": {"group": "Driving2", "modes": ["H"]},
+    "drive_ice": {"group": "Driving1", "modes": ["G"]}
+  },
+  "construction": {
+    "pv": {"group": "PV", "modes": ["Mo", "Po"], "materials": ["glass", "steel", "concrete", "aluminium", "silicon", "copper"]},
+    "wind_farm": {"group": "WF", "modes": ["WF_L", "WF_O"], "materials": ["steel", "cast iron", "concrete", "epoxy resin", "glass fiber"]},
+    "charge": {"group": "LiI", "modes": ["Brine", "Rock"], "materials": ["LiB", "LiR", "copper", "steel"]}
+  },
+  "inventory": {
+    "state": "m.program.inventory",
+    "initial": 0,
+    "transitions": ["deposit", "withdraw"],
+    "period": "m.hour",
+    "terminal": "free",
+    "return_per_discharge": 0.8
+  },
+  "demand": {"resource": "Miles", "annual": 445998896728, "bound": "release >= annual_demand / HOURS"},
+  "edges": {
+    "sun": {"from": "site.sun", "to": "sun.in", "resource": "Solar", "links": [["consume", "Solar"], ["expend", "PV"]]},
+    "wind": {"from": "site.wind", "to": "wind.in", "resource": "Wind", "links": [["consume", "Wind"], ["expend", "WF"]]},
+    "pv_power": {"from": "pv.out", "to": "power.pv", "resource": "Power", "links": [["produce", "PV"]]},
+    "wind_farm_power": {"from": "wind_farm.out", "to": "power.wind_farm", "resource": "Power", "links": [["produce", "WF"]]},
+    "charge": {"from": "power.charge", "to": "charge.in", "resource": "Power", "links": [["expend", "LiI"]]},
+    "deposit": {"from": "charge.out", "to": "stored.in", "resource": "LiIPower", "links": [["increase", "LiI"]]},
+    "withdraw": {"from": "stored.out", "to": "discharge.in", "resource": "LiIPower", "links": [["decrease", "LiI_d"]]},
+    "return": {"from": "discharge.out", "to": "power.pv", "resource": "Power", "links": [["produce", "LiI_d"]]},
+    "nmc_power": {"from": "Power.nmc_power", "to": "nmc_power.in", "resource": "Power", "links": [["expend", "NMC production"]]},
+    "nmc": {"from": "nmc.out", "to": "traction.in", "resource": "NMC", "links": [["produce", "NMC production"], ["expend", "Battery production"]]},
+    "traction_power": {"from": "power.traction", "to": "traction.power", "resource": "Power", "links": [["expend", "Battery production"]]},
+    "battery": {"from": "battery.out", "to": "Battery.battery", "resource": "Battery", "links": [["produce", "Battery production"]]},
+    "nmc_vent": {"from": "nmc.vent", "to": "vent.mobility", "resource": "CO2_Vent", "links": [["produce", "NMC production"]]},
+    "vent_release_mobility": {"from": "vent.mobility", "to": "site.vent_mobility", "resource": "CO2_Vent", "links": [["release", "CO2_Vent"]]},
+    "gasoline_oil": {"from": "site.gasoline_oil", "to": "gasoline_oil.in", "resource": "Oil", "links": [["consume", "Oil"], ["expend", "Gasoline production"]]},
+    "fuel": {"from": "fuel.out", "to": "Gasoline.fuel", "resource": "Gasoline", "links": [["produce", "Gasoline production"]]},
+    "natural_gas": {"from": "site.natural_gas", "to": "natural_gas.in", "resource": "Natural Gas", "links": [["consume", "Natural Gas"], ["expend", "HDPE BAU"]]},
+    "oil": {"from": "site.oil", "to": "oil.in", "resource": "Oil", "links": [["consume", "Oil"], ["expend", "HDPE BAU"]]},
+    "conventional_power": {"from": "Power.conventional_power", "to": "conventional_power.in", "resource": "Power", "links": [["expend", "HDPE BAU"]]},
+    "conventional_vent": {"from": "conventional_vent.out", "to": "CO2_Vent.conventional_vent", "resource": "CO2_Vent", "links": [["produce", "HDPE BAU"]]},
+    "conventional_polymer": {"from": "conventional.out", "to": "hdpe.conventional", "resource": "High density polyethylene", "links": [["produce", "HDPE BAU"]]},
+    "compression_power": {"from": "Power.compression_power", "to": "compression_power.in", "resource": "Power", "links": [["expend", "Compression molding"]]},
+    "compression_vent": {"from": "compression_vent.out", "to": "CO2_Vent.compression_vent", "resource": "CO2_Vent", "links": [["produce", "Compression molding"]]},
+    "compression_polymer": {"from": "hdpe.compression", "to": "compression.in", "resource": "High density polyethylene", "links": [["expend", "Compression molding"]]},
+    "compression_product": {"from": "compression_product.out", "to": "HDPE_CM.compression_product", "resource": "HDPE_CM", "links": [["produce", "Compression molding"]]},
+    "extrusion_power": {"from": "Power.extrusion_power", "to": "extrusion_power.in", "resource": "Power", "links": [["expend", "Extrusion"]]},
+    "extrusion_vent": {"from": "extrusion_vent.out", "to": "CO2_Vent.extrusion_vent", "resource": "CO2_Vent", "links": [["produce", "Extrusion"]]},
+    "extrusion_polymer": {"from": "hdpe.extrusion", "to": "extrusion.in", "resource": "High density polyethylene", "links": [["expend", "Extrusion"]]},
+    "extrusion_product": {"from": "extrusion_product.out", "to": "HDPE_E.extrusion_product", "resource": "HDPE_E", "links": [["produce", "Extrusion"]]},
+    "injection_power": {"from": "Power.injection_power", "to": "injection_power.in", "resource": "Power", "links": [["expend", "Injection molding"]]},
+    "injection_vent": {"from": "injection_vent.out", "to": "CO2_Vent.injection_vent", "resource": "CO2_Vent", "links": [["produce", "Injection molding"]]},
+    "injection_polymer": {"from": "hdpe.injection", "to": "injection.in", "resource": "High density polyethylene", "links": [["expend", "Injection molding"]]},
+    "injection_product": {"from": "injection_product.out", "to": "HDPE_IM.injection_product", "resource": "HDPE_IM", "links": [["produce", "Injection molding"]]},
+    "station_polymer": {"from": "hdpe.station", "to": "station.in", "resource": "High density polyethylene", "links": [["expend", "Electric Charging station"]]},
+    "station_product": {
+      "from": "station_product.out",
+      "to": "Electric charging station.station_product",
+      "resource": "Electric charging station",
+      "links": [["produce", "Electric Charging station"]]
+    },
+    "ev_cm": {"from": "HDPE_CM.ev_cm", "to": "ev_cm.in", "resource": "HDPE_CM", "links": [["expend", "EV_prod"]]},
+    "ice_cm": {"from": "HDPE_CM.ice_cm", "to": "ice_cm.in", "resource": "HDPE_CM", "links": [["expend", "ICE_prod"]]},
+    "ev_ex": {"from": "HDPE_E.ev_ex", "to": "ev_ex.in", "resource": "HDPE_E", "links": [["expend", "EV_prod"]]},
+    "ice_ex": {"from": "HDPE_E.ice_ex", "to": "ice_ex.in", "resource": "HDPE_E", "links": [["expend", "ICE_prod"]]},
+    "ev_im": {"from": "HDPE_IM.ev_im", "to": "ev_im.in", "resource": "HDPE_IM", "links": [["expend", "EV_prod"]]},
+    "ice_im": {"from": "HDPE_IM.ice_im", "to": "ice_im.in", "resource": "HDPE_IM", "links": [["expend", "ICE_prod"]]},
+    "ev_station": {
+      "from": "Electric charging station.ev_station",
+      "to": "ev_station.in",
+      "resource": "Electric charging station",
+      "links": [["expend", "EV_prod"]]
+    },
+    "ev_battery": {"from": "battery.assembly", "to": "ev.battery", "resource": "Battery", "links": [["expend", "EV_prod"]]},
+    "ev_vent": {"from": "ev_vent.out", "to": "CO2_Vent.ev_vent", "resource": "CO2_Vent", "links": [["produce", "EV_prod"]]},
+    "ev_use": {"from": "ev.out", "to": "drive_ev.in", "resource": "EV", "links": [["produce", "EV_prod"], ["expend", "Driving2"]]},
+    "ice_vent": {"from": "ice_vent.out", "to": "CO2_Vent.ice_vent", "resource": "CO2_Vent", "links": [["produce", "ICE_prod"]]},
+    "ice_use": {"from": "ice.out", "to": "drive_ice.in", "resource": "ICE", "links": [["produce", "ICE_prod"], ["expend", "Driving1"]]},
+    "drive_power": {"from": "power.drive", "to": "drive_ev.power", "resource": "Power", "links": [["expend", "Driving2"]]},
+    "drive_fuel": {"from": "gasoline.drive", "to": "drive_ice.gasoline", "resource": "Gasoline", "links": [["expend", "Driving1"]]},
+    "ev_miles": {"from": "drive_ev.out", "to": "miles.shared", "resource": "Miles", "links": [["produce", "Driving2"]]},
+    "ice_miles": {"from": "drive_ice.out", "to": "miles.shared", "resource": "Miles", "links": [["produce", "Driving1"]]},
+    "miles_delivery": {"from": "miles.shared", "to": "site.miles", "resource": "Miles", "links": [["release", "Miles"]]}
+  },
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "layers": ["operations", "resources", "boundaries", "labels", "key", "construction"],
+    "nodes": [
+      "pv", "wind_farm", "stationary", "nmc", "traction",
+      "gasoline", "conventional", "compression", "extrusion", "injection",
+      "station", "ev", "ice", "drive_ev", "drive_ice"
+    ],
+    "edges": [
+      "sun", "wind", "pv_power", "wind_farm_power", "charge",
+      "deposit", "withdraw", "return", "nmc_power", "nmc",
+      "traction_power", "battery", "nmc_vent", "vent_release_mobility", "gasoline_oil",
+      "fuel", "natural_gas", "oil", "conventional_power", "conventional_vent",
+      "conventional_polymer", "compression_power", "compression_vent", "compression_polymer", "compression_product",
+      "extrusion_power", "extrusion_vent", "extrusion_polymer", "extrusion_product", "injection_power",
+      "injection_vent", "injection_polymer", "injection_product", "station_polymer", "station_product",
+      "ev_cm", "ice_cm", "ev_ex", "ice_ex", "ev_im",
+      "ice_im", "ev_station", "ev_battery", "ev_vent", "ev_use",
+      "ice_vent", "ice_use", "drive_power", "drive_fuel", "ev_miles",
+      "ice_miles", "miles_delivery"
+    ],
+    "boundary": ["site.sun", "site.wind", "site.vent_mobility", "site.gasoline_oil", "site.natural_gas", "site.oil", "site.miles"],
+    "rails": ["Power", "High density polyethylene"],
+    "junctions": ["power.pv", "power.charge", "vent.mobility", "hdpe.conventional", "hdpe.extrusion", "hdpe.injection", "miles.shared"],
+    "braces": ["pv", "wind_farm", "charge"],
+    "annotations": [
+      "power_heading", "sun_input", "wind_input", "power_pool", "yield",
+      "solar_build", "wind_build", "charge_build", "inventory_state", "construction",
+      "batteries_heading", "nmc_power_input", "nmc_label", "traction_e", "battery_output",
+      "release_label", "vent_network", "gasoline_oil_input", "fuel_output", "battery_destination",
+      "parts_heading", "natural_gas_input", "oil_input", "conventional_power_input", "conventional_vent_output",
+      "conventional_note", "mobility_polymer", "polymer_pool", "compression_power_input", "compression_vent_output",
+      "compression_product_output", "extrusion_power_input", "extrusion_vent_output", "extrusion_product_output", "injection_power_input",
+      "injection_vent_output", "injection_product_output", "station_product_output", "travel_heading", "ev_cm_input",
+      "ice_cm_input", "ev_ex_input", "ice_ex_input", "ev_im_input", "ice_im_input",
+      "ev_station_input", "battery_label", "ev_vent_output", "ev_drive_label", "ice_vent_output",
+      "ice_drive_label", "drive_e", "drive_gasoline", "travel_service", "mobility_demand"
+    ],
+    "keys": [
+      "power_generation", "power_storage", "power_electricity", "power_renewables", "batteries_materials",
+      "batteries_power", "batteries_carbon", "batteries_goods", "parts_process", "parts_electricity",
+      "parts_vent", "parts_carbon", "parts_product", "travel_assembly", "travel_drive",
+      "travel_power", "travel_vent", "travel_fuel", "travel_product"
+    ]
+  },
+  "details": [
+    {
+      "title": "Electricity and stationary storage",
+      "caption": "Solar and wind generation share the electricity balance E with the stationary battery. Braces identify construction materials. Charging and discharging have separate capacities.",
+      "alt": "Solar PV and wind supply E. Charging adds to inventory. Discharge returns 0.8 units of electricity per activity. Separate braces identify materials for PV, wind and charging capacity.",
+      "view": {
+        "name": "power",
+        "frame": "power",
+        "layers": ["operations", "resources", "boundaries", "labels", "key", "construction"],
+        "nodes": ["pv", "wind_farm", "stationary"],
+        "edges": ["sun", "wind", "pv_power", "wind_farm_power", "charge", "deposit", "withdraw", "return"],
+        "boundary": ["site.sun", "site.wind"],
+        "rails": ["Power"],
+        "junctions": ["power.pv", "power.charge"],
+        "braces": ["pv", "wind_farm", "charge"],
+        "annotations": [
+          "power_heading", "sun_input", "wind_input", "power_pool", "yield",
+          "solar_build", "wind_build", "charge_build", "inventory_state", "construction"
+        ],
+        "keys": ["power_generation", "power_storage", "power_electricity", "power_renewables"]
+      }
+    },
+    {
+      "title": "Vehicle battery and fuel production",
+      "caption": "Electricity is used in both NMC and vehicle battery production. The gasoline route uses oil. The two outputs enter different stages of the mobility system in D.",
+      "alt": "NMC production uses electricity and releases vent carbon dioxide. NMC and electricity make the battery for EV assembly. Oil supplies gasoline production for combustion driving. Vent carbon dioxide can leave the system.",
+      "view": {
+        "name": "batteries",
+        "frame": "batteries",
+        "layers": ["operations", "resources", "boundaries", "labels", "key"],
+        "nodes": ["nmc", "traction", "gasoline"],
+        "edges": ["nmc_power", "nmc", "traction_power", "battery", "nmc_vent", "vent_release_mobility", "gasoline_oil", "fuel"],
+        "boundary": ["site.vent_mobility", "site.gasoline_oil"],
+        "rails": [],
+        "junctions": ["vent.mobility"],
+        "braces": [],
+        "annotations": [
+          "batteries_heading", "nmc_power_input", "nmc_label", "traction_e", "battery_output",
+          "release_label", "vent_network", "gasoline_oil_input", "fuel_output", "battery_destination"
+        ],
+        "keys": ["batteries_materials", "batteries_power", "batteries_carbon", "batteries_goods"]
+      }
+    },
+    {
+      "title": "Polyethylene, parts and charging stations",
+      "caption": "Conventional production supplies the HDPE pool. Three forming processes and station provision draw on this pool. Only the forming processes also take electricity.",
+      "alt": "Electricity, oil and gas feed conventional HDPE production. Compression molding, extrusion and injection molding use electricity and HDPE and release vent carbon dioxide. Charging stations use HDPE alone. All four products continue to D.",
+      "view": {
+        "name": "parts",
+        "frame": "parts",
+        "layers": ["operations", "resources", "boundaries", "labels", "key"],
+        "nodes": ["conventional", "compression", "extrusion", "injection", "station"],
+        "edges": [
+          "natural_gas", "oil", "conventional_power", "conventional_vent", "conventional_polymer",
+          "compression_power", "compression_vent", "compression_polymer", "compression_product", "extrusion_power",
+          "extrusion_vent", "extrusion_polymer", "extrusion_product", "injection_power", "injection_vent",
+          "injection_polymer", "injection_product", "station_polymer", "station_product"
+        ],
+        "boundary": ["site.natural_gas", "site.oil"],
+        "rails": ["High density polyethylene"],
+        "junctions": ["hdpe.conventional", "hdpe.extrusion", "hdpe.injection"],
+        "braces": [],
+        "annotations": [
+          "parts_heading", "natural_gas_input", "oil_input", "conventional_power_input", "conventional_vent_output",
+          "conventional_note", "mobility_polymer", "polymer_pool", "compression_power_input", "compression_vent_output",
+          "compression_product_output", "extrusion_power_input", "extrusion_vent_output", "extrusion_product_output", "injection_power_input",
+          "injection_vent_output", "injection_product_output", "station_product_output"
+        ],
+        "keys": ["parts_process", "parts_electricity", "parts_vent", "parts_carbon", "parts_product"]
+      }
+    },
+    {
+      "title": "Two ways to provide miles",
+      "caption": "Both vehicles use compression-molded (CM), extruded and injection-molded (IM) parts. Electric vehicles also require a battery and charging station provision. Each vehicle type can supply miles toward the hourly minimum.",
+      "alt": "Both assembly processes release vent carbon dioxide. The electric vehicle takes electricity for driving and the combustion vehicle takes gasoline. Both supply miles toward a shared hourly minimum.",
+      "view": {
+        "name": "travel",
+        "frame": "travel",
+        "layers": ["operations", "resources", "boundaries", "labels", "key"],
+        "nodes": ["ev", "ice", "drive_ev", "drive_ice"],
+        "edges": [
+          "ev_cm", "ice_cm", "ev_ex", "ice_ex", "ev_im",
+          "ice_im", "ev_station", "ev_battery", "ev_vent", "ev_use",
+          "ice_vent", "ice_use", "drive_power", "drive_fuel", "ev_miles",
+          "ice_miles", "miles_delivery"
+        ],
+        "boundary": ["site.miles"],
+        "rails": [],
+        "junctions": ["miles.shared"],
+        "braces": [],
+        "annotations": [
+          "travel_heading", "ev_cm_input", "ice_cm_input", "ev_ex_input", "ice_ex_input",
+          "ev_im_input", "ice_im_input", "ev_station_input", "battery_label", "ev_vent_output",
+          "ev_drive_label", "ice_vent_output", "ice_drive_label", "drive_e", "drive_gasoline",
+          "travel_service", "mobility_demand"
+        ],
+        "keys": ["travel_assembly", "travel_drive", "travel_power", "travel_vent", "travel_fuel", "travel_product"]
+      }
+    }
+  ]
+}

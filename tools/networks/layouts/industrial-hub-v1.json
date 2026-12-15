@@ -1,0 +1,306 @@
+{
+  "family": "industrial-hub-v1",
+  "frames": {
+    "full": {
+      "viewport": [
+        0,
+        0,
+        720,
+        401
+      ],
+      "site": [
+        74,
+        38,
+        525,
+        283
+      ],
+      "keys_y": 348
+    }
+  },
+  "nodes": {
+    "chp": {
+      "box": [
+        129,
+        75,
+        106,
+        72
+      ],
+      "pattern": "power_generation",
+      "label": "CHP",
+      "at": [
+        182,
+        111
+      ]
+    },
+    "boiler": {
+      "box": [
+        129,
+        226,
+        106,
+        62
+      ],
+      "pattern": "utilities",
+      "label": "Boiler",
+      "at": [
+        182,
+        257
+      ]
+    },
+    "electric_chiller": {
+      "box": [
+        362,
+        66,
+        141,
+        62
+      ],
+      "pattern": "utilities",
+      "label": "Electric\nchiller",
+      "at": [
+        432,
+        97
+      ]
+    },
+    "absorption_chiller": {
+      "box": [
+        362,
+        226,
+        141,
+        62
+      ],
+      "pattern": "utilities",
+      "label": "Absorption\nchiller",
+      "at": [
+        432,
+        257
+      ]
+    }
+  },
+  "ports": {
+    "site.gas": [
+      54,
+      184
+    ],
+    "gas.pool": [
+      98,
+      184
+    ],
+    "chp.in": [
+      129,
+      110
+    ],
+    "boiler.in": [
+      129,
+      257
+    ],
+    "chp.power": [
+      235,
+      97
+    ],
+    "power.pool": [
+      278,
+      97
+    ],
+    "site.grid": [
+      278,
+      28
+    ],
+    "site.power": [
+      620,
+      56
+    ],
+    "electric_chiller.in": [
+      362,
+      97
+    ],
+    "electric_chiller.out": [
+      503,
+      97
+    ],
+    "chp.heat": [
+      235,
+      132
+    ],
+    "heat.pool": [
+      278,
+      257
+    ],
+    "boiler.out": [
+      235,
+      257
+    ],
+    "site.heat": [
+      620,
+      302
+    ],
+    "absorption_chiller.in": [
+      362,
+      257
+    ],
+    "absorption_chiller.out": [
+      503,
+      257
+    ],
+    "cooling.pool": [
+      549,
+      177
+    ],
+    "site.cooling": [
+      620,
+      177
+    ],
+    "power.branch": [
+      320,
+      97
+    ]
+  },
+  "lines": {
+    "heat": {
+      "color": "#A94332",
+      "dash": [
+        7,
+        2,
+        1.3,
+        2,
+        1.3,
+        2
+      ],
+      "label": "Heat"
+    },
+    "cooling": {
+      "color": "#206B8F",
+      "dash": [
+        2.6,
+        1.8
+      ],
+      "label": "Cooling"
+    }
+  },
+  "rails": {
+    "power": [
+      "power.pool",
+      "power.branch"
+    ]
+  },
+  "bends": {
+    "fuel_chp": [
+      [
+        98,
+        110
+      ]
+    ],
+    "fuel_boiler": [
+      [
+        98,
+        257
+      ]
+    ],
+    "deliver_power": [
+      [
+        320,
+        56
+      ]
+    ],
+    "cogenerate_heat": [
+      [
+        278,
+        132
+      ]
+    ],
+    "deliver_heat": [
+      [
+        278,
+        302
+      ]
+    ],
+    "electric_cooling": [
+      [
+        549,
+        97
+      ]
+    ],
+    "absorption_cooling": [
+      [
+        549,
+        257
+      ]
+    ]
+  },
+  "annotations": {
+    "gas": {
+      "label": "Gas",
+      "at": [
+        27,
+        184
+      ]
+    },
+    "grid": {
+      "label": "Grid electricity",
+      "at": [
+        278,
+        14
+      ]
+    },
+    "electricity": {
+      "label": "Electricity\nload",
+      "at": [
+        670,
+        56
+      ]
+    },
+    "heat": {
+      "label": "Heat\nload",
+      "at": [
+        670,
+        302
+      ]
+    },
+    "cooling": {
+      "label": "Cooling\nload",
+      "at": [
+        670,
+        177
+      ]
+    }
+  },
+  "keys": {
+    "power_generation": {
+      "at": [
+        75,
+        0
+      ],
+      "label": "Cogeneration"
+    },
+    "utilities": {
+      "at": [
+        312,
+        0
+      ],
+      "label": "Boiler and chillers"
+    },
+    "feed": {
+      "at": [
+        75,
+        31
+      ],
+      "label": "Gas"
+    },
+    "electricity": {
+      "at": [
+        209,
+        31
+      ]
+    },
+    "heat": {
+      "at": [
+        382,
+        31
+      ]
+    },
+    "cooling": {
+      "at": [
+        511,
+        31
+      ]
+    }
+  }
+}

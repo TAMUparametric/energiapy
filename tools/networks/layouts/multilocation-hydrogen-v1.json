@@ -1,0 +1,507 @@
+{
+  "family": "multilocation-hydrogen-v1",
+  "frames": {
+    "full": {
+      "viewport": [
+        0,
+        0,
+        720,
+        453
+      ],
+      "groups": {
+        "houston": [
+          54,
+          10,
+          260,
+          173
+        ],
+        "san_diego": [
+          54,
+          200,
+          260,
+          173
+        ],
+        "new_york": [
+          398,
+          10,
+          214,
+          363
+        ]
+      },
+      "keys_y": 399
+    }
+  },
+  "nodes": {
+    "houston_pv": {
+      "box": [
+        67,
+        42,
+        91,
+        46
+      ],
+      "at": [
+        112.5,
+        65.0
+      ],
+      "label": "PV",
+      "pattern": "power_generation",
+      "size": 12
+    },
+    "houston_gas": {
+      "box": [
+        67,
+        111,
+        91,
+        46
+      ],
+      "at": [
+        112.5,
+        134.0
+      ],
+      "label": "Gas\ngenerator",
+      "pattern": "power_generation",
+      "size": 12
+    },
+    "houston_electrolysis": {
+      "box": [
+        201,
+        103,
+        102,
+        42
+      ],
+      "at": [
+        252.0,
+        124.0
+      ],
+      "label": "Electrolyzer",
+      "pattern": "dec_production",
+      "size": 11.5
+    },
+    "san_diego_pv": {
+      "box": [
+        67,
+        232,
+        91,
+        46
+      ],
+      "at": [
+        112.5,
+        255.0
+      ],
+      "label": "PV",
+      "pattern": "power_generation",
+      "size": 12
+    },
+    "san_diego_gas": {
+      "box": [
+        67,
+        300,
+        91,
+        46
+      ],
+      "at": [
+        112.5,
+        323.0
+      ],
+      "label": "Gas\ngenerator",
+      "pattern": "power_generation",
+      "size": 12
+    },
+    "san_diego_electrolysis": {
+      "box": [
+        201,
+        248,
+        102,
+        42
+      ],
+      "at": [
+        252.0,
+        269.0
+      ],
+      "label": "Electrolyzer",
+      "pattern": "dec_production",
+      "size": 11.5
+    },
+    "rail_loss": {
+      "box": [
+        437,
+        105,
+        102,
+        38
+      ],
+      "at": [
+        488.0,
+        124.0
+      ],
+      "label": "Rail loss",
+      "pattern": "loss",
+      "size": 12
+    },
+    "fuel_cell": {
+      "box": [
+        437,
+        169,
+        102,
+        46
+      ],
+      "at": [
+        488.0,
+        192.0
+      ],
+      "label": "Fuel cell",
+      "pattern": "power_generation",
+      "size": 12
+    },
+    "grid_loss": {
+      "box": [
+        437,
+        250,
+        102,
+        38
+      ],
+      "at": [
+        488.0,
+        269.0
+      ],
+      "label": "Grid loss",
+      "pattern": "loss",
+      "size": 12
+    }
+  },
+  "ports": {
+    "site.houston_pv": [
+      39,
+      65
+    ],
+    "houston_pv.in": [
+      67,
+      65
+    ],
+    "houston_pv.out": [
+      158,
+      65
+    ],
+    "houston_bus.pv": [
+      177,
+      65
+    ],
+    "site.houston_gas": [
+      39,
+      134
+    ],
+    "houston_gas.in": [
+      67,
+      134
+    ],
+    "houston_gas.out": [
+      158,
+      134
+    ],
+    "houston_bus.gas": [
+      177,
+      134
+    ],
+    "houston_bus.el": [
+      177,
+      124
+    ],
+    "houston_electrolysis.in": [
+      201,
+      124
+    ],
+    "houston_electrolysis.out": [
+      303,
+      124
+    ],
+    "houston_receipts": [
+      417,
+      124
+    ],
+    "houston_grid": [
+      577,
+      65
+    ],
+    "site.san_diego_pv": [
+      39,
+      255
+    ],
+    "san_diego_pv.in": [
+      67,
+      255
+    ],
+    "san_diego_pv.out": [
+      158,
+      255
+    ],
+    "san_diego_bus.pv": [
+      177,
+      255
+    ],
+    "site.san_diego_gas": [
+      39,
+      323
+    ],
+    "san_diego_gas.in": [
+      67,
+      323
+    ],
+    "san_diego_gas.out": [
+      158,
+      323
+    ],
+    "san_diego_bus.gas": [
+      177,
+      323
+    ],
+    "san_diego_bus.el": [
+      177,
+      269
+    ],
+    "san_diego_electrolysis.in": [
+      201,
+      269
+    ],
+    "san_diego_electrolysis.out": [
+      303,
+      269
+    ],
+    "san_diego_receipts": [
+      417,
+      269
+    ],
+    "san_diego_grid": [
+      577,
+      323
+    ],
+    "rail_loss.in": [
+      437,
+      124
+    ],
+    "rail_loss.out": [
+      539,
+      124
+    ],
+    "site.vent": [
+      630,
+      124
+    ],
+    "fuel_port": [
+      417,
+      192
+    ],
+    "fuel_cell.in": [
+      437,
+      192
+    ],
+    "fuel_cell.out": [
+      539,
+      192
+    ],
+    "delivery_port": [
+      577,
+      192
+    ],
+    "site.load": [
+      630,
+      192
+    ],
+    "loss_port": [
+      577,
+      232
+    ],
+    "grid_loss.in": [
+      488,
+      250
+    ],
+    "grid_loss.out": [
+      539,
+      269
+    ],
+    "site.loss": [
+      630,
+      269
+    ]
+  },
+  "bends": {
+    "loss_grid": [
+      [
+        488,
+        232
+      ]
+    ]
+  },
+  "rails": {
+    "houston_power": [
+      "houston_bus.pv",
+      "houston_bus.gas"
+    ],
+    "san_diego_power": [
+      "san_diego_bus.pv",
+      "san_diego_bus.gas"
+    ],
+    "hydrogen": [
+      "houston_receipts",
+      "san_diego_receipts"
+    ],
+    "power": [
+      "houston_grid",
+      "san_diego_grid"
+    ]
+  },
+  "keys": {
+    "power_generation": {
+      "at": [
+        55,
+        0
+      ]
+    },
+    "dec_production": {
+      "at": [
+        272,
+        0
+      ],
+      "label": "Electrolysis"
+    },
+    "loss": {
+      "at": [
+        484,
+        0
+      ]
+    },
+    "feed": {
+      "at": [
+        55,
+        31
+      ]
+    },
+    "electricity": {
+      "at": [
+        272,
+        31
+      ]
+    },
+    "hydrogen": {
+      "at": [
+        484,
+        31
+      ]
+    }
+  },
+  "annotations": {
+    "houston": {
+      "at": [
+        183,
+        28
+      ],
+      "label": "Houston   2,366 miles",
+      "accent": true,
+      "bold": true
+    },
+    "houston_pv": {
+      "at": [
+        20,
+        65
+      ],
+      "label": "Sun"
+    },
+    "houston_gas": {
+      "at": [
+        20,
+        134
+      ],
+      "label": "Gas"
+    },
+    "houston_r": {
+      "at": [
+        354,
+        111
+      ],
+      "label": "Rail",
+      "bold": true
+    },
+    "houston_g": {
+      "at": [
+        354,
+        52
+      ],
+      "label": "Grid",
+      "bold": true
+    },
+    "san_diego": {
+      "at": [
+        183,
+        218
+      ],
+      "label": "San Diego   2,620 miles",
+      "accent": true,
+      "bold": true
+    },
+    "san_diego_pv": {
+      "at": [
+        20,
+        255
+      ],
+      "label": "Sun"
+    },
+    "san_diego_gas": {
+      "at": [
+        20,
+        323
+      ],
+      "label": "Gas"
+    },
+    "san_diego_r": {
+      "at": [
+        354,
+        256
+      ],
+      "label": "Rail",
+      "bold": true
+    },
+    "san_diego_g": {
+      "at": [
+        354,
+        310
+      ],
+      "label": "Grid",
+      "bold": true
+    },
+    "ny": {
+      "at": [
+        505,
+        28
+      ],
+      "label": "New York",
+      "accent": true,
+      "bold": true
+    },
+    "vent": {
+      "at": [
+        671,
+        124
+      ],
+      "label": "Vented\nhydrogen"
+    },
+    "load": {
+      "at": [
+        671,
+        192
+      ],
+      "label": "Electricity\nload"
+    },
+    "power_loss": {
+      "at": [
+        671,
+        269
+      ],
+      "label": "Lost\npower"
+    }
+  },
+  "patterns": {
+    "loss": {
+      "color": "ink",
+      "hatch": null,
+      "label": "Delivery losses"
+    }
+  }
+}

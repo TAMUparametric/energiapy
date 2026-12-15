@@ -1,0 +1,127 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "commit": "43cae0ce18a395a4421c0ef3096945063e7b6342",
+    "notebook": "docs/examples/case_studies/warped_profiles.ipynb",
+    "time": "Twelve two-hour source observations and six four-hour reference blocks.",
+    "locate": "cell-1"
+  },
+  "variant": "Two-hour observations aligned to a separate four-hour reference profile.",
+  "scope": "Arrows describe data transformations. Only the detailed day contributes values to the group averages.",
+  "layout": "warped-profiles-v1",
+  "resources": {
+    "source": {
+      "code": "detailed",
+      "family": "mapping"
+    },
+    "reference": {
+      "code": "reference",
+      "family": "mapping"
+    },
+    "members": {
+      "code": "groups",
+      "family": "mapping"
+    }
+  },
+  "operations": {
+    "observations": {
+      "code": "detailed",
+      "cell": "cell-1"
+    },
+    "guide": {
+      "code": "reference",
+      "cell": "cell-1"
+    },
+    "alignment": {
+      "code": "path",
+      "cell": "cell-1"
+    },
+    "means": {
+      "code": "reduced",
+      "cell": "cell-3"
+    }
+  },
+  "edges": {
+    "align_source": {
+      "from": "observations.out",
+      "to": "alignment.source",
+      "resource": "source",
+      "links": [
+        [
+          "distance",
+          "cell-1"
+        ],
+        [
+          "path",
+          "cell-1"
+        ]
+      ]
+    },
+    "align_ref": {
+      "from": "guide.out",
+      "to": "alignment.reference",
+      "resource": "reference",
+      "links": [
+        [
+          "distance",
+          "cell-1"
+        ],
+        [
+          "path",
+          "cell-1"
+        ]
+      ]
+    },
+    "groups": {
+      "from": "alignment.out",
+      "to": "means.in",
+      "resource": "members",
+      "links": [
+        [
+          "assignments",
+          "cell-3"
+        ],
+        [
+          "mean",
+          "cell-3"
+        ],
+        [
+          "weights",
+          "cell-3"
+        ]
+      ]
+    }
+  },
+  "title": "From two daily profiles to six weighted pairs",
+  "caption": "The reference day guides the alignment. We average only observations from the source day and count how many enter each mean.",
+  "alt": "Dynamic time warping aligns twelve source observations to six reference blocks. The source observations form six groups. Each group gives a mean load, mean solar availability and occurrence count.",
+  "view": {
+    "name": "reduction",
+    "frame": "groups",
+    "comparison_frame": "groups",
+    "layers": [
+      "data",
+      "transformations"
+    ],
+    "nodes": [
+      "observations",
+      "guide",
+      "alignment",
+      "means"
+    ],
+    "edges": [
+      "align_source",
+      "align_ref",
+      "groups"
+    ],
+    "boundary": [],
+    "rails": [],
+    "junctions": [],
+    "annotations": [
+      "match",
+      "averages",
+      "counts"
+    ],
+    "keys": []
+  }
+}

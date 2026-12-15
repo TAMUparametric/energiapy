@@ -1,0 +1,347 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "notebook": "docs/examples/seattle_topeka.ipynb",
+    "site": "Two plants and three markets",
+    "time": "One planning period (m.horizon).",
+    "locate": "freight"
+  },
+  "variant": "One commodity and six lossless routes at a common freight rate.",
+  "scope": "Every available route is shown. Lengths are in thousands of miles. Supplies are upper bounds and deliveries are lower bounds, in cases.",
+  "layout": "transport-v1",
+  "operations": {
+    "seattle": {
+      "code": "m.purchase",
+      "site": "m.seattle",
+      "cell": "transfers"
+    },
+    "sandiego": {
+      "code": "m.purchase",
+      "site": "m.sandiego",
+      "cell": "transfers"
+    },
+    "newyork": {
+      "code": "m.dispatch",
+      "site": "m.newyork",
+      "cell": "transfers"
+    },
+    "chicago": {
+      "code": "m.dispatch",
+      "site": "m.chicago",
+      "cell": "transfers"
+    },
+    "topeka": {
+      "code": "m.dispatch",
+      "site": "m.topeka",
+      "cell": "transfers"
+    }
+  },
+  "resources": {
+    "input": {
+      "code": "m.r_consume",
+      "family": "supply",
+      "period": "m.horizon"
+    },
+    "cases": {
+      "code": "m.r",
+      "family": "cases",
+      "period": "m.horizon"
+    },
+    "output": {
+      "code": "m.r_release",
+      "family": "release",
+      "period": "m.horizon"
+    }
+  },
+  "edges": {
+    "supply_seattle": {
+      "from": "site.seattle",
+      "to": "seattle.in",
+      "resource": "input",
+      "links": [
+        [
+          "consume",
+          "origins"
+        ],
+        [
+          "expend",
+          "transfers"
+        ]
+      ]
+    },
+    "seattle_newyork": {
+      "from": "seattle_newyork.out",
+      "to": "seattle_newyork.in",
+      "resource": "cases",
+      "links": [
+        [
+          "produce",
+          "transfers"
+        ],
+        [
+          "ship_out",
+          "freight"
+        ],
+        [
+          "ship_in",
+          "freight"
+        ],
+        [
+          "expend",
+          "transfers"
+        ]
+      ],
+      "code": "m.channel.operate",
+      "route": "m.seattle - m.newyork",
+      "distance": 2.5
+    },
+    "seattle_chicago": {
+      "from": "seattle_chicago.out",
+      "to": "seattle_chicago.in",
+      "resource": "cases",
+      "links": [
+        [
+          "produce",
+          "transfers"
+        ],
+        [
+          "ship_out",
+          "freight"
+        ],
+        [
+          "ship_in",
+          "freight"
+        ],
+        [
+          "expend",
+          "transfers"
+        ]
+      ],
+      "code": "m.channel.operate",
+      "route": "m.seattle - m.chicago",
+      "distance": 1.7
+    },
+    "seattle_topeka": {
+      "from": "seattle_topeka.out",
+      "to": "seattle_topeka.in",
+      "resource": "cases",
+      "links": [
+        [
+          "produce",
+          "transfers"
+        ],
+        [
+          "ship_out",
+          "freight"
+        ],
+        [
+          "ship_in",
+          "freight"
+        ],
+        [
+          "expend",
+          "transfers"
+        ]
+      ],
+      "code": "m.channel.operate",
+      "route": "m.seattle - m.topeka",
+      "distance": 1.8
+    },
+    "supply_sandiego": {
+      "from": "site.sandiego",
+      "to": "sandiego.in",
+      "resource": "input",
+      "links": [
+        [
+          "consume",
+          "origins"
+        ],
+        [
+          "expend",
+          "transfers"
+        ]
+      ]
+    },
+    "sandiego_newyork": {
+      "from": "sandiego_newyork.out",
+      "to": "sandiego_newyork.in",
+      "resource": "cases",
+      "links": [
+        [
+          "produce",
+          "transfers"
+        ],
+        [
+          "ship_out",
+          "freight"
+        ],
+        [
+          "ship_in",
+          "freight"
+        ],
+        [
+          "expend",
+          "transfers"
+        ]
+      ],
+      "code": "m.channel.operate",
+      "route": "m.sandiego - m.newyork",
+      "distance": 2.5
+    },
+    "sandiego_chicago": {
+      "from": "sandiego_chicago.out",
+      "to": "sandiego_chicago.in",
+      "resource": "cases",
+      "links": [
+        [
+          "produce",
+          "transfers"
+        ],
+        [
+          "ship_out",
+          "freight"
+        ],
+        [
+          "ship_in",
+          "freight"
+        ],
+        [
+          "expend",
+          "transfers"
+        ]
+      ],
+      "code": "m.channel.operate",
+      "route": "m.sandiego - m.chicago",
+      "distance": 1.8
+    },
+    "sandiego_topeka": {
+      "from": "sandiego_topeka.out",
+      "to": "sandiego_topeka.in",
+      "resource": "cases",
+      "links": [
+        [
+          "produce",
+          "transfers"
+        ],
+        [
+          "ship_out",
+          "freight"
+        ],
+        [
+          "ship_in",
+          "freight"
+        ],
+        [
+          "expend",
+          "transfers"
+        ]
+      ],
+      "code": "m.channel.operate",
+      "route": "m.sandiego - m.topeka",
+      "distance": 1.4
+    },
+    "delivery_newyork": {
+      "from": "newyork.out",
+      "to": "site.newyork",
+      "resource": "output",
+      "links": [
+        [
+          "produce",
+          "transfers"
+        ],
+        [
+          "release",
+          "markets"
+        ]
+      ]
+    },
+    "delivery_chicago": {
+      "from": "chicago.out",
+      "to": "site.chicago",
+      "resource": "output",
+      "links": [
+        [
+          "produce",
+          "transfers"
+        ],
+        [
+          "release",
+          "markets"
+        ]
+      ]
+    },
+    "delivery_topeka": {
+      "from": "topeka.out",
+      "to": "site.topeka",
+      "resource": "output",
+      "links": [
+        [
+          "produce",
+          "transfers"
+        ],
+        [
+          "release",
+          "markets"
+        ]
+      ]
+    }
+  },
+  "title": "Seattle to Topeka",
+  "caption": "Each plant can ship to all three markets. The numbers along the routes are distances in thousands of miles.",
+  "alt": "Seattle and San Diego can both ship to New York, Chicago and Topeka. Seattle can supply 350 cases and San Diego 600. The three markets require at least 325, 300 and 275 cases, respectively.",
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "nodes": [
+      "seattle",
+      "sandiego",
+      "newyork",
+      "chicago",
+      "topeka"
+    ],
+    "edges": [
+      "supply_seattle",
+      "seattle_newyork",
+      "seattle_chicago",
+      "seattle_topeka",
+      "supply_sandiego",
+      "sandiego_newyork",
+      "sandiego_chicago",
+      "sandiego_topeka",
+      "delivery_newyork",
+      "delivery_chicago",
+      "delivery_topeka"
+    ],
+    "boundary": [
+      "site.seattle",
+      "site.sandiego",
+      "site.newyork",
+      "site.chicago",
+      "site.topeka"
+    ],
+    "junctions": [],
+    "rails": [],
+    "joined": [],
+    "annotations": [
+      "seattle",
+      "seattle_newyork",
+      "seattle_chicago",
+      "seattle_topeka",
+      "sandiego",
+      "sandiego_newyork",
+      "sandiego_chicago",
+      "sandiego_topeka",
+      "newyork",
+      "chicago",
+      "topeka"
+    ],
+    "keys": [
+      "purchase",
+      "dispatch",
+      "supply",
+      "cases",
+      "release"
+    ]
+  }
+}

@@ -1,0 +1,1633 @@
+{
+  "family": "time-varying-v1",
+  "frames": {
+    "full": {
+      "viewport": [
+        0,
+        0,
+        720,
+        1516
+      ],
+      "keys_y": 281
+    },
+    "electricity": {
+      "viewport": [
+        0,
+        0,
+        720,
+        366
+      ],
+      "keys_y": 281
+    },
+    "reforming": {
+      "viewport": [
+        0,
+        366,
+        720,
+        372
+      ],
+      "keys_y": 281
+    },
+    "autothermal": {
+      "viewport": [
+        0,
+        738,
+        720,
+        778
+      ],
+      "keys_y": 281
+    }
+  },
+  "nodes": {
+    "grid": {
+      "box": [
+        94,
+        201,
+        122,
+        62
+      ],
+      "at": [
+        155.0,
+        232.0
+      ],
+      "label": "Grid",
+      "pattern": "power_generation"
+    },
+    "smr": {
+      "box": [
+        294,
+        379,
+        124,
+        152
+      ],
+      "at": [
+        356.0,
+        455.0
+      ],
+      "label": "SMR",
+      "pattern": "dec_production",
+      "size": 12
+    },
+    "capture": {
+      "box": [
+        294,
+        560,
+        124,
+        135
+      ],
+      "at": [
+        356.0,
+        627.5
+      ],
+      "label": "SMRCCS",
+      "pattern": "carbon_management",
+      "size": 12
+    },
+    "atr_r": {
+      "box": [
+        294,
+        778,
+        124,
+        250
+      ],
+      "at": [
+        356.0,
+        903.0
+      ],
+      "label": "ATR\nCCS R",
+      "pattern": "dec_production",
+      "size": 12
+    },
+    "atr_oc": {
+      "box": [
+        294,
+        1053,
+        124,
+        212
+      ],
+      "at": [
+        356.0,
+        1159.0
+      ],
+      "label": "ATR\nCCS OC",
+      "pattern": "dec_production",
+      "size": 12
+    },
+    "atr_roc": {
+      "box": [
+        294,
+        1290,
+        124,
+        212
+      ],
+      "at": [
+        356.0,
+        1396.0
+      ],
+      "label": "ATR\nCCS R OC",
+      "pattern": "dec_production",
+      "size": 12
+    }
+  },
+  "ports": {
+    "site.grid": [
+      51,
+      232
+    ],
+    "grid.in": [
+      94,
+      232
+    ],
+    "grid.out": [
+      216,
+      232
+    ],
+    "site.water": [
+      356,
+      127
+    ],
+    "pem.water": [
+      356,
+      91
+    ],
+    "site.hydrogen": [
+      570,
+      60
+    ],
+    "pool.smr_in_0": [
+      218,
+      392.0
+    ],
+    "smr.smr_in_0": [
+      294,
+      392.0
+    ],
+    "site.smr_in_1": [
+      218,
+      413.0
+    ],
+    "smr.smr_in_1": [
+      294,
+      413.0
+    ],
+    "site.smr_in_2": [
+      218,
+      434.0
+    ],
+    "smr.smr_in_2": [
+      294,
+      434.0
+    ],
+    "site.smr_in_3": [
+      218,
+      455.0
+    ],
+    "smr.smr_in_3": [
+      294,
+      455.0
+    ],
+    "site.smr_in_4": [
+      218,
+      476.0
+    ],
+    "smr.smr_in_4": [
+      294,
+      476.0
+    ],
+    "site.smr_in_5": [
+      218,
+      497.0
+    ],
+    "smr.smr_in_5": [
+      294,
+      497.0
+    ],
+    "site.smr_in_6": [
+      218,
+      518.0
+    ],
+    "smr.smr_in_6": [
+      294,
+      518.0
+    ],
+    "smr.smr_out_0": [
+      418,
+      413.0
+    ],
+    "site.smr_out_0": [
+      492,
+      413.0
+    ],
+    "smr.smr_out_1": [
+      418,
+      434.0
+    ],
+    "pool.smr_out_1": [
+      492,
+      434.0
+    ],
+    "smr.smr_out_2": [
+      418,
+      455.0
+    ],
+    "site.smr_out_2": [
+      492,
+      455.0
+    ],
+    "smr.smr_out_3": [
+      418,
+      476.0
+    ],
+    "site.smr_out_3": [
+      492,
+      476.0
+    ],
+    "smr.smr_out_4": [
+      418,
+      497.0
+    ],
+    "site.smr_out_4": [
+      492,
+      497.0
+    ],
+    "pool.capture_in_0": [
+      218,
+      575.0
+    ],
+    "capture.capture_in_0": [
+      294,
+      575.0
+    ],
+    "site.capture_in_1": [
+      218,
+      596.0
+    ],
+    "capture.capture_in_1": [
+      294,
+      596.0
+    ],
+    "site.capture_in_2": [
+      218,
+      617.0
+    ],
+    "capture.capture_in_2": [
+      294,
+      617.0
+    ],
+    "site.capture_in_3": [
+      218,
+      638.0
+    ],
+    "capture.capture_in_3": [
+      294,
+      638.0
+    ],
+    "site.capture_in_4": [
+      218,
+      659.0
+    ],
+    "capture.capture_in_4": [
+      294,
+      659.0
+    ],
+    "pool.capture_in_5": [
+      218,
+      680.0
+    ],
+    "capture.capture_in_5": [
+      294,
+      680.0
+    ],
+    "capture.capture_out_0": [
+      418,
+      575.0
+    ],
+    "site.capture_out_0": [
+      492,
+      575.0
+    ],
+    "capture.capture_out_1": [
+      418,
+      596.0
+    ],
+    "site.capture_out_1": [
+      492,
+      596.0
+    ],
+    "capture.capture_out_2": [
+      418,
+      617.0
+    ],
+    "site.capture_out_2": [
+      492,
+      617.0
+    ],
+    "capture.capture_out_3": [
+      418,
+      638.0
+    ],
+    "site.capture_out_3": [
+      492,
+      638.0
+    ],
+    "capture.capture_out_4": [
+      418,
+      659.0
+    ],
+    "site.capture_out_4": [
+      492,
+      659.0
+    ],
+    "capture.capture_out_5": [
+      418,
+      680.0
+    ],
+    "site.capture_out_5": [
+      492,
+      680.0
+    ],
+    "pool.atr_r_in_0": [
+      218,
+      840.0
+    ],
+    "atr_r.atr_r_in_0": [
+      294,
+      840.0
+    ],
+    "site.atr_r_in_1": [
+      218,
+      861.0
+    ],
+    "atr_r.atr_r_in_1": [
+      294,
+      861.0
+    ],
+    "site.atr_r_in_2": [
+      218,
+      882.0
+    ],
+    "atr_r.atr_r_in_2": [
+      294,
+      882.0
+    ],
+    "site.atr_r_in_3": [
+      218,
+      903.0
+    ],
+    "atr_r.atr_r_in_3": [
+      294,
+      903.0
+    ],
+    "site.atr_r_in_4": [
+      218,
+      924.0
+    ],
+    "atr_r.atr_r_in_4": [
+      294,
+      924.0
+    ],
+    "site.atr_r_in_5": [
+      218,
+      945.0
+    ],
+    "atr_r.atr_r_in_5": [
+      294,
+      945.0
+    ],
+    "site.atr_r_in_6": [
+      218,
+      966.0
+    ],
+    "atr_r.atr_r_in_6": [
+      294,
+      966.0
+    ],
+    "atr_r.atr_r_out_0": [
+      418,
+      787.5
+    ],
+    "site.atr_r_out_0": [
+      492,
+      787.5
+    ],
+    "atr_r.atr_r_out_1": [
+      418,
+      808.5
+    ],
+    "site.atr_r_out_1": [
+      492,
+      808.5
+    ],
+    "atr_r.atr_r_out_2": [
+      418,
+      829.5
+    ],
+    "site.atr_r_out_2": [
+      492,
+      829.5
+    ],
+    "atr_r.atr_r_out_3": [
+      418,
+      850.5
+    ],
+    "site.atr_r_out_3": [
+      492,
+      850.5
+    ],
+    "atr_r.atr_r_out_4": [
+      418,
+      871.5
+    ],
+    "site.atr_r_out_4": [
+      492,
+      871.5
+    ],
+    "atr_r.atr_r_out_5": [
+      418,
+      892.5
+    ],
+    "site.atr_r_out_5": [
+      492,
+      892.5
+    ],
+    "atr_r.atr_r_out_6": [
+      418,
+      913.5
+    ],
+    "site.atr_r_out_6": [
+      492,
+      913.5
+    ],
+    "atr_r.atr_r_out_7": [
+      418,
+      934.5
+    ],
+    "pool.atr_r_out_7": [
+      492,
+      934.5
+    ],
+    "atr_r.atr_r_out_8": [
+      418,
+      955.5
+    ],
+    "pool.atr_r_out_8": [
+      492,
+      955.5
+    ],
+    "atr_r.atr_r_out_9": [
+      418,
+      976.5
+    ],
+    "pool.atr_r_out_9": [
+      492,
+      976.5
+    ],
+    "atr_r.atr_r_out_10": [
+      418,
+      997.5
+    ],
+    "pool.atr_r_out_10": [
+      492,
+      997.5
+    ],
+    "atr_r.atr_r_out_11": [
+      418,
+      1018.5
+    ],
+    "site.atr_r_out_11": [
+      492,
+      1018.5
+    ],
+    "pool.atr_oc_in_0": [
+      218,
+      1096.0
+    ],
+    "atr_oc.atr_oc_in_0": [
+      294,
+      1096.0
+    ],
+    "site.atr_oc_in_1": [
+      218,
+      1117.0
+    ],
+    "atr_oc.atr_oc_in_1": [
+      294,
+      1117.0
+    ],
+    "site.atr_oc_in_2": [
+      218,
+      1138.0
+    ],
+    "atr_oc.atr_oc_in_2": [
+      294,
+      1138.0
+    ],
+    "site.atr_oc_in_3": [
+      218,
+      1159.0
+    ],
+    "atr_oc.atr_oc_in_3": [
+      294,
+      1159.0
+    ],
+    "site.atr_oc_in_4": [
+      218,
+      1180.0
+    ],
+    "atr_oc.atr_oc_in_4": [
+      294,
+      1180.0
+    ],
+    "site.atr_oc_in_5": [
+      218,
+      1201.0
+    ],
+    "atr_oc.atr_oc_in_5": [
+      294,
+      1201.0
+    ],
+    "site.atr_oc_in_6": [
+      218,
+      1222.0
+    ],
+    "atr_oc.atr_oc_in_6": [
+      294,
+      1222.0
+    ],
+    "atr_oc.atr_oc_out_0": [
+      418,
+      1064.5
+    ],
+    "site.atr_oc_out_0": [
+      492,
+      1064.5
+    ],
+    "atr_oc.atr_oc_out_1": [
+      418,
+      1085.5
+    ],
+    "site.atr_oc_out_1": [
+      492,
+      1085.5
+    ],
+    "atr_oc.atr_oc_out_2": [
+      418,
+      1106.5
+    ],
+    "pool.atr_oc_out_2": [
+      492,
+      1106.5
+    ],
+    "atr_oc.atr_oc_out_3": [
+      418,
+      1127.5
+    ],
+    "site.atr_oc_out_3": [
+      492,
+      1127.5
+    ],
+    "atr_oc.atr_oc_out_4": [
+      418,
+      1148.5
+    ],
+    "site.atr_oc_out_4": [
+      492,
+      1148.5
+    ],
+    "atr_oc.atr_oc_out_5": [
+      418,
+      1169.5
+    ],
+    "site.atr_oc_out_5": [
+      492,
+      1169.5
+    ],
+    "atr_oc.atr_oc_out_6": [
+      418,
+      1190.5
+    ],
+    "pool.atr_oc_out_6": [
+      492,
+      1190.5
+    ],
+    "atr_oc.atr_oc_out_7": [
+      418,
+      1211.5
+    ],
+    "pool.atr_oc_out_7": [
+      492,
+      1211.5
+    ],
+    "atr_oc.atr_oc_out_8": [
+      418,
+      1232.5
+    ],
+    "pool.atr_oc_out_8": [
+      492,
+      1232.5
+    ],
+    "atr_oc.atr_oc_out_9": [
+      418,
+      1253.5
+    ],
+    "site.atr_oc_out_9": [
+      492,
+      1253.5
+    ],
+    "pool.atr_roc_in_0": [
+      218,
+      1333.0
+    ],
+    "atr_roc.atr_roc_in_0": [
+      294,
+      1333.0
+    ],
+    "site.atr_roc_in_1": [
+      218,
+      1354.0
+    ],
+    "atr_roc.atr_roc_in_1": [
+      294,
+      1354.0
+    ],
+    "site.atr_roc_in_2": [
+      218,
+      1375.0
+    ],
+    "atr_roc.atr_roc_in_2": [
+      294,
+      1375.0
+    ],
+    "site.atr_roc_in_3": [
+      218,
+      1396.0
+    ],
+    "atr_roc.atr_roc_in_3": [
+      294,
+      1396.0
+    ],
+    "site.atr_roc_in_4": [
+      218,
+      1417.0
+    ],
+    "atr_roc.atr_roc_in_4": [
+      294,
+      1417.0
+    ],
+    "site.atr_roc_in_5": [
+      218,
+      1438.0
+    ],
+    "atr_roc.atr_roc_in_5": [
+      294,
+      1438.0
+    ],
+    "site.atr_roc_in_6": [
+      218,
+      1459.0
+    ],
+    "atr_roc.atr_roc_in_6": [
+      294,
+      1459.0
+    ],
+    "atr_roc.atr_roc_out_0": [
+      418,
+      1301.5
+    ],
+    "site.atr_roc_out_0": [
+      492,
+      1301.5
+    ],
+    "atr_roc.atr_roc_out_1": [
+      418,
+      1322.5
+    ],
+    "site.atr_roc_out_1": [
+      492,
+      1322.5
+    ],
+    "atr_roc.atr_roc_out_2": [
+      418,
+      1343.5
+    ],
+    "pool.atr_roc_out_2": [
+      492,
+      1343.5
+    ],
+    "atr_roc.atr_roc_out_3": [
+      418,
+      1364.5
+    ],
+    "site.atr_roc_out_3": [
+      492,
+      1364.5
+    ],
+    "atr_roc.atr_roc_out_4": [
+      418,
+      1385.5
+    ],
+    "site.atr_roc_out_4": [
+      492,
+      1385.5
+    ],
+    "atr_roc.atr_roc_out_5": [
+      418,
+      1406.5
+    ],
+    "site.atr_roc_out_5": [
+      492,
+      1406.5
+    ],
+    "atr_roc.atr_roc_out_6": [
+      418,
+      1427.5
+    ],
+    "pool.atr_roc_out_6": [
+      492,
+      1427.5
+    ],
+    "atr_roc.atr_roc_out_7": [
+      418,
+      1448.5
+    ],
+    "pool.atr_roc_out_7": [
+      492,
+      1448.5
+    ],
+    "atr_roc.atr_roc_out_8": [
+      418,
+      1469.5
+    ],
+    "pool.atr_roc_out_8": [
+      492,
+      1469.5
+    ],
+    "atr_roc.atr_roc_out_9": [
+      418,
+      1490.5
+    ],
+    "site.atr_roc_out_9": [
+      492,
+      1490.5
+    ]
+  },
+  "bends": {},
+  "rails": {
+    "Power": [
+      "power.top",
+      "power.lower"
+    ]
+  },
+  "keys": {
+    "power_generation": {
+      "at": [
+        16,
+        0
+      ],
+      "label": "Power supply"
+    },
+    "dec_production": {
+      "at": [
+        218,
+        0
+      ],
+      "label": "Hydrogen production"
+    },
+    "carbon_management": {
+      "at": [
+        490,
+        0
+      ],
+      "label": "Carbon capture"
+    },
+    "electricity": {
+      "at": [
+        16,
+        31
+      ]
+    },
+    "water": {
+      "at": [
+        218,
+        31
+      ]
+    },
+    "hydrogen": {
+      "at": [
+        490,
+        31
+      ]
+    },
+    "carbon": {
+      "at": [
+        16,
+        62
+      ],
+      "label": "Carbon dioxide"
+    },
+    "auxiliary": {
+      "at": [
+        218,
+        62
+      ]
+    },
+    "feed": {
+      "at": [
+        490,
+        62
+      ],
+      "label": "Sun, wind and gas"
+    }
+  },
+  "annotations": {
+    "power": {
+      "at": [
+        252,
+        42
+      ],
+      "label": "Power"
+    },
+    "grid": {
+      "at": [
+        25,
+        232
+      ],
+      "label": "Grid"
+    },
+    "hydrogen": {
+      "at": [
+        636,
+        60
+      ],
+      "label": "Hydrogen"
+    },
+    "fresh": {
+      "at": [
+        356,
+        141
+      ],
+      "label": "Fresh water"
+    },
+    "shared": {
+      "at": [
+        478,
+        188
+      ],
+      "label": "One power balance",
+      "accent": true,
+      "bold": true
+    },
+    "uses": {
+      "at": [
+        478,
+        217
+      ],
+      "label": "Power also serves reforming and capture."
+    },
+    "smr_in_0": {
+      "at": [
+        208,
+        392.0
+      ],
+      "label": "Power",
+      "align": "right",
+      "size": 11.5
+    },
+    "smr_in_1": {
+      "at": [
+        208,
+        413.0
+      ],
+      "label": "Fresh water",
+      "align": "right",
+      "size": 11.5
+    },
+    "smr_in_2": {
+      "at": [
+        208,
+        434.0
+      ],
+      "label": "Natural gas",
+      "align": "right",
+      "size": 11.5
+    },
+    "smr_in_3": {
+      "at": [
+        208,
+        455.0
+      ],
+      "label": "Nitrogen from air",
+      "align": "right",
+      "size": 11.5
+    },
+    "smr_in_4": {
+      "at": [
+        208,
+        476.0
+      ],
+      "label": "Oxygen from air",
+      "align": "right",
+      "size": 11.5
+    },
+    "smr_in_5": {
+      "at": [
+        208,
+        497.0
+      ],
+      "label": "Water from air",
+      "align": "right",
+      "size": 11.5
+    },
+    "smr_in_6": {
+      "at": [
+        208,
+        518.0
+      ],
+      "label": "CO$_2$ from air",
+      "align": "right",
+      "size": 11.5
+    },
+    "smr_out_0": {
+      "at": [
+        501,
+        413.0
+      ],
+      "label": "Hydrogen",
+      "align": "left",
+      "size": 11.5
+    },
+    "smr_out_1": {
+      "at": [
+        501,
+        434.0
+      ],
+      "label": "Stack CO$_2$",
+      "align": "left",
+      "size": 11.5
+    },
+    "smr_out_2": {
+      "at": [
+        501,
+        455.0
+      ],
+      "label": "Stack nitrogen",
+      "align": "left",
+      "size": 11.5
+    },
+    "smr_out_3": {
+      "at": [
+        501,
+        476.0
+      ],
+      "label": "Stack water",
+      "align": "left",
+      "size": 11.5
+    },
+    "smr_out_4": {
+      "at": [
+        501,
+        497.0
+      ],
+      "label": "Stack oxygen",
+      "align": "left",
+      "size": 11.5
+    },
+    "capture_in_0": {
+      "at": [
+        208,
+        575.0
+      ],
+      "label": "Power",
+      "align": "right",
+      "size": 11.5
+    },
+    "capture_in_1": {
+      "at": [
+        208,
+        596.0
+      ],
+      "label": "Nitrogen from air",
+      "align": "right",
+      "size": 11.5
+    },
+    "capture_in_2": {
+      "at": [
+        208,
+        617.0
+      ],
+      "label": "Oxygen from air",
+      "align": "right",
+      "size": 11.5
+    },
+    "capture_in_3": {
+      "at": [
+        208,
+        638.0
+      ],
+      "label": "Water from air",
+      "align": "right",
+      "size": 11.5
+    },
+    "capture_in_4": {
+      "at": [
+        208,
+        659.0
+      ],
+      "label": "CO$_2$ from air",
+      "align": "right",
+      "size": 11.5
+    },
+    "capture_in_5": {
+      "at": [
+        208,
+        680.0
+      ],
+      "label": "Stack CO$_2$",
+      "align": "right",
+      "size": 11.5
+    },
+    "capture_out_0": {
+      "at": [
+        501,
+        575.0
+      ],
+      "label": "Captured CO$_2$",
+      "align": "left",
+      "size": 11.5
+    },
+    "capture_out_1": {
+      "at": [
+        501,
+        596.0
+      ],
+      "label": "Vented CO$_2$",
+      "align": "left",
+      "size": 11.5
+    },
+    "capture_out_2": {
+      "at": [
+        501,
+        617.0
+      ],
+      "label": "Stack nitrogen",
+      "align": "left",
+      "size": 11.5
+    },
+    "capture_out_3": {
+      "at": [
+        501,
+        638.0
+      ],
+      "label": "Stack water",
+      "align": "left",
+      "size": 11.5
+    },
+    "capture_out_4": {
+      "at": [
+        501,
+        659.0
+      ],
+      "label": "Stack oxygen",
+      "align": "left",
+      "size": 11.5
+    },
+    "capture_out_5": {
+      "at": [
+        501,
+        680.0
+      ],
+      "label": "Vented water",
+      "align": "left",
+      "size": 11.5
+    },
+    "stack": {
+      "at": [
+        360,
+        721
+      ],
+      "label": "Stack CO$_2$ can leave the site or enter capture.",
+      "bold": true,
+      "accent": true
+    },
+    "only": {
+      "at": [
+        360,
+        758
+      ],
+      "label": "Hourly model only     ×  No outlet",
+      "bold": true,
+      "accent": true
+    },
+    "atr_r_in_0": {
+      "at": [
+        208,
+        840.0
+      ],
+      "label": "Power",
+      "align": "right",
+      "size": 11.5
+    },
+    "atr_r_in_1": {
+      "at": [
+        208,
+        861.0
+      ],
+      "label": "Fresh water",
+      "align": "right",
+      "size": 11.5
+    },
+    "atr_r_in_2": {
+      "at": [
+        208,
+        882.0
+      ],
+      "label": "Natural gas",
+      "align": "right",
+      "size": 11.5
+    },
+    "atr_r_in_3": {
+      "at": [
+        208,
+        903.0
+      ],
+      "label": "Nitrogen from air",
+      "align": "right",
+      "size": 11.5
+    },
+    "atr_r_in_4": {
+      "at": [
+        208,
+        924.0
+      ],
+      "label": "Oxygen from air",
+      "align": "right",
+      "size": 11.5
+    },
+    "atr_r_in_5": {
+      "at": [
+        208,
+        945.0
+      ],
+      "label": "Water from air",
+      "align": "right",
+      "size": 11.5
+    },
+    "atr_r_in_6": {
+      "at": [
+        208,
+        966.0
+      ],
+      "label": "CO$_2$ from air",
+      "align": "right",
+      "size": 11.5
+    },
+    "atr_r_out_0": {
+      "at": [
+        501,
+        787.5
+      ],
+      "label": "Hydrogen",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_r_out_1": {
+      "at": [
+        501,
+        808.5
+      ],
+      "label": "Captured CO$_2$",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_r_out_2": {
+      "at": [
+        501,
+        829.5
+      ],
+      "label": "Vented CO$_2$",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_r_out_3": {
+      "at": [
+        501,
+        850.5
+      ],
+      "label": "Vented water",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_r_out_4": {
+      "at": [
+        501,
+        871.5
+      ],
+      "label": "Air separation water",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_r_out_5": {
+      "at": [
+        501,
+        892.5
+      ],
+      "label": "Water in blowdown",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_r_out_6": {
+      "at": [
+        501,
+        913.5
+      ],
+      "label": "Vented nitrogen",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_r_out_7": {
+      "at": [
+        501,
+        934.5
+      ],
+      "label": "× Desorbed nitrogen",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_r_out_8": {
+      "at": [
+        501,
+        955.5
+      ],
+      "label": "× Nitrogen in product",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_r_out_9": {
+      "at": [
+        501,
+        976.5
+      ],
+      "label": "× Nitrogen in stack",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_r_out_10": {
+      "at": [
+        501,
+        997.5
+      ],
+      "label": "× Air separation oxygen",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_r_out_11": {
+      "at": [
+        501,
+        1018.5
+      ],
+      "label": "Vented oxygen",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_oc_in_0": {
+      "at": [
+        208,
+        1096.0
+      ],
+      "label": "Power",
+      "align": "right",
+      "size": 11.5
+    },
+    "atr_oc_in_1": {
+      "at": [
+        208,
+        1117.0
+      ],
+      "label": "Fresh water",
+      "align": "right",
+      "size": 11.5
+    },
+    "atr_oc_in_2": {
+      "at": [
+        208,
+        1138.0
+      ],
+      "label": "Natural gas",
+      "align": "right",
+      "size": 11.5
+    },
+    "atr_oc_in_3": {
+      "at": [
+        208,
+        1159.0
+      ],
+      "label": "Nitrogen from air",
+      "align": "right",
+      "size": 11.5
+    },
+    "atr_oc_in_4": {
+      "at": [
+        208,
+        1180.0
+      ],
+      "label": "Oxygen from air",
+      "align": "right",
+      "size": 11.5
+    },
+    "atr_oc_in_5": {
+      "at": [
+        208,
+        1201.0
+      ],
+      "label": "Water from air",
+      "align": "right",
+      "size": 11.5
+    },
+    "atr_oc_in_6": {
+      "at": [
+        208,
+        1222.0
+      ],
+      "label": "CO$_2$ from air",
+      "align": "right",
+      "size": 11.5
+    },
+    "atr_oc_out_0": {
+      "at": [
+        501,
+        1064.5
+      ],
+      "label": "Hydrogen",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_oc_out_1": {
+      "at": [
+        501,
+        1085.5
+      ],
+      "label": "Captured CO$_2$",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_oc_out_2": {
+      "at": [
+        501,
+        1106.5
+      ],
+      "label": "× CO$_2$ in blowdown",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_oc_out_3": {
+      "at": [
+        501,
+        1127.5
+      ],
+      "label": "Air separation water",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_oc_out_4": {
+      "at": [
+        501,
+        1148.5
+      ],
+      "label": "Water in blowdown",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_oc_out_5": {
+      "at": [
+        501,
+        1169.5
+      ],
+      "label": "Vented nitrogen",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_oc_out_6": {
+      "at": [
+        501,
+        1190.5
+      ],
+      "label": "× Nitrogen in blowdown",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_oc_out_7": {
+      "at": [
+        501,
+        1211.5
+      ],
+      "label": "× Desorbed nitrogen",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_oc_out_8": {
+      "at": [
+        501,
+        1232.5
+      ],
+      "label": "× Nitrogen in product",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_oc_out_9": {
+      "at": [
+        501,
+        1253.5
+      ],
+      "label": "Vented oxygen",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_roc_in_0": {
+      "at": [
+        208,
+        1333.0
+      ],
+      "label": "Power",
+      "align": "right",
+      "size": 11.5
+    },
+    "atr_roc_in_1": {
+      "at": [
+        208,
+        1354.0
+      ],
+      "label": "Fresh water",
+      "align": "right",
+      "size": 11.5
+    },
+    "atr_roc_in_2": {
+      "at": [
+        208,
+        1375.0
+      ],
+      "label": "Natural gas",
+      "align": "right",
+      "size": 11.5
+    },
+    "atr_roc_in_3": {
+      "at": [
+        208,
+        1396.0
+      ],
+      "label": "Nitrogen from air",
+      "align": "right",
+      "size": 11.5
+    },
+    "atr_roc_in_4": {
+      "at": [
+        208,
+        1417.0
+      ],
+      "label": "Oxygen from air",
+      "align": "right",
+      "size": 11.5
+    },
+    "atr_roc_in_5": {
+      "at": [
+        208,
+        1438.0
+      ],
+      "label": "Water from air",
+      "align": "right",
+      "size": 11.5
+    },
+    "atr_roc_in_6": {
+      "at": [
+        208,
+        1459.0
+      ],
+      "label": "CO$_2$ from air",
+      "align": "right",
+      "size": 11.5
+    },
+    "atr_roc_out_0": {
+      "at": [
+        501,
+        1301.5
+      ],
+      "label": "Hydrogen",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_roc_out_1": {
+      "at": [
+        501,
+        1322.5
+      ],
+      "label": "Captured CO$_2$",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_roc_out_2": {
+      "at": [
+        501,
+        1343.5
+      ],
+      "label": "× CO$_2$ in blowdown",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_roc_out_3": {
+      "at": [
+        501,
+        1364.5
+      ],
+      "label": "Air separation water",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_roc_out_4": {
+      "at": [
+        501,
+        1385.5
+      ],
+      "label": "Water in blowdown",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_roc_out_5": {
+      "at": [
+        501,
+        1406.5
+      ],
+      "label": "Vented nitrogen",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_roc_out_6": {
+      "at": [
+        501,
+        1427.5
+      ],
+      "label": "× Nitrogen in blowdown",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_roc_out_7": {
+      "at": [
+        501,
+        1448.5
+      ],
+      "label": "× Desorbed nitrogen",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_roc_out_8": {
+      "at": [
+        501,
+        1469.5
+      ],
+      "label": "× Nitrogen in product",
+      "align": "left",
+      "size": 11.5
+    },
+    "atr_roc_out_9": {
+      "at": [
+        501,
+        1490.5
+      ],
+      "label": "Vented oxygen",
+      "align": "left",
+      "size": 11.5
+    }
+  },
+  "carrier_anchors": {
+    "nodes": [
+      "pv",
+      "wind_farm",
+      "electrolyzer"
+    ],
+    "ports": [
+      "site.solar",
+      "pv.in",
+      "pv.out",
+      "power.top",
+      "site.wind",
+      "wind_farm.in",
+      "wind_farm.out",
+      "power.middle",
+      "power.lower",
+      "electrolyzer.power",
+      "electrolyzer.out"
+    ],
+    "annotations": [
+      "solar",
+      "wind"
+    ]
+  },
+  "lines": {
+    "auxiliary": {
+      "color": "#555555",
+      "dash": [
+        3,
+        2
+      ],
+      "label": "Oxygen and nitrogen"
+    }
+  }
+}

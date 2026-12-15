@@ -43,9 +43,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Compatibility
 - Supports Python 3.12, 3.13 and 3.14. Use Python 3.12 or 3.13 on Intel Macs
   while the Numba dependency lacks Python 3.14 binary wheels for that platform.
-- Requires the published Gana 1.6.0 or newer within the 1.x series. PR, main and
-  release checks install the declared dependency from PyPI. See
-  `docs/plotting-release.md` for validation and the remaining release steps.
+- Requires Gana 1.6.0 or newer within the 1.x series.
 - `Sample.line()` and `Sample.bar()` now return plot descriptions. Call `show()`,
   `render()` or `save()` explicitly. Positional style arguments remain accepted.
   `Model.draw()` still displays immediately and preserves multiparametric dispatch.
@@ -75,9 +73,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   verifies that its formulation matches the saved fingerprint.
 - Standalone chronology-constrained AHC aggregation with representative profiles,
   labels, occurrence weights, reconstruction, and behavioral tests.
-- Historical-data comparisons for five datasets at 20 and 35 representative
-  days. Legacy-mode indices, weights, and profiles match the historical function
-  in all ten cases; see `docs/validation/ahc/README.md` for scope and reproduction.
 
 ### Fixed
 - The notebook exporter reports missing example notebooks before creating an

@@ -19,6 +19,7 @@ a connection is disrupted.
 
    Coffee production <coffee>
    Network disruptions <ivanov_network>
+   Daily production budgets and hourly shipments <multiscale_network>
    Two-stage production <renewable_production>
 
 Energy system design and emissions
@@ -34,6 +35,11 @@ and a limit on emissions affect our choices.
    :titlesonly:
 
    Houston energy system <houston_design>
+   Capacity expansion and retirement <capacity_expansion>
+   Dispatch with ramp limits <flexible_dispatch>
+   Storage and terminal reserve <storage_chronology>
+   Electricity, heat and cooling <industrial_energy_hub>
+   Solar and wind under policy limits <sustainable_design>
    Multi-location hydrogen supply <multilocation_hydrogen>
    Hydrogen pathways <hydrogen_pathways>
    Materials and emissions budgets <materials_and_emissions>

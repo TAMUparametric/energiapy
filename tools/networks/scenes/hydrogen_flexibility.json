@@ -1,0 +1,170 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "commit": "43cae0ce18a395a4421c0ef3096945063e7b6342",
+    "notebook": "docs/examples/case_studies/hydrogen_flexibility.ipynb",
+    "site": "m.network",
+    "time": "Four operating blocks in one day.",
+    "locate": "cell-1"
+  },
+  "variant": "The four penalty cases use the same equipment choices, feed limits, carbon budget and demand profile.",
+  "scope": "All operating flows. Shortage is a nonnegative amount in the service equation. Emissions are calculated from reformer operation. Neither is a physical resource stream.",
+  "layout": "hydrogen-flexibility-v1",
+  "resources": {
+    "gas": {
+      "code": "m.gas",
+      "family": "feed",
+      "period": "m.block"
+    },
+    "wind_power": {
+      "code": "m.wind_power",
+      "family": "electricity",
+      "period": "m.block"
+    },
+    "hydrogen": {
+      "code": "m.hydrogen",
+      "family": "hydrogen",
+      "period": "m.block"
+    }
+  },
+  "operations": {
+    "electrolyzer": {
+      "code": "m.electrolyzer",
+      "cell": "cell-1"
+    },
+    "reformer": {
+      "code": "m.reformer",
+      "cell": "cell-1"
+    }
+  },
+  "edges": {
+    "power": {
+      "from": "site.wind",
+      "to": "electrolyzer.power",
+      "resource": "wind_power",
+      "links": [
+        [
+          "consume",
+          "cell-1"
+        ],
+        [
+          "expend",
+          "cell-1"
+        ]
+      ]
+    },
+    "gas": {
+      "from": "site.gas",
+      "to": "reformer.gas",
+      "resource": "gas",
+      "links": [
+        [
+          "consume",
+          "cell-1"
+        ],
+        [
+          "expend",
+          "cell-1"
+        ]
+      ]
+    },
+    "wind_hydrogen": {
+      "from": "electrolyzer.out",
+      "to": "hydrogen.top",
+      "resource": "hydrogen",
+      "links": [
+        [
+          "produce",
+          "cell-1"
+        ]
+      ]
+    },
+    "gas_hydrogen": {
+      "from": "reformer.out",
+      "to": "hydrogen.bottom",
+      "resource": "hydrogen",
+      "links": [
+        [
+          "produce",
+          "cell-1"
+        ]
+      ]
+    },
+    "serve": {
+      "from": "hydrogen.middle",
+      "to": "site.customer",
+      "resource": "hydrogen",
+      "links": [
+        [
+          "release",
+          "cell-1"
+        ]
+      ]
+    }
+  },
+  "title": "Supplying hydrogen within a carbon limit",
+  "caption": "The two production routes supply the same customer. We account for unmet demand separately. Only reforming uses the carbon budget.",
+  "alt": "Limited wind power supplies an electrolyzer and gas supplies a reformer. A shared hydrogen balance serves the customer. Any unmet demand enters the objective as a penalty.",
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "layers": [
+      "site",
+      "operations",
+      "resources",
+      "boundaries",
+      "key"
+    ],
+    "nodes": [
+      "electrolyzer",
+      "reformer"
+    ],
+    "edges": [
+      "power",
+      "gas",
+      "wind_hydrogen",
+      "gas_hydrogen",
+      "serve"
+    ],
+    "boundary": [
+      "site.wind",
+      "site.gas",
+      "site.customer"
+    ],
+    "rails": [
+      "hydrogen"
+    ],
+    "junctions": [
+      "hydrogen.top",
+      "hydrogen.middle",
+      "hydrogen.bottom"
+    ],
+    "annotations": [
+      "wind",
+      "gas",
+      "load",
+      "service",
+      "limit"
+    ],
+    "keys": [
+      "dec_production",
+      "feed",
+      "electricity",
+      "hydrogen"
+    ]
+  },
+  "accounts": {
+    "shortage": {
+      "code": "m.program.shortage",
+      "cell": "cell-1"
+    },
+    "emissions": {
+      "code": "m.program.emissions_limit",
+      "cell": "cell-1",
+      "source": "m.reformer.operate",
+      "factor": 9.5,
+      "limit": 100
+    }
+  }
+}

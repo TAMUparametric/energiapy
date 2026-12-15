@@ -21,45 +21,26 @@ Decision-making with Energia
 
 
 .. toctree::
-   :maxdepth: 2
-   :caption: Tutorials
+   :maxdepth: 6
    :hidden:
    :titlesonly:
 
-   tutorials/getting_started/index
-   tutorials/defining_components/index
-   tutorials/handling_attributes/index
-   tutorials/mathematical_program/index
-   tutorials/plotting/index
-   tutorials/additional_features/index
-   tutorials/troubleshooting/index
-
-.. toctree::
-   :maxdepth: 3
-   :hidden:
-   :titlesonly:
-
+   tutorials/index
    examples/case_studies/index
    publication_history
    changelog
    license
+   api
 
 
 Dive into Energia
-==================
+=================
 
 The API
 -------
 
-Refer to the API documentation for a detailed description of the classes and methods available in Energia.
-
-.. autosummary:: 
-   :toctree: _autosummary
-   :recursive:
-   :caption: API
-   :nosignatures:
-
-   energia
+See the :doc:`API <api>` to look up a class, its arguments and the methods
+available on it.
 
 
 Easy Navigation

@@ -1,0 +1,139 @@
+{
+  "family": "sustainable-design-v1",
+  "carrier_anchors": {
+    "nodes": [
+      "pv",
+      "wind_farm"
+    ],
+    "ports": [
+      "site.solar",
+      "site.wind",
+      "pv.in",
+      "pv.out",
+      "wind_farm.in",
+      "wind_farm.out"
+    ],
+    "annotations": [
+      "solar",
+      "wind"
+    ]
+  },
+  "frames": {
+    "full": {
+      "viewport": [
+        0,
+        0,
+        720,
+        304
+      ],
+      "site": [
+        74,
+        12,
+        525,
+        180
+      ],
+      "keys_y": 216
+    }
+  },
+  "nodes": {},
+  "ports": {
+    "service.junction": [
+      252,
+      146
+    ],
+    "site.service": [
+      621,
+      146
+    ]
+  },
+  "lines": {
+    "service": {
+      "color": "#303030",
+      "dash": [
+        6,
+        1.6,
+        1.5,
+        1.6
+      ],
+      "label": "Service"
+    }
+  },
+  "bends": {
+    "solar_output": [
+      [
+        252,
+        60
+      ]
+    ]
+  },
+  "annotations": {
+    "delivery": {
+      "label": "10 service\nunits",
+      "at": [
+        670,
+        146
+      ]
+    },
+    "service": {
+      "label": "Annual service",
+      "at": [
+        419,
+        128
+      ]
+    },
+    "title": {
+      "label": "Installed capacity",
+      "at": [
+        423,
+        48
+      ],
+      "bold": true,
+      "accent": true
+    },
+    "decision": {
+      "label": "How much solar and wind?",
+      "at": [
+        423,
+        73
+      ]
+    },
+    "accounts": {
+      "label": "Account separately for the installed design",
+      "at": [
+        360,
+        258
+      ],
+      "bold": true,
+      "accent": true
+    },
+    "measures": {
+      "label": "Cost (USD)    \u00b7    Land (ha)    \u00b7    Job-equivalents    \u00b7    Embodied CO$_2$e (t)",
+      "at": [
+        360,
+        282
+      ]
+    }
+  },
+  "keys": {
+    "power_generation": {
+      "at": [
+        75,
+        0
+      ],
+      "label": "Service production"
+    },
+    "feed": {
+      "at": [
+        303,
+        0
+      ],
+      "label": "Inputs"
+    },
+    "service": {
+      "at": [
+        456,
+        0
+      ]
+    }
+  }
+}

@@ -1,0 +1,465 @@
+{
+  "source": {
+    "notebook": "docs/examples/case_studies/ivanov_network.ipynb",
+    "repository": "TAMUparametric/energiapy",
+    "site": "m.node_1 through m.node_7",
+    "time": "Four periods, m.interval",
+    "locate": ["market", "store", "transport", "backup"]
+  },
+  "title": "Raw material routes and finished goods at market 5",
+  "alt": "Seven sites share 18 directed raw material routes. The disruption closes only 4 to 5 in periods 2 and 3. Site 5 can receive raw material via 2 or 7, convert it, buy emergency supply and hold finished goods.",
+  "caption": "Each pair of arrows represents two separate routes. Both cases use the same seven sites. The lower panel shows the finished goods balance inside market 5.",
+  "operations": {
+    "node_1": {
+      "code": "m.node_1",
+      "role": "location",
+      "cell": "sites"
+    },
+    "node_2": {
+      "code": "m.node_2",
+      "role": "location",
+      "cell": "sites"
+    },
+    "node_3": {
+      "code": "m.node_3",
+      "role": "location",
+      "cell": "sites"
+    },
+    "node_4": {
+      "code": "m.node_4",
+      "role": "location",
+      "cell": "sites"
+    },
+    "node_5": {
+      "code": "m.node_5",
+      "role": "location",
+      "cell": "sites"
+    },
+    "node_6": {
+      "code": "m.node_6",
+      "role": "location",
+      "cell": "sites"
+    },
+    "node_7": {
+      "code": "m.node_7",
+      "role": "location",
+      "cell": "sites"
+    },
+    "warehouse": {
+      "code": "m.warehouse",
+      "site": "m.node_5",
+      "cell": "market"
+    },
+    "backup": {
+      "code": "m.backup",
+      "site": "m.node_5",
+      "cell": "backup"
+    },
+    "stock": {
+      "code": "m.storage",
+      "site": "m.node_5",
+      "cell": "store"
+    }
+  },
+  "resources": {
+    "raw": {
+      "code": "m.raw",
+      "family": "raw",
+      "period": "m.interval"
+    },
+    "supply": {
+      "code": "m.raw",
+      "family": "supply",
+      "period": "m.interval"
+    },
+    "emergency": {
+      "code": "m.emergency",
+      "family": "supply",
+      "period": "m.interval"
+    },
+    "finished": {
+      "code": "m.finished",
+      "family": "finished",
+      "period": "m.interval"
+    }
+  },
+  "edges": {
+    "route_1_2": {
+      "from": "route_1_2.out",
+      "to": "route_1_2.in",
+      "resource": "raw",
+      "links": [
+        ["ship_out", "transport"],
+        ["ship_in", "transport"]
+      ],
+      "code": "m.truck.operate",
+      "route": "m.node_1 - m.node_2",
+      "limit": 50,
+      "distance": 100
+    },
+    "route_2_1": {
+      "from": "route_2_1.out",
+      "to": "route_2_1.in",
+      "resource": "raw",
+      "links": [
+        ["ship_out", "transport"],
+        ["ship_in", "transport"]
+      ],
+      "code": "m.truck.operate",
+      "route": "m.node_2 - m.node_1",
+      "limit": 50,
+      "distance": 100
+    },
+    "route_1_3": {
+      "from": "route_1_3.out",
+      "to": "route_1_3.in",
+      "resource": "raw",
+      "links": [
+        ["ship_out", "transport"],
+        ["ship_in", "transport"]
+      ],
+      "code": "m.truck.operate",
+      "route": "m.node_1 - m.node_3",
+      "limit": 30,
+      "distance": 100
+    },
+    "route_3_1": {
+      "from": "route_3_1.out",
+      "to": "route_3_1.in",
+      "resource": "raw",
+      "links": [
+        ["ship_out", "transport"],
+        ["ship_in", "transport"]
+      ],
+      "code": "m.truck.operate",
+      "route": "m.node_3 - m.node_1",
+      "limit": 30,
+      "distance": 100
+    },
+    "route_2_4": {
+      "from": "route_2_4.out",
+      "to": "route_2_4.in",
+      "resource": "raw",
+      "links": [
+        ["ship_out", "transport"],
+        ["ship_in", "transport"]
+      ],
+      "code": "m.truck.operate",
+      "route": "m.node_2 - m.node_4",
+      "limit": 50,
+      "distance": 100
+    },
+    "route_4_2": {
+      "from": "route_4_2.out",
+      "to": "route_4_2.in",
+      "resource": "raw",
+      "links": [
+        ["ship_out", "transport"],
+        ["ship_in", "transport"]
+      ],
+      "code": "m.truck.operate",
+      "route": "m.node_4 - m.node_2",
+      "limit": 50,
+      "distance": 100
+    },
+    "route_2_5": {
+      "from": "route_2_5.out",
+      "to": "route_2_5.in",
+      "resource": "raw",
+      "links": [
+        ["ship_out", "transport"],
+        ["ship_in", "transport"]
+      ],
+      "code": "m.truck.operate",
+      "route": "m.node_2 - m.node_5",
+      "limit": 30,
+      "distance": 100
+    },
+    "route_5_2": {
+      "from": "route_5_2.out",
+      "to": "route_5_2.in",
+      "resource": "raw",
+      "links": [
+        ["ship_out", "transport"],
+        ["ship_in", "transport"]
+      ],
+      "code": "m.truck.operate",
+      "route": "m.node_5 - m.node_2",
+      "limit": 30,
+      "distance": 100
+    },
+    "route_3_4": {
+      "from": "route_3_4.out",
+      "to": "route_3_4.in",
+      "resource": "raw",
+      "links": [
+        ["ship_out", "transport"],
+        ["ship_in", "transport"]
+      ],
+      "code": "m.truck.operate",
+      "route": "m.node_3 - m.node_4",
+      "limit": 20,
+      "distance": 100
+    },
+    "route_4_3": {
+      "from": "route_4_3.out",
+      "to": "route_4_3.in",
+      "resource": "raw",
+      "links": [
+        ["ship_out", "transport"],
+        ["ship_in", "transport"]
+      ],
+      "code": "m.truck.operate",
+      "route": "m.node_4 - m.node_3",
+      "limit": 20,
+      "distance": 100
+    },
+    "route_4_5": {
+      "from": "route_4_5.out",
+      "to": "route_4_5.in",
+      "resource": "raw",
+      "links": [
+        ["ship_out", "transport"],
+        ["ship_in", "transport"]
+      ],
+      "code": "m.truck.operate",
+      "route": "m.node_4 - m.node_5",
+      "limit": 100,
+      "distance": 100,
+      "disrupted": [1, 0, 0, 1]
+    },
+    "route_5_4": {
+      "from": "route_5_4.out",
+      "to": "route_5_4.in",
+      "resource": "raw",
+      "links": [
+        ["ship_out", "transport"],
+        ["ship_in", "transport"]
+      ],
+      "code": "m.truck.operate",
+      "route": "m.node_5 - m.node_4",
+      "limit": 100,
+      "distance": 100
+    },
+    "route_6_4": {
+      "from": "route_6_4.out",
+      "to": "route_6_4.in",
+      "resource": "raw",
+      "links": [
+        ["ship_out", "transport"],
+        ["ship_in", "transport"]
+      ],
+      "code": "m.truck.operate",
+      "route": "m.node_6 - m.node_4",
+      "limit": 50,
+      "distance": 100
+    },
+    "route_4_6": {
+      "from": "route_4_6.out",
+      "to": "route_4_6.in",
+      "resource": "raw",
+      "links": [
+        ["ship_out", "transport"],
+        ["ship_in", "transport"]
+      ],
+      "code": "m.truck.operate",
+      "route": "m.node_4 - m.node_6",
+      "limit": 50,
+      "distance": 100
+    },
+    "route_4_7": {
+      "from": "route_4_7.out",
+      "to": "route_4_7.in",
+      "resource": "raw",
+      "links": [
+        ["ship_out", "transport"],
+        ["ship_in", "transport"]
+      ],
+      "code": "m.truck.operate",
+      "route": "m.node_4 - m.node_7",
+      "limit": 40,
+      "distance": 100
+    },
+    "route_7_4": {
+      "from": "route_7_4.out",
+      "to": "route_7_4.in",
+      "resource": "raw",
+      "links": [
+        ["ship_out", "transport"],
+        ["ship_in", "transport"]
+      ],
+      "code": "m.truck.operate",
+      "route": "m.node_7 - m.node_4",
+      "limit": 40,
+      "distance": 100
+    },
+    "route_7_5": {
+      "from": "route_7_5.out",
+      "to": "route_7_5.in",
+      "resource": "raw",
+      "links": [
+        ["ship_out", "transport"],
+        ["ship_in", "transport"]
+      ],
+      "code": "m.truck.operate",
+      "route": "m.node_7 - m.node_5",
+      "limit": 40,
+      "distance": 100
+    },
+    "route_5_7": {
+      "from": "route_5_7.out",
+      "to": "route_5_7.in",
+      "resource": "raw",
+      "links": [
+        ["ship_out", "transport"],
+        ["ship_in", "transport"]
+      ],
+      "code": "m.truck.operate",
+      "route": "m.node_5 - m.node_7",
+      "limit": 40,
+      "distance": 100
+    },
+    "depot_1": {
+      "from": "site.raw1",
+      "to": "node_1.supply",
+      "resource": "supply",
+      "links": [
+        ["consume", "depots"]
+      ]
+    },
+    "depot_6": {
+      "from": "site.raw6",
+      "to": "node_6.supply",
+      "resource": "supply",
+      "links": [
+        ["consume", "depots"]
+      ]
+    },
+    "arrivals": {
+      "from": "site.arrivals",
+      "to": "warehouse.raw",
+      "resource": "raw",
+      "links": [
+        ["ship_in", "transport"],
+        ["expend", "market"]
+      ]
+    },
+    "emergency": {
+      "from": "site.purchase",
+      "to": "backup.in",
+      "resource": "emergency",
+      "links": [
+        ["consume", "backup"],
+        ["expend", "backup"]
+      ]
+    },
+    "finished": {
+      "from": "warehouse.finished",
+      "to": "site.delivery",
+      "resource": "finished",
+      "links": [
+        ["produce", "market"],
+        ["release", "delivery"]
+      ]
+    },
+    "backup_output": {
+      "from": "backup.out",
+      "to": "goods.backup",
+      "resource": "finished",
+      "links": [
+        ["produce", "backup"]
+      ]
+    },
+    "charge": {
+      "from": "goods.to_stock",
+      "to": "stock.in",
+      "resource": "finished",
+      "links": [
+        ["expend", "store"],
+        ["inventory", "store"]
+      ]
+    },
+    "discharge": {
+      "from": "stock.out",
+      "to": "goods.return",
+      "resource": "finished",
+      "links": [
+        ["inventory", "store"],
+        ["produce", "store"]
+      ]
+    }
+  },
+  "scope": "Upper panel shows the candidate routes. Lower panel expands the market. Only site 5 has a source of finished goods. Storage is declared at all seven sites.",
+  "states": {
+    "inventory": {
+      "code": "m.storage.inventory",
+      "family": "finished",
+      "period": "m.interval"
+    }
+  },
+  "layout": "ivanov-v1",
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "nodes": [
+      "node_1",
+      "node_2",
+      "node_3",
+      "node_4",
+      "node_5",
+      "node_6",
+      "node_7",
+      "warehouse",
+      "backup",
+      "stock"
+    ],
+    "edges": [
+      "route_1_2",
+      "route_2_1",
+      "route_1_3",
+      "route_3_1",
+      "route_2_4",
+      "route_4_2",
+      "route_2_5",
+      "route_5_2",
+      "route_3_4",
+      "route_4_3",
+      "route_4_5",
+      "route_5_4",
+      "route_6_4",
+      "route_4_6",
+      "route_4_7",
+      "route_7_4",
+      "route_7_5",
+      "route_5_7",
+      "depot_1",
+      "depot_6",
+      "arrivals",
+      "emergency",
+      "finished",
+      "backup_output",
+      "charge",
+      "discharge"
+    ],
+    "boundary": ["site.raw1", "site.raw6", "site.arrivals", "site.purchase", "site.delivery"],
+    "junctions": ["goods.backup", "goods.to_stock", "goods.return"],
+    "rails": [],
+    "joined": [],
+    "annotations": [
+      "shipment",
+      "regular",
+      "depot6",
+      "affected",
+      "which",
+      "detour",
+      "inside",
+      "raw_in",
+      "emergency",
+      "demand",
+      "bound",
+      "cap"
+    ],
+    "keys": ["purchase", "relay", "dispatch", "raw", "finished"]
+  }
+}
