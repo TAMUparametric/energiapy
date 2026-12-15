@@ -82,6 +82,8 @@ you want to answer.
         - PV capacity, battery space, cost and embodied emissions for three designs
       * - :doc:`time_varying_emissions`
         - Hourly grid factors, hydrogen deliveries and costs of daily emissions reductions
+      * - :doc:`scope_three_emissions`
+        - Plant capacities, hourly hydrogen supply, construction emissions and annual costs
       * - :doc:`materials_mobility_nexus`
         - Vehicle materials, electricity schedules and Texas mobility
       * - :doc:`renewable_production`

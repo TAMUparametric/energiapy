@@ -1,0 +1,2578 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "commit": "43cae0ce18a395a4421c0ef3096945063e7b6342",
+    "notebook": "docs/examples/case_studies/scope_three_emissions.ipynb",
+    "site": "m.network",
+    "time": "8,760 consecutive hours in 365 days, with annual construction.",
+    "locate": "6a929ff3",
+    "data": "docs/examples/case_studies/data/scope_three_emissions.json"
+  },
+  "variant": "One site with nine processes and 27 operating resources. The same technology choices are available in the baseline and each target case.",
+  "scope": "Complete operating superstructure. Each brace links an example construction material and the number of other inputs to one process capacity. Repeated labels share a resource balance. Crosses identify coproducts with no outlet. Annual cost and GWP accounting are separate.",
+  "layout": "scope-three-v1",
+  "resources": {
+    "CO2 Captured": {
+      "code": "resources[\"CO2 Captured\"]",
+      "family": "carbon",
+      "purchase": false,
+      "release": true,
+      "basis": "kg/hr"
+    },
+    "CO2 Vented from the process": {
+      "code": "resources[\"CO2 Vented from the process\"]",
+      "family": "carbon",
+      "purchase": false,
+      "release": true,
+      "basis": "kg/hr"
+    },
+    "CO2 from air": {
+      "code": "resources[\"CO2 from air\"]",
+      "family": "carbon",
+      "purchase": true,
+      "release": false,
+      "basis": "kg/hr"
+    },
+    "CO2 to Stack": {
+      "code": "resources[\"CO2 to Stack\"]",
+      "family": "carbon",
+      "purchase": false,
+      "release": true,
+      "basis": "kg/hr"
+    },
+    "GridPower": {
+      "code": "resources[\"GridPower\"]",
+      "family": "electricity",
+      "purchase": true,
+      "release": false,
+      "basis": "MW"
+    },
+    "H2O Fresh": {
+      "code": "resources[\"H2O Fresh\"]",
+      "family": "water",
+      "purchase": true,
+      "release": false,
+      "basis": "kg/hr"
+    },
+    "H2O Vent from ASU": {
+      "code": "resources[\"H2O Vent from ASU\"]",
+      "family": "water",
+      "purchase": false,
+      "release": true,
+      "basis": "kg/hr"
+    },
+    "H2O from air": {
+      "code": "resources[\"H2O from air\"]",
+      "family": "water",
+      "purchase": true,
+      "release": false,
+      "basis": "kg/hr"
+    },
+    "H2O in Blowdown": {
+      "code": "resources[\"H2O in Blowdown\"]",
+      "family": "water",
+      "purchase": false,
+      "release": true,
+      "basis": "kg/hr"
+    },
+    "H2O to Stack": {
+      "code": "resources[\"H2O to Stack\"]",
+      "family": "water",
+      "purchase": false,
+      "release": true,
+      "basis": "kg/hr"
+    },
+    "H2O vented from the process": {
+      "code": "resources[\"H2O vented from the process\"]",
+      "family": "water",
+      "purchase": false,
+      "release": true,
+      "basis": "kg/hr"
+    },
+    "N2 Desorped": {
+      "code": "resources[\"N2 Desorped\"]",
+      "family": "auxiliary",
+      "purchase": false,
+      "release": false,
+      "basis": "kg/hr"
+    },
+    "N2 from Air": {
+      "code": "resources[\"N2 from Air\"]",
+      "family": "auxiliary",
+      "purchase": true,
+      "release": false,
+      "basis": "kg/hr"
+    },
+    "N2 in Blowdown": {
+      "code": "resources[\"N2 in Blowdown\"]",
+      "family": "auxiliary",
+      "purchase": false,
+      "release": false,
+      "basis": "kg/hr"
+    },
+    "N2 in Stack": {
+      "code": "resources[\"N2 in Stack\"]",
+      "family": "auxiliary",
+      "purchase": false,
+      "release": false,
+      "basis": "kg/hr"
+    },
+    "N2 in product stream": {
+      "code": "resources[\"N2 in product stream\"]",
+      "family": "auxiliary",
+      "purchase": false,
+      "release": false,
+      "basis": "kg/hr"
+    },
+    "N2 to Stack": {
+      "code": "resources[\"N2 to Stack\"]",
+      "family": "auxiliary",
+      "purchase": false,
+      "release": true,
+      "basis": "kg/hr"
+    },
+    "N2 vented from the process": {
+      "code": "resources[\"N2 vented from the process\"]",
+      "family": "auxiliary",
+      "purchase": false,
+      "release": true,
+      "basis": "kg/hr"
+    },
+    "Natural Gas": {
+      "code": "resources[\"Natural Gas\"]",
+      "family": "feed",
+      "purchase": true,
+      "release": false,
+      "basis": "kg/hr"
+    },
+    "O2 from air": {
+      "code": "resources[\"O2 from air\"]",
+      "family": "auxiliary",
+      "purchase": true,
+      "release": false,
+      "basis": "kg/hr"
+    },
+    "O2 to Stack": {
+      "code": "resources[\"O2 to Stack\"]",
+      "family": "auxiliary",
+      "purchase": false,
+      "release": true,
+      "basis": "kg/hr"
+    },
+    "O2 vented from the process": {
+      "code": "resources[\"O2 vented from the process\"]",
+      "family": "auxiliary",
+      "purchase": false,
+      "release": true,
+      "basis": "kg/hr"
+    },
+    "O2 vented out of ASU": {
+      "code": "resources[\"O2 vented out of ASU\"]",
+      "family": "auxiliary",
+      "purchase": false,
+      "release": false,
+      "basis": "kg/hr"
+    },
+    "Power": {
+      "code": "resources[\"Power\"]",
+      "family": "electricity",
+      "purchase": false,
+      "release": false,
+      "basis": "MW"
+    },
+    "Pure Hydrogen": {
+      "code": "resources[\"Pure Hydrogen\"]",
+      "family": "hydrogen",
+      "purchase": false,
+      "release": true,
+      "basis": "kg/hr"
+    },
+    "Solar": {
+      "code": "resources[\"Solar\"]",
+      "family": "feed",
+      "purchase": true,
+      "release": false,
+      "basis": "MW"
+    },
+    "Wind": {
+      "code": "resources[\"Wind\"]",
+      "family": "feed",
+      "purchase": true,
+      "release": false,
+      "basis": "MW"
+    }
+  },
+  "operations": {
+    "wind_farm": {
+      "code": "production[\"WF\"]",
+      "cell": "6a929ff3",
+      "process": "WF"
+    },
+    "grid": {
+      "code": "production[\"Grid\"]",
+      "cell": "6a929ff3",
+      "process": "Grid"
+    },
+    "awe": {
+      "code": "production[\"AWE\"]",
+      "cell": "6a929ff3",
+      "process": "AWE"
+    },
+    "pv": {
+      "code": "production[\"PV\"]",
+      "cell": "6a929ff3",
+      "process": "PV"
+    },
+    "electrolyzer": {
+      "code": "production[\"PEM\"]",
+      "cell": "6a929ff3",
+      "process": "PEM"
+    },
+    "smr": {
+      "code": "production[\"SMR\"]",
+      "cell": "6a929ff3",
+      "process": "SMR"
+    },
+    "capture": {
+      "code": "production[\"SMRCCS\"]",
+      "cell": "6a929ff3",
+      "process": "SMRCCS"
+    },
+    "atr_r": {
+      "code": "production[\"ATR_CCS_R\"]",
+      "cell": "6a929ff3",
+      "process": "ATR_CCS_R"
+    },
+    "atr_roc": {
+      "code": "production[\"ATR_CCS_R_OC\"]",
+      "cell": "6a929ff3",
+      "process": "ATR_CCS_R_OC"
+    }
+  },
+  "edges": {
+    "pv_input": {
+      "from": "site.solar",
+      "to": "pv.in",
+      "resource": "Solar",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "pv",
+      "source": [
+        "processes",
+        "PV",
+        "conversion",
+        "Solar"
+      ]
+    },
+    "pv_out": {
+      "from": "pv.out",
+      "to": "power.top",
+      "resource": "Power",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "pv",
+      "source": [
+        "processes",
+        "PV",
+        "conversion",
+        "Power"
+      ]
+    },
+    "wind_farm_input": {
+      "from": "site.wind",
+      "to": "wind_farm.in",
+      "resource": "Wind",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "wind_farm",
+      "source": [
+        "processes",
+        "WF",
+        "conversion",
+        "Wind"
+      ]
+    },
+    "wind_farm_out": {
+      "from": "wind_farm.out",
+      "to": "power.middle",
+      "resource": "Power",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "wind_farm",
+      "source": [
+        "processes",
+        "WF",
+        "conversion",
+        "Power"
+      ]
+    },
+    "grid_input": {
+      "from": "site.grid",
+      "to": "grid.in",
+      "resource": "GridPower",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "grid",
+      "source": [
+        "processes",
+        "Grid",
+        "conversion",
+        "GridPower"
+      ]
+    },
+    "grid_out": {
+      "from": "grid.out",
+      "to": "power.lower",
+      "resource": "Power",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "grid",
+      "source": [
+        "processes",
+        "Grid",
+        "conversion",
+        "Power"
+      ]
+    },
+    "pem_use": {
+      "from": "power.top",
+      "to": "electrolyzer.power",
+      "resource": "Power",
+      "links": [
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "electrolyzer",
+      "source": [
+        "processes",
+        "PEM",
+        "conversion",
+        "Power"
+      ]
+    },
+    "water": {
+      "from": "site.water",
+      "to": "pem.water",
+      "resource": "H2O Fresh",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "electrolyzer",
+      "source": [
+        "processes",
+        "PEM",
+        "conversion",
+        "H2O Fresh"
+      ]
+    },
+    "product": {
+      "from": "electrolyzer.out",
+      "to": "site.hydrogen",
+      "resource": "Pure Hydrogen",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "electrolyzer",
+      "source": [
+        "processes",
+        "PEM",
+        "conversion",
+        "Pure Hydrogen"
+      ]
+    },
+    "awe_use": {
+      "from": "power.middle",
+      "to": "awe.power",
+      "resource": "Power",
+      "links": [
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "awe",
+      "source": [
+        "processes",
+        "AWE",
+        "conversion",
+        "Power"
+      ]
+    },
+    "awe_water": {
+      "from": "site.awe_water",
+      "to": "awe.water",
+      "resource": "H2O Fresh",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "awe",
+      "source": [
+        "processes",
+        "AWE",
+        "conversion",
+        "H2O Fresh"
+      ]
+    },
+    "awe_product": {
+      "from": "awe.out",
+      "to": "site.awe_hydrogen",
+      "resource": "Pure Hydrogen",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "awe",
+      "source": [
+        "processes",
+        "AWE",
+        "conversion",
+        "Pure Hydrogen"
+      ]
+    },
+    "smr_in_0": {
+      "from": "pool.smr_in_0",
+      "to": "smr.smr_in_0",
+      "resource": "Power",
+      "links": [
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "smr",
+      "source": [
+        "processes",
+        "SMR",
+        "conversion",
+        "Power"
+      ]
+    },
+    "smr_in_1": {
+      "from": "site.smr_in_1",
+      "to": "smr.smr_in_1",
+      "resource": "H2O Fresh",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "smr",
+      "source": [
+        "processes",
+        "SMR",
+        "conversion",
+        "H2O Fresh"
+      ]
+    },
+    "smr_in_2": {
+      "from": "site.smr_in_2",
+      "to": "smr.smr_in_2",
+      "resource": "Natural Gas",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "smr",
+      "source": [
+        "processes",
+        "SMR",
+        "conversion",
+        "Natural Gas"
+      ]
+    },
+    "smr_in_3": {
+      "from": "site.smr_in_3",
+      "to": "smr.smr_in_3",
+      "resource": "N2 from Air",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "smr",
+      "source": [
+        "processes",
+        "SMR",
+        "conversion",
+        "N2 from Air"
+      ]
+    },
+    "smr_in_4": {
+      "from": "site.smr_in_4",
+      "to": "smr.smr_in_4",
+      "resource": "O2 from air",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "smr",
+      "source": [
+        "processes",
+        "SMR",
+        "conversion",
+        "O2 from air"
+      ]
+    },
+    "smr_in_5": {
+      "from": "site.smr_in_5",
+      "to": "smr.smr_in_5",
+      "resource": "H2O from air",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "smr",
+      "source": [
+        "processes",
+        "SMR",
+        "conversion",
+        "H2O from air"
+      ]
+    },
+    "smr_in_6": {
+      "from": "site.smr_in_6",
+      "to": "smr.smr_in_6",
+      "resource": "CO2 from air",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "smr",
+      "source": [
+        "processes",
+        "SMR",
+        "conversion",
+        "CO2 from air"
+      ]
+    },
+    "smr_out_0": {
+      "from": "smr.smr_out_0",
+      "to": "site.smr_out_0",
+      "resource": "Pure Hydrogen",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "smr",
+      "source": [
+        "processes",
+        "SMR",
+        "conversion",
+        "Pure Hydrogen"
+      ]
+    },
+    "smr_out_1": {
+      "from": "smr.smr_out_1",
+      "to": "pool.smr_out_1",
+      "resource": "CO2 to Stack",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "smr",
+      "source": [
+        "processes",
+        "SMR",
+        "conversion",
+        "CO2 to Stack"
+      ]
+    },
+    "smr_out_2": {
+      "from": "smr.smr_out_2",
+      "to": "site.smr_out_2",
+      "resource": "N2 to Stack",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "smr",
+      "source": [
+        "processes",
+        "SMR",
+        "conversion",
+        "N2 to Stack"
+      ]
+    },
+    "smr_out_3": {
+      "from": "smr.smr_out_3",
+      "to": "site.smr_out_3",
+      "resource": "H2O to Stack",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "smr",
+      "source": [
+        "processes",
+        "SMR",
+        "conversion",
+        "H2O to Stack"
+      ]
+    },
+    "smr_out_4": {
+      "from": "smr.smr_out_4",
+      "to": "site.smr_out_4",
+      "resource": "O2 to Stack",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "smr",
+      "source": [
+        "processes",
+        "SMR",
+        "conversion",
+        "O2 to Stack"
+      ]
+    },
+    "capture_in_0": {
+      "from": "pool.capture_in_0",
+      "to": "capture.capture_in_0",
+      "resource": "Power",
+      "links": [
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "capture",
+      "source": [
+        "processes",
+        "SMRCCS",
+        "conversion",
+        "Power"
+      ]
+    },
+    "capture_in_1": {
+      "from": "site.capture_in_1",
+      "to": "capture.capture_in_1",
+      "resource": "N2 from Air",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "capture",
+      "source": [
+        "processes",
+        "SMRCCS",
+        "conversion",
+        "N2 from Air"
+      ]
+    },
+    "capture_in_2": {
+      "from": "site.capture_in_2",
+      "to": "capture.capture_in_2",
+      "resource": "O2 from air",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "capture",
+      "source": [
+        "processes",
+        "SMRCCS",
+        "conversion",
+        "O2 from air"
+      ]
+    },
+    "capture_in_3": {
+      "from": "site.capture_in_3",
+      "to": "capture.capture_in_3",
+      "resource": "H2O from air",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "capture",
+      "source": [
+        "processes",
+        "SMRCCS",
+        "conversion",
+        "H2O from air"
+      ]
+    },
+    "capture_in_4": {
+      "from": "site.capture_in_4",
+      "to": "capture.capture_in_4",
+      "resource": "CO2 from air",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "capture",
+      "source": [
+        "processes",
+        "SMRCCS",
+        "conversion",
+        "CO2 from air"
+      ]
+    },
+    "capture_in_5": {
+      "from": "pool.capture_in_5",
+      "to": "capture.capture_in_5",
+      "resource": "CO2 to Stack",
+      "links": [
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "capture",
+      "source": [
+        "processes",
+        "SMRCCS",
+        "conversion",
+        "CO2 to Stack"
+      ]
+    },
+    "capture_out_0": {
+      "from": "capture.capture_out_0",
+      "to": "site.capture_out_0",
+      "resource": "CO2 Captured",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "capture",
+      "source": [
+        "processes",
+        "SMRCCS",
+        "conversion",
+        "CO2 Captured"
+      ]
+    },
+    "capture_out_1": {
+      "from": "capture.capture_out_1",
+      "to": "site.capture_out_1",
+      "resource": "CO2 Vented from the process",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "capture",
+      "source": [
+        "processes",
+        "SMRCCS",
+        "conversion",
+        "CO2 Vented from the process"
+      ]
+    },
+    "capture_out_2": {
+      "from": "capture.capture_out_2",
+      "to": "site.capture_out_2",
+      "resource": "N2 to Stack",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "capture",
+      "source": [
+        "processes",
+        "SMRCCS",
+        "conversion",
+        "N2 to Stack"
+      ]
+    },
+    "capture_out_3": {
+      "from": "capture.capture_out_3",
+      "to": "site.capture_out_3",
+      "resource": "H2O to Stack",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "capture",
+      "source": [
+        "processes",
+        "SMRCCS",
+        "conversion",
+        "H2O to Stack"
+      ]
+    },
+    "capture_out_4": {
+      "from": "capture.capture_out_4",
+      "to": "site.capture_out_4",
+      "resource": "O2 to Stack",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "capture",
+      "source": [
+        "processes",
+        "SMRCCS",
+        "conversion",
+        "O2 to Stack"
+      ]
+    },
+    "capture_out_5": {
+      "from": "capture.capture_out_5",
+      "to": "site.capture_out_5",
+      "resource": "H2O vented from the process",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "capture",
+      "source": [
+        "processes",
+        "SMRCCS",
+        "conversion",
+        "H2O vented from the process"
+      ]
+    },
+    "atr_r_in_0": {
+      "from": "pool.atr_r_in_0",
+      "to": "atr_r.atr_r_in_0",
+      "resource": "Power",
+      "links": [
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_r",
+      "source": [
+        "processes",
+        "ATR_CCS_R",
+        "conversion",
+        "Power"
+      ]
+    },
+    "atr_r_in_1": {
+      "from": "site.atr_r_in_1",
+      "to": "atr_r.atr_r_in_1",
+      "resource": "H2O Fresh",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_r",
+      "source": [
+        "processes",
+        "ATR_CCS_R",
+        "conversion",
+        "H2O Fresh"
+      ]
+    },
+    "atr_r_in_2": {
+      "from": "site.atr_r_in_2",
+      "to": "atr_r.atr_r_in_2",
+      "resource": "Natural Gas",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_r",
+      "source": [
+        "processes",
+        "ATR_CCS_R",
+        "conversion",
+        "Natural Gas"
+      ]
+    },
+    "atr_r_in_3": {
+      "from": "site.atr_r_in_3",
+      "to": "atr_r.atr_r_in_3",
+      "resource": "N2 from Air",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_r",
+      "source": [
+        "processes",
+        "ATR_CCS_R",
+        "conversion",
+        "N2 from Air"
+      ]
+    },
+    "atr_r_in_4": {
+      "from": "site.atr_r_in_4",
+      "to": "atr_r.atr_r_in_4",
+      "resource": "O2 from air",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_r",
+      "source": [
+        "processes",
+        "ATR_CCS_R",
+        "conversion",
+        "O2 from air"
+      ]
+    },
+    "atr_r_in_5": {
+      "from": "site.atr_r_in_5",
+      "to": "atr_r.atr_r_in_5",
+      "resource": "H2O from air",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_r",
+      "source": [
+        "processes",
+        "ATR_CCS_R",
+        "conversion",
+        "H2O from air"
+      ]
+    },
+    "atr_r_in_6": {
+      "from": "site.atr_r_in_6",
+      "to": "atr_r.atr_r_in_6",
+      "resource": "CO2 from air",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_r",
+      "source": [
+        "processes",
+        "ATR_CCS_R",
+        "conversion",
+        "CO2 from air"
+      ]
+    },
+    "atr_r_out_0": {
+      "from": "atr_r.atr_r_out_0",
+      "to": "site.atr_r_out_0",
+      "resource": "Pure Hydrogen",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_r",
+      "source": [
+        "processes",
+        "ATR_CCS_R",
+        "conversion",
+        "Pure Hydrogen"
+      ]
+    },
+    "atr_r_out_1": {
+      "from": "atr_r.atr_r_out_1",
+      "to": "site.atr_r_out_1",
+      "resource": "CO2 Captured",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_r",
+      "source": [
+        "processes",
+        "ATR_CCS_R",
+        "conversion",
+        "CO2 Captured"
+      ]
+    },
+    "atr_r_out_2": {
+      "from": "atr_r.atr_r_out_2",
+      "to": "site.atr_r_out_2",
+      "resource": "CO2 Vented from the process",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_r",
+      "source": [
+        "processes",
+        "ATR_CCS_R",
+        "conversion",
+        "CO2 Vented from the process"
+      ]
+    },
+    "atr_r_out_3": {
+      "from": "atr_r.atr_r_out_3",
+      "to": "site.atr_r_out_3",
+      "resource": "H2O vented from the process",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_r",
+      "source": [
+        "processes",
+        "ATR_CCS_R",
+        "conversion",
+        "H2O vented from the process"
+      ]
+    },
+    "atr_r_out_4": {
+      "from": "atr_r.atr_r_out_4",
+      "to": "site.atr_r_out_4",
+      "resource": "H2O Vent from ASU",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_r",
+      "source": [
+        "processes",
+        "ATR_CCS_R",
+        "conversion",
+        "H2O Vent from ASU"
+      ]
+    },
+    "atr_r_out_5": {
+      "from": "atr_r.atr_r_out_5",
+      "to": "site.atr_r_out_5",
+      "resource": "H2O in Blowdown",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_r",
+      "source": [
+        "processes",
+        "ATR_CCS_R",
+        "conversion",
+        "H2O in Blowdown"
+      ]
+    },
+    "atr_r_out_6": {
+      "from": "atr_r.atr_r_out_6",
+      "to": "site.atr_r_out_6",
+      "resource": "N2 vented from the process",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_r",
+      "source": [
+        "processes",
+        "ATR_CCS_R",
+        "conversion",
+        "N2 vented from the process"
+      ]
+    },
+    "atr_r_out_7": {
+      "from": "atr_r.atr_r_out_7",
+      "to": "pool.atr_r_out_7",
+      "resource": "N2 Desorped",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_r",
+      "source": [
+        "processes",
+        "ATR_CCS_R",
+        "conversion",
+        "N2 Desorped"
+      ]
+    },
+    "atr_r_out_8": {
+      "from": "atr_r.atr_r_out_8",
+      "to": "pool.atr_r_out_8",
+      "resource": "N2 in product stream",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_r",
+      "source": [
+        "processes",
+        "ATR_CCS_R",
+        "conversion",
+        "N2 in product stream"
+      ]
+    },
+    "atr_r_out_9": {
+      "from": "atr_r.atr_r_out_9",
+      "to": "pool.atr_r_out_9",
+      "resource": "N2 in Stack",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_r",
+      "source": [
+        "processes",
+        "ATR_CCS_R",
+        "conversion",
+        "N2 in Stack"
+      ]
+    },
+    "atr_r_out_10": {
+      "from": "atr_r.atr_r_out_10",
+      "to": "pool.atr_r_out_10",
+      "resource": "O2 vented out of ASU",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_r",
+      "source": [
+        "processes",
+        "ATR_CCS_R",
+        "conversion",
+        "O2 vented out of ASU"
+      ]
+    },
+    "atr_r_out_11": {
+      "from": "atr_r.atr_r_out_11",
+      "to": "site.atr_r_out_11",
+      "resource": "O2 vented from the process",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_r",
+      "source": [
+        "processes",
+        "ATR_CCS_R",
+        "conversion",
+        "O2 vented from the process"
+      ]
+    },
+    "atr_roc_in_0": {
+      "from": "pool.atr_roc_in_0",
+      "to": "atr_roc.atr_roc_in_0",
+      "resource": "Power",
+      "links": [
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_roc",
+      "source": [
+        "processes",
+        "ATR_CCS_R_OC",
+        "conversion",
+        "Power"
+      ]
+    },
+    "atr_roc_in_1": {
+      "from": "site.atr_roc_in_1",
+      "to": "atr_roc.atr_roc_in_1",
+      "resource": "H2O Fresh",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_roc",
+      "source": [
+        "processes",
+        "ATR_CCS_R_OC",
+        "conversion",
+        "H2O Fresh"
+      ]
+    },
+    "atr_roc_in_2": {
+      "from": "site.atr_roc_in_2",
+      "to": "atr_roc.atr_roc_in_2",
+      "resource": "Natural Gas",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_roc",
+      "source": [
+        "processes",
+        "ATR_CCS_R_OC",
+        "conversion",
+        "Natural Gas"
+      ]
+    },
+    "atr_roc_in_3": {
+      "from": "site.atr_roc_in_3",
+      "to": "atr_roc.atr_roc_in_3",
+      "resource": "N2 from Air",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_roc",
+      "source": [
+        "processes",
+        "ATR_CCS_R_OC",
+        "conversion",
+        "N2 from Air"
+      ]
+    },
+    "atr_roc_in_4": {
+      "from": "site.atr_roc_in_4",
+      "to": "atr_roc.atr_roc_in_4",
+      "resource": "O2 from air",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_roc",
+      "source": [
+        "processes",
+        "ATR_CCS_R_OC",
+        "conversion",
+        "O2 from air"
+      ]
+    },
+    "atr_roc_in_5": {
+      "from": "site.atr_roc_in_5",
+      "to": "atr_roc.atr_roc_in_5",
+      "resource": "H2O from air",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_roc",
+      "source": [
+        "processes",
+        "ATR_CCS_R_OC",
+        "conversion",
+        "H2O from air"
+      ]
+    },
+    "atr_roc_in_6": {
+      "from": "site.atr_roc_in_6",
+      "to": "atr_roc.atr_roc_in_6",
+      "resource": "CO2 from air",
+      "links": [
+        [
+          "consume",
+          "6a929ff3"
+        ],
+        [
+          "expend",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_roc",
+      "source": [
+        "processes",
+        "ATR_CCS_R_OC",
+        "conversion",
+        "CO2 from air"
+      ]
+    },
+    "atr_roc_out_0": {
+      "from": "atr_roc.atr_roc_out_0",
+      "to": "site.atr_roc_out_0",
+      "resource": "Pure Hydrogen",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_roc",
+      "source": [
+        "processes",
+        "ATR_CCS_R_OC",
+        "conversion",
+        "Pure Hydrogen"
+      ]
+    },
+    "atr_roc_out_1": {
+      "from": "atr_roc.atr_roc_out_1",
+      "to": "site.atr_roc_out_1",
+      "resource": "CO2 Captured",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_roc",
+      "source": [
+        "processes",
+        "ATR_CCS_R_OC",
+        "conversion",
+        "CO2 Captured"
+      ]
+    },
+    "atr_roc_out_2": {
+      "from": "atr_roc.atr_roc_out_2",
+      "to": "site.atr_roc_out_2",
+      "resource": "CO2 Vented from the process",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_roc",
+      "source": [
+        "processes",
+        "ATR_CCS_R_OC",
+        "conversion",
+        "CO2 Vented from the process"
+      ]
+    },
+    "atr_roc_out_3": {
+      "from": "atr_roc.atr_roc_out_3",
+      "to": "site.atr_roc_out_3",
+      "resource": "H2O Vent from ASU",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_roc",
+      "source": [
+        "processes",
+        "ATR_CCS_R_OC",
+        "conversion",
+        "H2O Vent from ASU"
+      ]
+    },
+    "atr_roc_out_4": {
+      "from": "atr_roc.atr_roc_out_4",
+      "to": "site.atr_roc_out_4",
+      "resource": "H2O in Blowdown",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_roc",
+      "source": [
+        "processes",
+        "ATR_CCS_R_OC",
+        "conversion",
+        "H2O in Blowdown"
+      ]
+    },
+    "atr_roc_out_5": {
+      "from": "atr_roc.atr_roc_out_5",
+      "to": "site.atr_roc_out_5",
+      "resource": "N2 vented from the process",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_roc",
+      "source": [
+        "processes",
+        "ATR_CCS_R_OC",
+        "conversion",
+        "N2 vented from the process"
+      ]
+    },
+    "atr_roc_out_6": {
+      "from": "atr_roc.atr_roc_out_6",
+      "to": "pool.atr_roc_out_6",
+      "resource": "N2 in Blowdown",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_roc",
+      "source": [
+        "processes",
+        "ATR_CCS_R_OC",
+        "conversion",
+        "N2 in Blowdown"
+      ]
+    },
+    "atr_roc_out_7": {
+      "from": "atr_roc.atr_roc_out_7",
+      "to": "pool.atr_roc_out_7",
+      "resource": "N2 Desorped",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_roc",
+      "source": [
+        "processes",
+        "ATR_CCS_R_OC",
+        "conversion",
+        "N2 Desorped"
+      ]
+    },
+    "atr_roc_out_8": {
+      "from": "atr_roc.atr_roc_out_8",
+      "to": "pool.atr_roc_out_8",
+      "resource": "N2 in product stream",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_roc",
+      "source": [
+        "processes",
+        "ATR_CCS_R_OC",
+        "conversion",
+        "N2 in product stream"
+      ]
+    },
+    "atr_roc_out_9": {
+      "from": "atr_roc.atr_roc_out_9",
+      "to": "site.atr_roc_out_9",
+      "resource": "O2 vented from the process",
+      "links": [
+        [
+          "produce",
+          "6a929ff3"
+        ],
+        [
+          "release",
+          "6a929ff3"
+        ]
+      ],
+      "operation": "atr_roc",
+      "source": [
+        "processes",
+        "ATR_CCS_R_OC",
+        "conversion",
+        "O2 vented from the process"
+      ]
+    }
+  },
+  "title": "Operating streams and construction materials for the annual hydrogen plant",
+  "caption": "Read from operating inputs at left to products at right. Braces refer to materials per unit of capacity. A number after a plus sign counts additional materials.",
+  "alt": "The grid, solar and wind supply two electrolyzers, reforming and capture. Each plant has construction inputs below its box. Both autothermal reformers have unrouted nitrogen products.",
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "nodes": [
+      "pv",
+      "electrolyzer",
+      "wind_farm",
+      "grid",
+      "awe",
+      "smr",
+      "capture",
+      "atr_r",
+      "atr_roc"
+    ],
+    "edges": [
+      "pv_input",
+      "pv_out",
+      "wind_farm_input",
+      "wind_farm_out",
+      "grid_input",
+      "grid_out",
+      "pem_use",
+      "water",
+      "product",
+      "awe_use",
+      "awe_water",
+      "awe_product",
+      "smr_in_0",
+      "smr_in_1",
+      "smr_in_2",
+      "smr_in_3",
+      "smr_in_4",
+      "smr_in_5",
+      "smr_in_6",
+      "smr_out_0",
+      "smr_out_1",
+      "smr_out_2",
+      "smr_out_3",
+      "smr_out_4",
+      "capture_in_0",
+      "capture_in_1",
+      "capture_in_2",
+      "capture_in_3",
+      "capture_in_4",
+      "capture_in_5",
+      "capture_out_0",
+      "capture_out_1",
+      "capture_out_2",
+      "capture_out_3",
+      "capture_out_4",
+      "capture_out_5",
+      "atr_r_in_0",
+      "atr_r_in_1",
+      "atr_r_in_2",
+      "atr_r_in_3",
+      "atr_r_in_4",
+      "atr_r_in_5",
+      "atr_r_in_6",
+      "atr_r_out_0",
+      "atr_r_out_1",
+      "atr_r_out_2",
+      "atr_r_out_3",
+      "atr_r_out_4",
+      "atr_r_out_5",
+      "atr_r_out_6",
+      "atr_r_out_7",
+      "atr_r_out_8",
+      "atr_r_out_9",
+      "atr_r_out_10",
+      "atr_r_out_11",
+      "atr_roc_in_0",
+      "atr_roc_in_1",
+      "atr_roc_in_2",
+      "atr_roc_in_3",
+      "atr_roc_in_4",
+      "atr_roc_in_5",
+      "atr_roc_in_6",
+      "atr_roc_out_0",
+      "atr_roc_out_1",
+      "atr_roc_out_2",
+      "atr_roc_out_3",
+      "atr_roc_out_4",
+      "atr_roc_out_5",
+      "atr_roc_out_6",
+      "atr_roc_out_7",
+      "atr_roc_out_8",
+      "atr_roc_out_9"
+    ],
+    "boundary": [
+      "site.solar",
+      "site.wind",
+      "site.grid",
+      "site.water",
+      "site.hydrogen",
+      "site.awe_water",
+      "site.awe_hydrogen",
+      "site.smr_in_1",
+      "site.smr_in_2",
+      "site.smr_in_3",
+      "site.smr_in_4",
+      "site.smr_in_5",
+      "site.smr_in_6",
+      "site.smr_out_0",
+      "site.smr_out_2",
+      "site.smr_out_3",
+      "site.smr_out_4",
+      "site.capture_in_1",
+      "site.capture_in_2",
+      "site.capture_in_3",
+      "site.capture_in_4",
+      "site.capture_out_0",
+      "site.capture_out_1",
+      "site.capture_out_2",
+      "site.capture_out_3",
+      "site.capture_out_4",
+      "site.capture_out_5",
+      "site.atr_r_in_1",
+      "site.atr_r_in_2",
+      "site.atr_r_in_3",
+      "site.atr_r_in_4",
+      "site.atr_r_in_5",
+      "site.atr_r_in_6",
+      "site.atr_r_out_0",
+      "site.atr_r_out_1",
+      "site.atr_r_out_2",
+      "site.atr_r_out_3",
+      "site.atr_r_out_4",
+      "site.atr_r_out_5",
+      "site.atr_r_out_6",
+      "site.atr_r_out_11",
+      "site.atr_roc_in_1",
+      "site.atr_roc_in_2",
+      "site.atr_roc_in_3",
+      "site.atr_roc_in_4",
+      "site.atr_roc_in_5",
+      "site.atr_roc_in_6",
+      "site.atr_roc_out_0",
+      "site.atr_roc_out_1",
+      "site.atr_roc_out_2",
+      "site.atr_roc_out_3",
+      "site.atr_roc_out_4",
+      "site.atr_roc_out_5",
+      "site.atr_roc_out_9"
+    ],
+    "rails": [
+      "Power"
+    ],
+    "junctions": [
+      "power.top",
+      "power.middle",
+      "power.lower"
+    ],
+    "annotations": [
+      "solar",
+      "pv_materials",
+      "wind_farm_materials",
+      "grid_materials",
+      "electrolyzer_materials",
+      "awe_materials",
+      "power",
+      "grid",
+      "wind",
+      "hydrogen0",
+      "fresh0",
+      "hydrogen1",
+      "fresh1",
+      "shared",
+      "uses",
+      "more",
+      "smr_materials",
+      "smr_in_0",
+      "smr_in_1",
+      "smr_in_2",
+      "smr_in_3",
+      "smr_in_4",
+      "smr_in_5",
+      "smr_in_6",
+      "smr_out_0",
+      "smr_out_1",
+      "smr_out_2",
+      "smr_out_3",
+      "smr_out_4",
+      "capture_materials",
+      "capture_in_0",
+      "capture_in_1",
+      "capture_in_2",
+      "capture_in_3",
+      "capture_in_4",
+      "capture_in_5",
+      "capture_out_0",
+      "capture_out_1",
+      "capture_out_2",
+      "capture_out_3",
+      "capture_out_4",
+      "capture_out_5",
+      "stack",
+      "only",
+      "atr_r_materials",
+      "atr_r_in_0",
+      "atr_r_in_1",
+      "atr_r_in_2",
+      "atr_r_in_3",
+      "atr_r_in_4",
+      "atr_r_in_5",
+      "atr_r_in_6",
+      "atr_r_out_0",
+      "atr_r_out_1",
+      "atr_r_out_2",
+      "atr_r_out_3",
+      "atr_r_out_4",
+      "atr_r_out_5",
+      "atr_r_out_6",
+      "atr_r_out_7",
+      "atr_r_out_8",
+      "atr_r_out_9",
+      "atr_r_out_10",
+      "atr_r_out_11",
+      "atr_roc_materials",
+      "atr_roc_in_0",
+      "atr_roc_in_1",
+      "atr_roc_in_2",
+      "atr_roc_in_3",
+      "atr_roc_in_4",
+      "atr_roc_in_5",
+      "atr_roc_in_6",
+      "atr_roc_out_0",
+      "atr_roc_out_1",
+      "atr_roc_out_2",
+      "atr_roc_out_3",
+      "atr_roc_out_4",
+      "atr_roc_out_5",
+      "atr_roc_out_6",
+      "atr_roc_out_7",
+      "atr_roc_out_8",
+      "atr_roc_out_9"
+    ],
+    "keys": [
+      "power_generation",
+      "dec_production",
+      "carbon_management",
+      "electricity",
+      "water",
+      "hydrogen",
+      "carbon",
+      "auxiliary",
+      "feed"
+    ],
+    "braces": [
+      "pv",
+      "wind_farm",
+      "grid",
+      "electrolyzer",
+      "awe",
+      "smr",
+      "capture",
+      "atr_r",
+      "atr_roc"
+    ],
+    "layers": [
+      "operations",
+      "resources",
+      "boundaries",
+      "construction",
+      "key"
+    ]
+  },
+  "construction": {
+    "pv": {
+      "cell": "6a929ff3",
+      "code": "materials[material].use(capacity)",
+      "source": [
+        "processes",
+        "PV",
+        "materials"
+      ],
+      "materials": [
+        "Silicon",
+        "Glass",
+        "Aluminium",
+        "EthyleneVinylAcetate",
+        "StainlessSteel",
+        "Concrete",
+        "Copper",
+        "PolyvinylFluoride",
+        "Silver",
+        "GlassFiber"
+      ],
+      "example": "Silicon"
+    },
+    "wind_farm": {
+      "cell": "6a929ff3",
+      "code": "materials[material].use(capacity)",
+      "source": [
+        "processes",
+        "WF",
+        "materials"
+      ],
+      "materials": [
+        "StainlessSteel",
+        "GlassFiber",
+        "Copper",
+        "Concrete",
+        "CarbonSteel",
+        "RockandAggregate",
+        "Neodymium",
+        "Dysprosium",
+        "ZincRichPrimer",
+        "EpoxyCoat",
+        "Polyurethane",
+        "GelCoat",
+        "Tetrafloroethylene",
+        "LubricatingOil",
+        "Aluminium"
+      ],
+      "example": "Copper"
+    },
+    "grid": {
+      "cell": "6a929ff3",
+      "code": "materials[material].use(capacity)",
+      "source": [
+        "processes",
+        "Grid",
+        "materials"
+      ],
+      "materials": [
+        "GridD"
+      ],
+      "example": "GridD"
+    },
+    "electrolyzer": {
+      "cell": "6a929ff3",
+      "code": "materials[material].use(capacity)",
+      "source": [
+        "processes",
+        "PEM",
+        "materials"
+      ],
+      "materials": [
+        "Concrete",
+        "PvcPiping",
+        "EthyleneGlycol",
+        "CastIron",
+        "Injectionmould",
+        "PolypropyleneGranulate",
+        "Electronics",
+        "Elastomere",
+        "ReinforcedSteel",
+        "ChromiumSteel",
+        "Copper",
+        "CarbonBlack",
+        "Tetrafloroethylene",
+        "Aluminium",
+        "Titanium",
+        "Iridium",
+        "Platinum",
+        "PolyvinylFluoride",
+        "LubricatingOil",
+        "Zeolite"
+      ],
+      "example": "Concrete"
+    },
+    "awe": {
+      "cell": "6a929ff3",
+      "code": "materials[material].use(capacity)",
+      "source": [
+        "processes",
+        "AWE",
+        "materials"
+      ],
+      "materials": [
+        "ChromiumSteel",
+        "Nickel",
+        "Polysulfone",
+        "ZirconiumOxide",
+        "Tetrafloroethylene",
+        "Aluminium",
+        "Copper",
+        "ReinforcedSteel",
+        "Elastomere",
+        "Electronics",
+        "CastIron",
+        "PolypropyleneGranulate",
+        "Injectionmould",
+        "PvcPiping",
+        "Polyethylene",
+        "EthyleneGlycol",
+        "Concrete",
+        "GlassFiber"
+      ],
+      "example": "Nickel"
+    },
+    "smr": {
+      "cell": "6a929ff3",
+      "code": "materials[material].use(capacity)",
+      "source": [
+        "processes",
+        "SMR",
+        "materials"
+      ],
+      "materials": [
+        "StainlessSteel",
+        "AluminaRefractory",
+        "NickelAlumina",
+        "Electronics",
+        "Concrete",
+        "CarbonSteel",
+        "IronOxideChromiumOxide"
+      ],
+      "example": "Electronics"
+    },
+    "capture": {
+      "cell": "6a929ff3",
+      "code": "materials[material].use(capacity)",
+      "source": [
+        "processes",
+        "SMRCCS",
+        "materials"
+      ],
+      "materials": [
+        "Concrete",
+        "StainlessSteel",
+        "Methyldiethanolamine",
+        "Monoethanolamine"
+      ],
+      "example": "Concrete"
+    },
+    "atr_r": {
+      "cell": "6a929ff3",
+      "code": "materials[material].use(capacity)",
+      "source": [
+        "processes",
+        "ATR_CCS_R",
+        "materials"
+      ],
+      "materials": [
+        "StainlessSteel",
+        "AluminaRefractory",
+        "PlatinumRhodium",
+        "PolyethyleneGlycolDimethylEther",
+        "CarbonSteel",
+        "IronOxideChromiumOxide",
+        "Electronics",
+        "Concrete"
+      ],
+      "example": "Concrete"
+    },
+    "atr_roc": {
+      "cell": "6a929ff3",
+      "code": "materials[material].use(capacity)",
+      "source": [
+        "processes",
+        "ATR_CCS_R_OC",
+        "materials"
+      ],
+      "materials": [
+        "StainlessSteel",
+        "AluminaRefractory",
+        "PlatinumRhodium",
+        "PolyethyleneGlycolDimethylEther",
+        "CarbonSteel",
+        "IronOxideChromiumOxide",
+        "Electronics",
+        "Concrete"
+      ],
+      "example": "Concrete"
+    }
+  },
+  "node_labels": {
+    "electrolyzer": "PEM"
+  },
+  "details": [
+    {
+      "title": "Both electrolyzers draw from the same power balance. The braces show an example material for each capacity and the count of any remaining materials.",
+      "alt": "Solar PV, wind and grid electricity supply PEM and alkaline electrolyzers. Both also use fresh water. The braces show construction inputs including silicon for PV, copper for wind and nickel for the alkaline unit.",
+      "caption": "Both electrolyzers draw from the same power balance. The braces show an example material for each capacity and the count of any remaining materials.",
+      "view": {
+        "name": "electricity",
+        "frame": "electricity",
+        "comparison_frame": "electricity",
+        "nodes": [
+          "pv",
+          "electrolyzer",
+          "wind_farm",
+          "grid",
+          "awe"
+        ],
+        "edges": [
+          "pv_input",
+          "pv_out",
+          "wind_farm_input",
+          "wind_farm_out",
+          "grid_input",
+          "grid_out",
+          "pem_use",
+          "water",
+          "product",
+          "awe_use",
+          "awe_water",
+          "awe_product"
+        ],
+        "boundary": [
+          "site.solar",
+          "site.wind",
+          "site.grid",
+          "site.water",
+          "site.hydrogen",
+          "site.awe_water",
+          "site.awe_hydrogen"
+        ],
+        "rails": [
+          "Power"
+        ],
+        "junctions": [
+          "power.top",
+          "power.middle",
+          "power.lower"
+        ],
+        "annotations": [
+          "solar",
+          "pv_materials",
+          "wind_farm_materials",
+          "grid_materials",
+          "electrolyzer_materials",
+          "awe_materials",
+          "power",
+          "grid",
+          "wind",
+          "hydrogen0",
+          "fresh0",
+          "hydrogen1",
+          "fresh1",
+          "shared",
+          "uses",
+          "more"
+        ],
+        "keys": [
+          "power_generation",
+          "dec_production",
+          "carbon_management",
+          "electricity",
+          "water",
+          "hydrogen",
+          "carbon",
+          "auxiliary",
+          "feed"
+        ],
+        "braces": [
+          "pv",
+          "wind_farm",
+          "grid",
+          "electrolyzer",
+          "awe"
+        ],
+        "layers": [
+          "operations",
+          "resources",
+          "boundaries",
+          "construction",
+          "key"
+        ]
+      }
+    },
+    {
+      "title": "The reformer and capture process each draw electricity. Their capacities require separate sets of construction materials.",
+      "alt": "Steam reforming produces hydrogen and stack carbon dioxide. Capture treats the stack carbon dioxide. Separately, construction requires seven materials for the reformer and four for capture.",
+      "caption": "The reformer and capture process each draw electricity. Their capacities require separate sets of construction materials.",
+      "view": {
+        "name": "reforming",
+        "frame": "reforming",
+        "comparison_frame": "reforming",
+        "nodes": [
+          "smr",
+          "capture"
+        ],
+        "edges": [
+          "smr_in_0",
+          "smr_in_1",
+          "smr_in_2",
+          "smr_in_3",
+          "smr_in_4",
+          "smr_in_5",
+          "smr_in_6",
+          "smr_out_0",
+          "smr_out_1",
+          "smr_out_2",
+          "smr_out_3",
+          "smr_out_4",
+          "capture_in_0",
+          "capture_in_1",
+          "capture_in_2",
+          "capture_in_3",
+          "capture_in_4",
+          "capture_in_5",
+          "capture_out_0",
+          "capture_out_1",
+          "capture_out_2",
+          "capture_out_3",
+          "capture_out_4",
+          "capture_out_5"
+        ],
+        "boundary": [
+          "site.smr_in_1",
+          "site.smr_in_2",
+          "site.smr_in_3",
+          "site.smr_in_4",
+          "site.smr_in_5",
+          "site.smr_in_6",
+          "site.smr_out_0",
+          "site.smr_out_2",
+          "site.smr_out_3",
+          "site.smr_out_4",
+          "site.capture_in_1",
+          "site.capture_in_2",
+          "site.capture_in_3",
+          "site.capture_in_4",
+          "site.capture_out_0",
+          "site.capture_out_1",
+          "site.capture_out_2",
+          "site.capture_out_3",
+          "site.capture_out_4",
+          "site.capture_out_5"
+        ],
+        "rails": [],
+        "junctions": [],
+        "annotations": [
+          "smr_materials",
+          "smr_in_0",
+          "smr_in_1",
+          "smr_in_2",
+          "smr_in_3",
+          "smr_in_4",
+          "smr_in_5",
+          "smr_in_6",
+          "smr_out_0",
+          "smr_out_1",
+          "smr_out_2",
+          "smr_out_3",
+          "smr_out_4",
+          "capture_materials",
+          "capture_in_0",
+          "capture_in_1",
+          "capture_in_2",
+          "capture_in_3",
+          "capture_in_4",
+          "capture_in_5",
+          "capture_out_0",
+          "capture_out_1",
+          "capture_out_2",
+          "capture_out_3",
+          "capture_out_4",
+          "capture_out_5",
+          "stack"
+        ],
+        "keys": [],
+        "braces": [
+          "smr",
+          "capture"
+        ],
+        "layers": [
+          "operations",
+          "resources",
+          "boundaries",
+          "construction",
+          "key"
+        ]
+      }
+    },
+    {
+      "title": "Both ATR alternatives have unrouted coproducts. Crosses mark streams with no outlet in this model.",
+      "alt": "Each autothermal reformer would require eight construction materials. Both produce nitrogen in the product stream. The cross beside this stream marks the lack of a discharge or downstream use.",
+      "caption": "Both ATR alternatives have unrouted coproducts. Crosses mark streams with no outlet in this model.",
+      "view": {
+        "name": "autothermal",
+        "frame": "autothermal",
+        "comparison_frame": "autothermal",
+        "nodes": [
+          "atr_r",
+          "atr_roc"
+        ],
+        "edges": [
+          "atr_r_in_0",
+          "atr_r_in_1",
+          "atr_r_in_2",
+          "atr_r_in_3",
+          "atr_r_in_4",
+          "atr_r_in_5",
+          "atr_r_in_6",
+          "atr_r_out_0",
+          "atr_r_out_1",
+          "atr_r_out_2",
+          "atr_r_out_3",
+          "atr_r_out_4",
+          "atr_r_out_5",
+          "atr_r_out_6",
+          "atr_r_out_7",
+          "atr_r_out_8",
+          "atr_r_out_9",
+          "atr_r_out_10",
+          "atr_r_out_11",
+          "atr_roc_in_0",
+          "atr_roc_in_1",
+          "atr_roc_in_2",
+          "atr_roc_in_3",
+          "atr_roc_in_4",
+          "atr_roc_in_5",
+          "atr_roc_in_6",
+          "atr_roc_out_0",
+          "atr_roc_out_1",
+          "atr_roc_out_2",
+          "atr_roc_out_3",
+          "atr_roc_out_4",
+          "atr_roc_out_5",
+          "atr_roc_out_6",
+          "atr_roc_out_7",
+          "atr_roc_out_8",
+          "atr_roc_out_9"
+        ],
+        "boundary": [
+          "site.atr_r_in_1",
+          "site.atr_r_in_2",
+          "site.atr_r_in_3",
+          "site.atr_r_in_4",
+          "site.atr_r_in_5",
+          "site.atr_r_in_6",
+          "site.atr_r_out_0",
+          "site.atr_r_out_1",
+          "site.atr_r_out_2",
+          "site.atr_r_out_3",
+          "site.atr_r_out_4",
+          "site.atr_r_out_5",
+          "site.atr_r_out_6",
+          "site.atr_r_out_11",
+          "site.atr_roc_in_1",
+          "site.atr_roc_in_2",
+          "site.atr_roc_in_3",
+          "site.atr_roc_in_4",
+          "site.atr_roc_in_5",
+          "site.atr_roc_in_6",
+          "site.atr_roc_out_0",
+          "site.atr_roc_out_1",
+          "site.atr_roc_out_2",
+          "site.atr_roc_out_3",
+          "site.atr_roc_out_4",
+          "site.atr_roc_out_5",
+          "site.atr_roc_out_9"
+        ],
+        "rails": [],
+        "junctions": [],
+        "annotations": [
+          "only",
+          "atr_r_materials",
+          "atr_r_in_0",
+          "atr_r_in_1",
+          "atr_r_in_2",
+          "atr_r_in_3",
+          "atr_r_in_4",
+          "atr_r_in_5",
+          "atr_r_in_6",
+          "atr_r_out_0",
+          "atr_r_out_1",
+          "atr_r_out_2",
+          "atr_r_out_3",
+          "atr_r_out_4",
+          "atr_r_out_5",
+          "atr_r_out_6",
+          "atr_r_out_7",
+          "atr_r_out_8",
+          "atr_r_out_9",
+          "atr_r_out_10",
+          "atr_r_out_11",
+          "atr_roc_materials",
+          "atr_roc_in_0",
+          "atr_roc_in_1",
+          "atr_roc_in_2",
+          "atr_roc_in_3",
+          "atr_roc_in_4",
+          "atr_roc_in_5",
+          "atr_roc_in_6",
+          "atr_roc_out_0",
+          "atr_roc_out_1",
+          "atr_roc_out_2",
+          "atr_roc_out_3",
+          "atr_roc_out_4",
+          "atr_roc_out_5",
+          "atr_roc_out_6",
+          "atr_roc_out_7",
+          "atr_roc_out_8",
+          "atr_roc_out_9"
+        ],
+        "keys": [],
+        "braces": [
+          "atr_r",
+          "atr_roc"
+        ],
+        "layers": [
+          "operations",
+          "resources",
+          "boundaries",
+          "construction",
+          "key"
+        ]
+      }
+    }
+  ]
+}
