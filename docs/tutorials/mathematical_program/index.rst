@@ -29,5 +29,6 @@ Use ``model.solve()`` for multiparametric problems.
    :caption: Mathematical Program
    :hidden:
 
+   formulation
    the_program
    special_constraints
