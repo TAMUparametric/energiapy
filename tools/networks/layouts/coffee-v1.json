@@ -1,0 +1,183 @@
+{
+  "frames": {
+    "full": {
+      "viewport": [0, 0, 720, 321],
+      "site": [52, 62, 611, 162],
+      "keys_y": 298
+    }
+  },
+  "nodes": {
+    "drying": {
+      "box": [59, 121, 90, 54],
+      "pattern": "materials",
+      "label": "Drying",
+      "at": [104, 148],
+      "size": 11.5
+    },
+    "hulling": {
+      "box": [185, 121, 90, 54],
+      "pattern": "materials",
+      "label": "Hulling",
+      "at": [230, 148],
+      "size": 11.5
+    },
+    "roasting": {
+      "box": [311, 121, 90, 54],
+      "pattern": "materials",
+      "label": "Roasting",
+      "at": [356, 148],
+      "size": 11.5
+    },
+    "grinding": {
+      "box": [437, 121, 90, 54],
+      "pattern": "materials",
+      "label": "Grinding",
+      "at": [482, 148],
+      "size": 11.5
+    },
+    "brewing": {
+      "box": [563, 121, 90, 54],
+      "pattern": "materials",
+      "label": "Brewing",
+      "at": [608, 148],
+      "size": 11.5
+    }
+  },
+  "ports": {
+    "site.cherries": [42, 148],
+    "site.coffee": [668, 148],
+    "site.power": [88, 40],
+    "site.water": [626, 32],
+    "drying.in": [59, 148],
+    "drying.out": [149, 148],
+    "drying.power": [104, 121],
+    "power.drying": [104, 40],
+    "hulling.in": [185, 148],
+    "hulling.out": [275, 148],
+    "hulling.power": [230, 121],
+    "power.hulling": [230, 40],
+    "roasting.in": [311, 148],
+    "roasting.out": [401, 148],
+    "roasting.power": [356, 121],
+    "power.roasting": [356, 40],
+    "grinding.in": [437, 148],
+    "grinding.out": [527, 148],
+    "grinding.power": [482, 121],
+    "power.grinding": [482, 40],
+    "brewing.in": [563, 148],
+    "brewing.out": [653, 148],
+    "brewing.power": [590, 121],
+    "power.brewing": [590, 40],
+    "hulling.husk": [230, 175],
+    "site.husk": [230, 241],
+    "roasting.whole_beans": [337, 175],
+    "site.whole_beans": [314, 241],
+    "roasting.silverskin": [375, 175],
+    "site.silverskin": [417, 241],
+    "brewing.spent_grounds": [608, 175],
+    "site.spent_grounds": [608, 241],
+    "brewing.water": [626, 121]
+  },
+  "bends": {
+    "whole_beans": [
+      [337, 200],
+      [314, 200]
+    ],
+    "silverskin": [
+      [375, 200],
+      [417, 200]
+    ]
+  },
+  "annotations": {
+    "power": {
+      "label": "Electricity",
+      "at": [43, 40]
+    },
+    "water": {
+      "label": "Water",
+      "at": [626, 15]
+    },
+    "cherries": {
+      "label": "Fresh\ncherries",
+      "at": [31, 94],
+      "size": 11,
+      "clear": true
+    },
+    "dried": {
+      "label": "Dried\ncherries",
+      "at": [167, 94],
+      "size": 11
+    },
+    "green": {
+      "label": "Green\nbeans",
+      "at": [293, 94],
+      "size": 11
+    },
+    "roast": {
+      "label": "Roasted\ncoffee",
+      "at": [419, 94],
+      "size": 11
+    },
+    "grounds": {
+      "label": "Grounds",
+      "at": [545, 101],
+      "size": 11
+    },
+    "coffee": {
+      "label": "Brewed\ncoffee",
+      "at": [684, 94],
+      "size": 11,
+      "clear": true
+    },
+    "husk": {
+      "label": "Husk",
+      "at": [230, 260]
+    },
+    "beans": {
+      "label": "Whole beans",
+      "at": [314, 260]
+    },
+    "skin": {
+      "label": "Silverskin",
+      "at": [417, 260]
+    },
+    "spent": {
+      "label": "Spent grounds",
+      "at": [608, 260]
+    }
+  },
+  "rails": {
+    "power": ["power.drying", "power.hulling", "power.roasting", "power.grinding", "power.brewing"]
+  },
+  "lines": {
+    "material": {
+      "color": "#865B27",
+      "dash": [],
+      "label": "Main stream"
+    },
+    "coproduct": {
+      "color": "#555555",
+      "dash": [4, 2],
+      "label": "Coproduct"
+    }
+  },
+  "keys": {
+    "materials": {
+      "at": [25, 0],
+      "label": "Process"
+    },
+    "material": {
+      "at": [154, 0]
+    },
+    "coproduct": {
+      "at": [314, 0]
+    },
+    "electricity": {
+      "at": [458, 0]
+    },
+    "water": {
+      "at": [596, 0]
+    }
+  },
+  "family": "coffee-v1"
+}

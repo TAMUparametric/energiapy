@@ -57,7 +57,7 @@ you want to answer.
       * - :doc:`Weighted representative periods <../temporal_clustering>`
         - Hourly profiles, grid purchases and the cost of using representative hours
       * - :doc:`coffee`
-        - Daily cherry purchases and brewed coffee deliveries
+        - Daily cherry purchases and brewed coffee deliveries in tonnes
       * - :doc:`ivanov_network`
         - Disruption cost and emergency supply
       * - :doc:`multiscale_network`
@@ -79,7 +79,7 @@ you want to answer.
       * - :doc:`materials_mobility_nexus`
         - Vehicle materials, electricity schedules and Texas mobility
       * - :doc:`renewable_production`
-        - Sales, unmet demand and electricity purchases
+        - Stage production, sales, unmet demand, inventories and grid purchases
       * - :doc:`parametric_hydrogen`
         - Dispatch regions and generation for two combinations of demand and available water
       * - :doc:`chance_constrained_demand`
