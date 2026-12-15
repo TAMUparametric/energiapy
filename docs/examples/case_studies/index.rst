@@ -80,6 +80,8 @@ you want to answer.
         - Capacity additions, installed capacity, planning cost and vented carbon dioxide
       * - :doc:`materials_and_emissions`
         - PV capacity, battery space, cost and embodied emissions for three designs
+      * - :doc:`time_varying_emissions`
+        - Hourly grid factors, hydrogen deliveries and costs of daily emissions reductions
       * - :doc:`materials_mobility_nexus`
         - Vehicle materials, electricity schedules and Texas mobility
       * - :doc:`renewable_production`
