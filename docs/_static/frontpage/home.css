@@ -457,7 +457,6 @@ html[data-theme="dark"] .ep-step span { opacity: .7; }
   #energia-page .ep-learning p { font-size: 18px; line-height: 1.5; }
   #energia-page .ep-learning-links { margin-top: 14px; }
   #energia-page .ep-learning-links a { display: block; width: max-content; max-width: 100%; margin: 11px auto; white-space: normal; }
-  .ep-learning-links a::first-letter { text-transform: uppercase; }
   .ep-link-punctuation, .ep-desktop-break { display: none; }
 }
 
@@ -505,7 +504,8 @@ html[data-theme="dark"] .ep-step span { opacity: .7; }
   #energia-page .ep-partners a { gap: 10px; font-size: 22px; }
   .ep-partners a + a { border: 0; }
   .ep-logo { height: 60px; }
-  .ep-footer { flex-wrap: wrap; gap: 4px 24px; }
+  .ep-footer { flex-wrap: wrap; gap: 4px min(5cqw, 24px); }
+  #energia-page .ep-footer a { font-size: clamp(14px, 4.9cqw, 18px); }
 }
 
 @container (max-width: 470px) {

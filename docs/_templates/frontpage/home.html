@@ -53,7 +53,7 @@
       {% endfor %}
       <p class="ep-learning-links">
         {%- for doc, label, phrase in energia_navigation if doc != 'tutorials/index' %}
-          <a href="{{ pathto(doc) }}"{% if doc == 'api' %} id="the-api"{% endif %}>{{ (phrase[0] | upper) ~ phrase[1:] if loop.first else phrase }} <span aria-hidden="true">↗</span></a><span class="ep-link-punctuation">{{ '.' if loop.last else (', or ' if loop.revindex == 2 else ', ') }}</span>
+          <a href="{{ pathto(doc) }}"{% if doc == 'api' %} id="the-api"{% endif %}>{{ phrase }} <span aria-hidden="true">↗</span></a><span class="ep-link-punctuation">{{ '.' if loop.last else (', or ' if loop.revindex == 2 else ', ') }}</span>
           {%- if loop.index == 2 %}<br class="ep-desktop-break">{% endif %}
         {%- endfor -%}
       </p>
@@ -73,7 +73,7 @@
     {% endfor %}
   </nav>
   <nav aria-label="Project information" class="ep-footer">
-    <a href="{{ pathto('license') }}" aria-label="Open Source, Always — MIT License">Open Source, Always</a>
     <a href="{{ pathto('changelog') }}">What’s New?</a>
+    <a href="{{ pathto('license') }}" aria-label="Open Source, Always. MIT License">Open Source, Always.</a>
   </nav>
 </article>
