@@ -284,18 +284,20 @@ html[data-theme="dark"] .ep-step span { opacity: .7; }
 #energia-page .ep-result-figure { display: block; width: 100%; height: auto; object-fit: contain; filter: none; }
 .ep-app figcaption { font-family: var(--main-font); font-size: 13px; line-height: 1.45; color: var(--ep-muted); margin-top: 10px; }
 #energia-page .ep-figure-zoom { margin-left: 9px; }
+.ep-figure-downloads { display: block; margin-top: 5px; }
+#energia-page .ep-figure-downloads a { text-decoration: underline; }
 #energia-page .ep-app-copy h4 { font-size: 31px; line-height: 1.12; letter-spacing: -.5px; margin-bottom: 12px; }
 #energia-page .ep-app-copy p { font-size: 17px; line-height: 1.5; margin-bottom: 14px; }
 .ep-case-link { font-size: 16px; display: inline-block; font-weight: 700; line-height: 1.4; }
 .ep-case-link small { display: block; color: var(--ep-muted); font-size: 11px; font-weight: 400; letter-spacing: .09em; text-transform: uppercase; }
 
-/* Keep the original pixel dimensions, including on a narrow, scrollable screen. */
+/* Vector figures stay sharp at a readable width, including on narrow screens. */
 #ep-figure-dialog {
   color: #24272b;
   background: white;
   border: 1px solid #9da7ad;
   max-width: calc(100vw - 30px);
-  width: fit-content;
+  width: min(1120px, calc(100vw - 30px));
   max-height: 92dvh;
   padding: 22px;
   box-shadow: 0 12px 55px #0004;
@@ -313,14 +315,41 @@ html[data-theme="dark"] .ep-step span { opacity: .7; }
 #energia-page #ep-figure-dialog-title { font-size: 25px; letter-spacing: 0; }
 #ep-figure-dialog button { color: #24272b; background: white; border: 1px solid #9da7ad; white-space: nowrap; padding: 6px 10px; font-size: 15px; }
 .ep-figure-scroll { max-height: calc(86dvh - 135px); overflow: auto; overscroll-behavior: contain; }
-#ep-full-figure { display: block; width: auto; max-width: none; height: auto; margin: auto; filter: none; }
+#ep-full-figure { display: block; width: 100%; min-width: 640px; max-width: none; height: auto; margin: auto; filter: none; }
+.ep-figure-scroll:focus-visible { outline: 2px solid #416c88; outline-offset: 3px; }
 #energia-page #ep-full-caption { font-size: 16px; line-height: 1.4; margin-top: 16px; color: #555d63; }
 
 /* Closing links and package family */
-.ep-close { padding: 68px 0 46px; display: flex; justify-content: space-between; align-items: center; gap: 30px; }
-#energia-page .ep-close h2 { font-size: 33px; }
-#energia-page .ep-close p { max-width: 655px; margin-top: 10px; line-height: 1.6; }
-#energia-page .ep-button { display: inline-block; flex: none; background: var(--ep-blue); color: var(--ep-paper); padding: 13px 20px; font-size: 17px; }
+.ep-close { padding: 70px 20px 66px; text-align: center; }
+#energia-page .ep-close h2 { font-size: 44px; line-height: 1.18; letter-spacing: -.75px; text-wrap: balance; }
+#energia-page .ep-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 29px;
+  min-height: 62px;
+  padding: 15px 35px;
+  border: 1px solid #416c88;
+  border-radius: 7px;
+  background: #416c88;
+  color: #faf8f3;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.15px;
+  text-decoration: none;
+  box-shadow: 0 2px 3px #27485e12;
+  transition: background-color .18s, border-color .18s, box-shadow .18s;
+}
+#energia-page .ep-button:hover { background: #345970; border-color: #345970; box-shadow: 0 3px 8px #27485e24; }
+#energia-page .ep-button:active { background: #2c4e64; border-color: #2c4e64; box-shadow: none; }
+html[data-theme="dark"] #energia-page .ep-button { background: #91b8d1; border-color: #91b8d1; color: #191d21; box-shadow: 0 2px 5px #0002; }
+html[data-theme="dark"] #energia-page .ep-button:hover { background: #accbe0; border-color: #accbe0; box-shadow: 0 3px 9px #0003; }
+html[data-theme="dark"] #energia-page .ep-button:active { background: #82aac4; border-color: #82aac4; }
+.ep-learning { margin: 38px auto 0; max-width: 740px; }
+#energia-page .ep-learning p { font-size: 19px; font-weight: 400; line-height: 1.95; text-wrap: balance; }
+#energia-page .ep-learning-links { margin-top: 11px; }
+.ep-learning a > span { display: inline-block; margin-left: 1px; font-size: .9em; }
 .ep-partners { border-top: 1px solid var(--ep-rule); display: grid; grid-template-columns: 1fr 1fr; padding: 44px 0; }
 #energia-page .ep-partners a {
   display: flex;
@@ -365,6 +394,7 @@ html[data-theme="dark"] .ep-step span { opacity: .7; }
   .ep-spread { gap: 28px 22px; }
   .ep-family h3 { font-size: 21px; }
   #energia-page .ep-app-copy h4 { font-size: 28px; }
+  #energia-page .ep-close h2 { font-size: 40px; }
   #energia-page .ep-partners a { font-size: 20px; }
   .ep-logo img { width: 178px; }
   .ep-partners a + a img { width: 196px; }
@@ -384,6 +414,15 @@ html[data-theme="dark"] .ep-step span { opacity: .7; }
   .ep-spread { grid-template-columns: 1fr 1fr; }
   .ep-result { max-width: 380px; }
   .ep-section { scroll-margin-top: -12px; }
+  .ep-close { padding: 49px 0 45px; }
+  #energia-page .ep-close h2 { max-width: 420px; margin-inline: auto; font-size: 35px; line-height: 1.15; letter-spacing: -.5px; }
+  #energia-page .ep-button { margin-top: 26px; min-height: 60px; padding-inline: 31px; font-size: 21px; }
+  .ep-learning { margin-top: 34px; }
+  #energia-page .ep-learning p { font-size: 18px; line-height: 1.5; }
+  #energia-page .ep-learning-links { margin-top: 14px; }
+  #energia-page .ep-learning-links a { display: block; width: max-content; max-width: 100%; margin: 11px auto; white-space: normal; }
+  .ep-learning-links a::first-letter { text-transform: uppercase; }
+  .ep-link-punctuation, .ep-desktop-break { display: none; }
 }
 
 @container (max-width: 570px) {
@@ -418,8 +457,10 @@ html[data-theme="dark"] .ep-step span { opacity: .7; }
   .ep-app, .ep-app:nth-child(even) { grid-template-columns: 1fr; padding: 29px 0 33px; }
   .ep-app:nth-child(even) figure { order: 0; }
   .ep-figure-button { padding: 5px; }
-  .ep-close { display: block; padding: 51px 0 41px; font-size: 17px; }
-  .ep-button { margin-top: 22px; }
+  .ep-close { padding-top: 42px; padding-bottom: 37px; }
+  #energia-page .ep-close h2 { max-width: 300px; }
+  #energia-page .ep-button { padding-inline: 29px; }
+  .ep-learning { margin-top: 32px; }
   #ep-figure-dialog { padding: 13px; max-width: calc(100vw - 20px); max-height: 95dvh; }
   #energia-page #ep-figure-dialog-title { font-size: 21px; }
   #ep-figure-dialog form { gap: 13px; }

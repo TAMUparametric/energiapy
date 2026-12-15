@@ -45,17 +45,19 @@
   {% include "frontpage/applications.html" %}
 
   <section aria-labelledby="ep-close-title" class="ep-close" id="dive-into-energia">
-    <div>
-      <h2 id="ep-close-title">What are you building?</h2>
-      <p id="background-and-theory">
-        {%- for doc, label, phrase in energia_navigation %}
-          {%- if loop.last %}or&nbsp;{% endif -%}
-          <a href="{{ pathto(doc) }}"{% if doc == 'api' %} id="the-api"{% endif %}>{{ phrase }}<span aria-hidden="true">&nbsp;↗</span></a>
-          {{- '.' if loop.last else ', ' }}
+    <h2 id="ep-close-title">So, what are you building?</h2>
+    <a class="ep-button" href="{{ pathto('tutorials/getting_started/installation') }}">Build with Energia</a>
+    <div class="ep-learning" id="background-and-theory">
+      {% for doc, label, phrase in energia_navigation if doc == 'tutorials/index' %}
+        <p class="ep-learn"><a href="{{ pathto(doc) }}">{{ phrase }} <span aria-hidden="true">↗</span></a></p>
+      {% endfor %}
+      <p class="ep-learning-links">
+        {%- for doc, label, phrase in energia_navigation if doc != 'tutorials/index' %}
+          <a href="{{ pathto(doc) }}"{% if doc == 'api' %} id="the-api"{% endif %}>{{ (phrase[0] | upper) ~ phrase[1:] if loop.first else phrase }} <span aria-hidden="true">↗</span></a><span class="ep-link-punctuation">{{ '.' if loop.last else (', or ' if loop.revindex == 2 else ', ') }}</span>
+          {%- if loop.index == 2 %}<br class="ep-desktop-break">{% endif %}
         {%- endfor -%}
       </p>
     </div>
-    <a class="ep-button" href="{{ pathto('tutorials/getting_started/installation') }}">Build with Energia</a>
   </section>
   <nav id="managing-complexity" aria-label="Related packages" class="ep-partners">
     {% for package, description in [('Gana', 'The Mathematical Modeler'), ('Vaelchi', 'For Temporal Clustering')] %}

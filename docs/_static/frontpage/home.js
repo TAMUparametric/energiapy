@@ -1,7 +1,3 @@
-// On the landing page the documentation tree starts collapsed. Book Theme
-// owns the sidebar toggle, the mobile dialog and the color mode controls.
-document.getElementById("pst-primary-sidebar").classList.add("pst-sidebar-hidden");
-
 (() => {
   // Third-party badge services can be unavailable. Preserve a usable text
   // link without displaying a cached version, download count or CI result.
@@ -179,11 +175,11 @@ document.getElementById("pst-primary-sidebar").classList.add("pst-sidebar-hidden
   select(0, false);
   new ResizeObserver(drawNetwork).observe(network);
 
-  // Both links still open the original PNG when a dialog isn't available.
+  // Figure links open the vector export when a dialog isn't available.
   const dialog = document.getElementById("ep-figure-dialog");
   if (dialog.showModal) {
     const full = document.getElementById("ep-full-figure");
-    document.querySelectorAll(".ep-app figure a").forEach(link => {
+    document.querySelectorAll(".ep-figure-button, .ep-figure-zoom").forEach(link => {
       link.setAttribute("aria-haspopup", "dialog");
       link.addEventListener("click", event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -192,6 +188,8 @@ document.getElementById("pst-primary-sidebar").classList.add("pst-sidebar-hidden
         const image = article.querySelector("img");
         full.src = image.src;
         full.alt = image.alt;
+        full.width = Number(image.getAttribute("width"));
+        full.height = Number(image.getAttribute("height"));
         document.getElementById("ep-figure-dialog-title").textContent = article.querySelector("h3").textContent;
         document.getElementById("ep-full-caption").textContent = article.querySelector("figcaption span").textContent;
         dialog.showModal();

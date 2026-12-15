@@ -1,5 +1,5 @@
 {% macro application(title, doc, model, image, width, height, alt, caption, heading, description) %}
-  {% set src = assets ~ image ~ '.png' %}
+  {% set src = assets ~ image ~ '.svg' %}
   <article class="ep-app" aria-labelledby="ep-{{ image }}">
     <h3 class="ep-depth" id="ep-{{ image }}">{{ title }}</h3>
     <figure>
@@ -9,6 +9,11 @@
       <figcaption>
         <span>{{ caption }}</span>
         <a class="ep-figure-zoom" href="{{ src }}" aria-label="View figure for {{ model }}">View figure ↗</a>
+        <span class="ep-figure-downloads" aria-label="Download {{ model }} figure">
+          Download <a href="{{ assets }}{{ image }}.pdf" download aria-label="Download {{ model }} figure as PDF">PDF</a>
+          <span aria-hidden="true">·</span>
+          <a href="{{ assets }}{{ image }}.png" download aria-label="Download {{ model }} figure as PNG">PNG</a>
+        </span>
       </figcaption>
     </figure>
     <div class="ep-app-copy">
@@ -27,7 +32,7 @@
   <div class="ep-app-list" id="visualization">
     {{ application(
         "Design Your Future", "storage_chronology", "Storage and terminal reserve",
-        "storage_inventory", 651, 371,
+        "storage_inventory", 640, 360,
         "Battery inventory across six hours with an empty terminal state or a 3 MWh reserve, against an 8 MWh capacity limit.",
         "How a final reserve changes the battery schedule over six hours.",
         "Store electricity for later.",
@@ -35,7 +40,7 @@
     ) }}
     {{ application(
         "Integrated Process Systems", "industrial_energy_hub", "Electricity, heat and cooling",
-        "industrial_dispatch", 731, 791,
+        "industrial_dispatch", 720, 780,
         "Six panels compare electricity, heat and cooling supply over four hours at gas prices of 25 and 90 currency units per MWh.",
         "Electricity, heat and cooling schedules at two gas prices.",
         "Supply heat, power<br>and cooling together.",
@@ -43,7 +48,7 @@
     ) }}
     {{ application(
         "Connect Regions", "multilocation_hydrogen", "Multi-location hydrogen supply",
-        "regional_shipments", 731, 371,
+        "regional_shipments", 720, 360,
         "Daily hydrogen and electricity shipments from Houston and San Diego to New York, comparing rail only with rail plus grid transmission.",
         "Supply New York’s electricity demand by rail hydrogen, grid electricity, or both.",
         "Bring production<br>and demand together.",
@@ -51,7 +56,7 @@
     ) }}
     {{ application(
         "Hedge Against Uncertainty", "parametric_hydrogen", "Multiparametric hydrogen production",
-        "hydrogen_regions", 731, 411,
+        "hydrogen_regions", 720, 400,
         "Two feasible dispatch regions over hydrogen demand and water availability, with evaluated points at demand 0.75 and 2.",
         "Dispatch regions as hydrogen demand and available water change.",
         "Return to hydrogen.<br>Let the request change.",
@@ -59,7 +64,7 @@
     ) }}
     {{ application(
         "Assess Impact Over Technology Life", "materials_mobility_nexus", "Energy, materials and mobility",
-        "mobility_frontier", 731, 391,
+        "mobility_frontier", 720, 380,
         "Annual system cost rises from about 101 to 160 billion USD as required GWP reduction increases from zero to about 73.14 percent.",
         "The cost of reducing GWP across power, materials, vehicle production and travel.",
         "Follow the whole system.",
