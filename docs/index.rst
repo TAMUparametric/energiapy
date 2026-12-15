@@ -11,9 +11,9 @@
 
       .. rubric:: Start with what flows.
 
-      The solar farm and the wind farm supply the same resource, electricity.
-      Name it ``power`` once and use it in all three processes. The electrolyzer
-      also takes in water and releases hydrogen and oxygen.
+      Both farms supply electricity to the electrolyzer. We measure electricity
+      in megawatt-hours (MWh) and water, hydrogen and oxygen in tonnes (t).
+      The whole model covers one site and one period.
 
    .. container:: ep-code-block
 
@@ -32,10 +32,13 @@
 
       .. rubric:: How do the flows change?
 
-      The solar farm produces 0.75 units of electricity per unit of sunlight.
-      The wind farm produces 0.85 per unit of wind input. The electrolyzer
-      needs 1 ÷ 0.019 units of electricity for each unit of hydrogen. Negative
-      signs mark inputs. Oxygen leaves alongside hydrogen.
+      The farms draw on the electricity available from solar (``sun``) and
+      wind (``wind``) and supply it to the same ``power`` balance.
+
+      Using the `rounded mass balance for electrolysis <https://www.gov.uk/guidance/hydrogen-production-by-electrolysis-of-water-emerging-techniques#water-supply-and-use>`_,
+      **9 t of pure water yield 1 t of hydrogen and 8 t of oxygen**.
+      We assume the electrolyzer needs 1 ÷ 0.019 MWh of electricity per
+      tonne of hydrogen, about 52.63 MWh.
 
    .. container:: ep-code-block
 
@@ -46,7 +49,7 @@
          :start-after: # %% Setup Processes
          :end-before: # %% Connect Sites
 
-      The electrolyzer balance is written per unit of hydrogen.
+      Negative signs mark inputs. The electrolyzer balance is per tonne of hydrogen.
 
 .. container:: ep-lesson
 
@@ -75,11 +78,11 @@
 
    .. container:: ep-text
 
-      .. rubric:: Deliver two units of hydrogen.
+      .. rubric:: Deliver two tonnes of hydrogen.
 
-      Set a minimum delivery of 2 units of hydrogen. The site can draw at most
-      22 units of water and 100 units each of sunlight and wind. The
-      electrolyzer can release the oxygen it produces.
+      Deliver at least 2 t of hydrogen using at most 22 t of pure water.
+      The solar farm can supply up to 75 MWh and the wind farm up to 85 MWh.
+      The oxygen can leave the site.
 
    .. container:: ep-code-block
 
@@ -90,7 +93,7 @@
          :start-after: # %% Set Targets
          :end-before: # %% Optimize!
 
-      All quantities and prices use the case study’s model units.
+      These limits apply to the whole period.
 
 .. container:: ep-lesson
 
@@ -98,24 +101,26 @@
 
       .. rubric:: Which farm runs first?
 
-      At 567 per unit of electricity, solar costs less than wind at 990.
-      The solar farm supplies its full 75 units. The wind farm covers the
-      remaining 30.263. Water adds 0.001 per unit consumed.
+      We use illustrative rates in currency units (CU). Solar costs
+      567 CU/MWh, wind costs 990 CU/MWh and water costs 0.001 CU/t.
+      The cheaper solar farm supplies its full 75 MWh. Wind covers the rest.
 
       .. container:: ep-result
 
          Minimum cost
-            **72,485.54**
+            **72,485.54 CU**
          Solar generation
-            75.000
+            75 MWh
          Wind generation
-            30.263
+            30.263 MWh
          Water used
-            18.453
+            18 t
          Hydrogen delivered
-            2.000
+            2 t
+         Oxygen released
+            16 t
 
-         Quantities and cost are in model units.
+         18 t of water = 2 t of hydrogen + 16 t of oxygen.
 
    .. container:: ep-code-block
 
@@ -125,7 +130,7 @@
          :language: python
          :start-after: # %% Optimize!
 
-      Solved with Energia 2.3.0 and HiGHS. All quantities and prices use model units.
+      Solved with Energia 2.3.0 and HiGHS.
 
 .. toctree::
    :maxdepth: 6

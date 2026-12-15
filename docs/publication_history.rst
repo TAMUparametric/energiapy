@@ -111,3 +111,44 @@ Photovoltaic recycling and reverse logistics
    :list: enumerated
    :start: continue
    :filter: key == "iakovou2024next"
+
+Planning energy transitions
+---------------------------
+
+.. bibliography::
+   :list: enumerated
+   :start: continue
+   :filter: key == "kakodkar2024towards"
+
+.. bibliography::
+   :list: enumerated
+   :start: continue
+   :filter: key == "montano2026bolivia"
+
+.. bibliography::
+   :list: enumerated
+   :start: continue
+   :filter: key == "shah2026multiparametric"
+
+Foundations and methods
+-----------------------
+
+These papers provide background on the mathematics of energy systems
+planning. Allen and colleagues show how to choose infrastructure capacity
+and schedule operations together. Kakodkar and colleagues review methods
+for modeling energy transitions across spatial and temporal scales.
+
+.. bibliography::
+   :list: enumerated
+   :start: continue
+   :filter: key == "allen2021optimization"
+
+.. bibliography::
+   :list: enumerated
+   :start: continue
+   :filter: key == "allen2023multi"
+
+.. bibliography::
+   :list: enumerated
+   :start: continue
+   :filter: key == "kakodkar2022review"

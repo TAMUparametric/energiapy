@@ -1,16 +1,50 @@
 /* Book Theme chooses data-theme for both system and manual appearance. */
 :root {
-  --ep-ink: #24272b;
-  --ep-paper: #fff;
-  --ep-rule: #dce0e2;
+  --ep-ink: #393c3f;
+  --ep-body: #575e60;
+  --ep-muted: #666b6b;
+  --ep-paper: #faf8f3;
+  --ep-soft: #f2efe8;
+  --ep-rule: #dcdad3;
   --ep-blue: #416c88;
+  --ep-code: #354e61;
 }
+
+/* Use the same paper and text hierarchy in Book Theme and Energia's articles. */
+html:not([data-theme="dark"]) {
+  --pst-color-background: var(--ep-paper);
+  --pst-color-on-background: var(--ep-paper);
+  --pst-color-surface: var(--ep-soft);
+  --pst-color-text-base: var(--ep-body);
+  --pst-color-text-muted: var(--ep-muted);
+  --pst-color-heading: var(--ep-ink);
+  --pst-color-muted: var(--ep-ink);
+  --pst-color-primary: var(--ep-blue);
+  --pst-color-link-hover: var(--ep-code);
+  --pst-color-inline-code: var(--ep-code);
+  --text-color: var(--ep-body);
+  --heading-color: var(--ep-ink);
+  --title-color: var(--ep-ink);
+  --accent-color: var(--ep-blue);
+  --code-bg: var(--ep-soft);
+}
+
+/* Pygments sets its own background and near-black names and punctuation. */
+html[data-theme="light"] .bd-content .highlight {
+  background: var(--ep-soft);
+  color: var(--ep-code);
+}
+html[data-theme="light"] .bd-content .highlight :is(.n, .nn, .nx, .p, .pm) { color: inherit; }
 
 html[data-theme="dark"] {
   --ep-ink: #eeeae4;
+  --ep-muted: #b9bfc3;
+  --ep-body: var(--ep-muted);
   --ep-paper: #191d21;
+  --ep-soft: #22282d;
   --ep-rule: #41484e;
   --ep-blue: #91b8d1;
+  --ep-code: #b7cfe0;
 }
 
 .ep-wrap {

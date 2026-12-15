@@ -40,7 +40,7 @@ Import it as `energia`. The [installation guide](https://energiapy.readthedocs.i
 
 ## Start Small
 
-Say, you want to make H<sub>2</sub>ydrogen from the Sun and Wind. Solar and wind farms supply electricity to an electrolyzer. Water is the feedstock, and hydrogen and oxygen are its products. Set the hydrogen requirement and water allowance, then find the least-cost dispatch.
+Say, how would you make H<sub>2</sub>ydrogen from the Sun and Wind? Solar and wind farms supply electricity to an electrolyzer. Water is the feedstock, and hydrogen and oxygen are its products. Set the hydrogen requirement and water allowance, then find the least-cost dispatch.
 
 [Explore the renewable hydrogen model](https://energiapy.readthedocs.io/en/latest/examples/case_studies/parametric_hydrogen.html).
 

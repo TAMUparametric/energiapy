@@ -21,8 +21,8 @@ document.getElementById("pst-primary-sidebar").classList.add("pst-sidebar-hidden
     "Sunlight and wind supply electricity. The electrolyzer consumes electricity and water to produce hydrogen and oxygen.",
     "The solar farm, wind farm and electrolyzer are the three processes.",
     "All three processes share one site and one electricity balance.",
-    "The minimum hydrogen delivery is two units.",
-    "Solar supplies 75 and wind supplies 30.263 units of power to produce two units of hydrogen.",
+    "The minimum hydrogen delivery is two tonnes.",
+    "Solar supplies 75 MWh and wind supplies 30.263 MWh. The electrolyzer uses 18 tonnes of water to produce two tonnes of hydrogen and 16 tonnes of oxygen.",
   ];
 
   // Size labels and process boxes independently of the length of the paths.
@@ -30,7 +30,7 @@ document.getElementById("pst-primary-sidebar").classList.add("pst-sidebar-hidden
   function drawNetwork() {
     const w = Math.round(network.getBoundingClientRect().width);
     if (!w) return;
-    const narrow = w < 650;
+    const narrow = w < 700;
     const h = narrow ? 354 : 253;
     network.setAttribute("viewBox", `0 0 ${w} ${h}`);
     network.setAttribute("height", h);
@@ -62,7 +62,7 @@ document.getElementById("pst-primary-sidebar").classList.add("pst-sidebar-hidden
     }
     function output(x, y) {
       label(x, y, "Hydrogen", "ep-resource-label ep-product");
-      label(x, y, "Hydrogen ≥ 2", "ep-resource-label ep-target");
+      label(x, y, "Hydrogen ≥ 2 t", "ep-resource-label ep-target");
     }
     shape("rect", { class: "ep-site", x: 2, y: 19, width: w - 4, height: h - 24 });
     label(w - 5, 13, "One shared site", "ep-site-label", "end");
@@ -78,22 +78,22 @@ document.getElementById("pst-primary-sidebar").classList.add("pst-sidebar-hidden
       line(`M${wind} 46V72`, "wind");
       process(solar - 57, 76, 114, 50, "Solar farm", "solar");
       process(wind - 57, 76, 114, 50, "Wind farm", "wind");
-      line(`M${solar} 126V164H${wind}V126`, "join");
-      label(solar + 22, 151, "75", "solved");
-      label(wind - 32, 151, "30.263", "solved");
+      line(`M${solar - 10} 126V164H${wind + 10}V126`, "join");
+      label(solar, 151, "75 MWh", "solved", "start");
+      label(wind, 151, "30.263 MWh", "solved", "end");
       line(`M${center} 164V213`);
       label(center + 10, 184, "Electricity", "ep-resource-label", "start");
-      label(center + 45, 202, "105.263", "solved");
+      label(center + 10, 204, "105.263 MWh", "solved", "start");
       process(center - 62, 216, 124, 52, "Electrolyzer", "hydrogen");
       line(`M12 242H${center - 65}`, "water");
       label(side, 231, "Water");
-      label(side, 264, "18.453", "solved");
+      label(side, 264, "18 t", "solved");
       line(`M${center + 62} 242H${w - 12}`);
       label(w - side, 231, "Oxygen");
-      label(w - side, 264, "80.337", "solved");
+      label(w - side, 264, "16 t", "solved");
       line(`M${center} 268V301`, "goal");
       output(center, 322);
-      label(center, 340, "2", "solved");
+      label(center, 340, "2 t", "solved");
     } else {
       const farmX = Math.max(102, w * 0.153);
       const farmWidth = w < 800 ? 124 : 139;
@@ -111,21 +111,21 @@ document.getElementById("pst-primary-sidebar").classList.add("pst-sidebar-hidden
       process(farmX, 38, farmWidth, 58, "Solar farm", "solar");
       process(farmX, 154, farmWidth, 58, "Wind farm", "wind");
       line(`M${farmX + farmWidth} 67H${junction}V183H${farmX + farmWidth}`, "join");
-      label(farmX + farmWidth / 2, 119, "75", "solved");
-      label(farmX + farmWidth / 2, 235, "30.263", "solved");
+      label(farmX + farmWidth / 2, 119, "75 MWh", "solved");
+      label(farmX + farmWidth / 2, 235, "30.263 MWh", "solved");
       line(`M${junction} 125H${plantX - 4}`);
       label(power, 111, "Electricity");
-      label(power, 149, "105.263", "solved");
+      label(power, 149, "105.263 MWh", "solved");
       process(plantX, 94, plantWidth, 62, "Electrolyzer", "hydrogen");
       line(`M${center} 204V160`, "water");
       label(center, 225, "Water");
-      label(center, 244, "18.453", "solved");
+      label(center, 244, "18 t", "solved");
       line(`M${center} 94V61`);
       label(center, 51, "Oxygen");
-      label(center, 31, "80.337", "solved");
+      label(center, 31, "16 t", "solved");
       line(`M${plantX + plantWidth} 125H${end}`, "goal");
       output(product, 111);
-      label(product, 149, "2", "solved");
+      label(product, 149, "2 t", "solved");
     }
     flows.replaceChildren(draw);
   }
