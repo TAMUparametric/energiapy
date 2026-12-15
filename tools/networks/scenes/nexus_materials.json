@@ -1,0 +1,334 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "commit": "43cae0ce18a395a4421c0ef3096945063e7b6342",
+    "notebook": "docs/examples/case_studies/materials_mobility_nexus.ipynb",
+    "data": "docs/examples/case_studies/data/nexus.json",
+    "cell": "3cedf143",
+    "object": "build",
+    "site": "One site with shared hourly resource balances.",
+    "time": "8,760 consecutive hours in one year."
+  },
+  "variant": "materials",
+  "related_variant": "without_materials keeps the same operating connections and replaces construction requirements with Dummy accounting. The braces shown here apply to materials.",
+  "scope": "Complete operating superstructure with all available modes. Braces identify materials for construction capacity, chosen independently of operating mode. Costs and impact accounting are omitted.",
+  "layout": "nexus-v1",
+  "title": "Electricity and materials for electric vehicle production",
+  "caption": "How can electricity and carbon supply the materials for electric vehicles? Two HDPE routes feed three forming processes and charging station provision. Repeated labels identify one balance for each resource. Braces show construction inputs.",
+  "alt": "Solar, wind and stationary storage supply electricity. Capture uses vent carbon dioxide. Two ethylene routes supply the alternative to conventional HDPE production. Compression molding, extrusion, injection molding and charging station provision feed electric vehicle assembly.",
+  "resources": {
+    "C4 fraction": {"code": "resources[\"C4 fraction\"]", "family": "carbon", "period": "m.hour"},
+    "CO2": {"code": "resources[\"CO2\"]", "family": "carbon", "period": "m.hour"},
+    "CO2_Stack": {"code": "resources[\"CO2_Stack\"]", "family": "carbon", "period": "m.hour"},
+    "CO2_Vent": {"code": "resources[\"CO2_Vent\"]", "family": "carbon", "period": "m.hour"},
+    "Cooling water": {"code": "resources[\"Cooling water\"]", "family": "water", "period": "m.hour"},
+    "EV": {"code": "resources[\"EV\"]", "family": "goods", "period": "m.hour"},
+    "Electric charging station": {"code": "resources[\"Electric charging station\"]", "family": "goods", "period": "m.hour"},
+    "Ethylene": {"code": "resources[\"Ethylene\"]", "family": "carbon", "period": "m.hour"},
+    "H2O": {"code": "resources[\"H2O\"]", "family": "water", "period": "m.hour"},
+    "HDPE_CM": {"code": "resources[\"HDPE_CM\"]", "family": "goods", "period": "m.hour"},
+    "HDPE_E": {"code": "resources[\"HDPE_E\"]", "family": "goods", "period": "m.hour"},
+    "HDPE_IM": {"code": "resources[\"HDPE_IM\"]", "family": "goods", "period": "m.hour"},
+    "High density polyethylene": {"code": "resources[\"High density polyethylene\"]", "family": "carbon", "period": "m.hour"},
+    "Hydrogen": {"code": "resources[\"Hydrogen\"]", "family": "hydrogen", "period": "m.hour"},
+    "LPG": {"code": "resources[\"LPG\"]", "family": "carbon", "period": "m.hour"},
+    "Natural Gas": {"code": "resources[\"Natural Gas\"]", "family": "carbon", "period": "m.hour"},
+    "Oil": {"code": "resources[\"Oil\"]", "family": "carbon", "period": "m.hour"},
+    "Oxygen": {"code": "resources[\"Oxygen\"]", "family": "feed", "period": "m.hour"},
+    "Power": {"code": "resources[\"Power\"]", "family": "electricity", "period": "m.hour"},
+    "Propylene": {"code": "resources[\"Propylene\"]", "family": "carbon", "period": "m.hour"},
+    "Solar": {"code": "resources[\"Solar\"]", "family": "feed", "period": "m.hour"},
+    "Steam": {"code": "resources[\"Steam\"]", "family": "feed", "period": "m.hour"},
+    "Wind": {"code": "resources[\"Wind\"]", "family": "feed", "period": "m.hour"}
+  },
+  "states": {
+    "LiIPower": {"state": "m.program.inventory", "family": "electricity", "period": "m.hour", "limit": "spec[\"resources\"][\"LiIPower\"][\"store_max\"]"}
+  },
+  "operations": {
+    "pv": {"group": "PV", "modes": ["Mo", "Po"]},
+    "wind_farm": {"group": "WF", "modes": ["WF_L", "WF_O"]},
+    "stationary": {
+      "charge": {"group": "LiI", "modes": ["Brine", "Rock"]},
+      "stored": {"state": "m.program.inventory"},
+      "discharge": {"group": "LiI_d", "modes": ["A"]}
+    },
+    "ccus": {"group": "CCUS", "modes": ["B"]},
+    "rmto": {"group": "RMTO", "modes": ["RMTO"]},
+    "rocm": {"group": "ROCM", "modes": ["ROCM"]},
+    "conventional": {"group": "HDPE BAU", "modes": ["HDPE BAU"]},
+    "co2_polymer": {"group": "HDPE CO2", "modes": ["HDPE CO2"]},
+    "compression": {"group": "Compression molding", "modes": ["HDPE CM"]},
+    "extrusion": {"group": "Extrusion", "modes": ["HDPE E"]},
+    "injection": {"group": "Injection molding", "modes": ["HDPE IM"]},
+    "station": {"group": "Electric Charging station", "modes": ["I"]},
+    "ev": {"group": "EV_prod", "modes": ["F"]}
+  },
+  "construction": {
+    "pv": {"group": "PV", "modes": ["Mo", "Po"], "materials": ["glass", "steel", "concrete", "aluminium", "silicon", "copper"]},
+    "wind_farm": {"group": "WF", "modes": ["WF_L", "WF_O"], "materials": ["steel", "cast iron", "concrete", "epoxy resin", "glass fiber"]},
+    "charge": {"group": "LiI", "modes": ["Brine", "Rock"], "materials": ["LiB", "LiR", "copper", "steel"]}
+  },
+  "inventory": {
+    "state": "m.program.inventory",
+    "initial": 0,
+    "transitions": ["deposit", "withdraw"],
+    "period": "m.hour",
+    "terminal": "free",
+    "return_per_discharge": 0.8
+  },
+  "demand": {"resource": "EV", "annual": 1300000, "bound": "release >= annual_demand / HOURS"},
+  "edges": {
+    "sun": {"from": "site.sun", "to": "sun.in", "resource": "Solar", "links": [["consume", "Solar"], ["expend", "PV"]]},
+    "wind": {"from": "site.wind", "to": "wind.in", "resource": "Wind", "links": [["consume", "Wind"], ["expend", "WF"]]},
+    "pv_power": {"from": "pv.out", "to": "power.pv", "resource": "Power", "links": [["produce", "PV"]]},
+    "wind_farm_power": {"from": "wind_farm.out", "to": "power.wind_farm", "resource": "Power", "links": [["produce", "WF"]]},
+    "charge": {"from": "power.charge", "to": "charge.in", "resource": "Power", "links": [["expend", "LiI"]]},
+    "deposit": {"from": "charge.out", "to": "stored.in", "resource": "LiIPower", "links": [["increase", "LiI"]]},
+    "withdraw": {"from": "stored.out", "to": "discharge.in", "resource": "LiIPower", "links": [["decrease", "LiI_d"]]},
+    "return": {"from": "discharge.out", "to": "power.pv", "resource": "Power", "links": [["produce", "LiI_d"]]},
+    "capture_power": {"from": "Power.capture_power", "to": "capture_power.in", "resource": "Power", "links": [["expend", "CCUS"]]},
+    "capture_water": {"from": "site.capture_water", "to": "capture_water.in", "resource": "H2O", "links": [["consume", "H2O"], ["expend", "CCUS"]]},
+    "capture_vent": {"from": "vent.pool", "to": "ccus.vent", "resource": "CO2_Vent", "links": [["expend", "CCUS"]]},
+    "vent_release": {"from": "vent.pool", "to": "site.vent", "resource": "CO2_Vent", "links": [["release", "CO2_Vent"]]},
+    "stack": {"from": "ccus.stack", "to": "site.stack", "resource": "CO2_Stack", "links": [["produce", "CCUS"], ["release", "CO2_Stack"]]},
+    "captured": {"from": "ccus.co2", "to": "captured.pool", "resource": "CO2", "links": [["produce", "CCUS"]]},
+    "rmto_captured": {"from": "captured.pool", "to": "rmto.co2", "resource": "CO2", "links": [["expend", "RMTO"]]},
+    "rmto_electricity": {"from": "Power.rmto_electricity", "to": "rmto_electricity.in", "resource": "Power", "links": [["expend", "RMTO"]]},
+    "rmto_steam": {"from": "site.rmto_steam", "to": "rmto_steam.in", "resource": "Steam", "links": [["consume", "Steam"], ["expend", "RMTO"]]},
+    "rmto_coolant": {
+      "from": "site.rmto_coolant",
+      "to": "rmto_coolant.in",
+      "resource": "Cooling water",
+      "links": [["consume", "Cooling water"], ["expend", "RMTO"]]
+    },
+    "rmto_oxygen": {"from": "site.rmto_oxygen", "to": "rmto_oxygen.in", "resource": "Oxygen", "links": [["consume", "Oxygen"], ["expend", "RMTO"]]},
+    "rmto_hydrogen": {"from": "site.rmto_hydrogen", "to": "rmto_hydrogen.in", "resource": "Hydrogen", "links": [["consume", "Hydrogen"], ["expend", "RMTO"]]},
+    "rmto_vent": {"from": "rmto_vent.out", "to": "CO2_Vent.rmto_vent", "resource": "CO2_Vent", "links": [["produce", "RMTO"]]},
+    "rocm_captured": {"from": "captured.pool", "to": "rocm.co2", "resource": "CO2", "links": [["expend", "ROCM"]]},
+    "rocm_electricity": {"from": "Power.rocm_electricity", "to": "rocm_electricity.in", "resource": "Power", "links": [["expend", "ROCM"]]},
+    "rocm_steam": {"from": "site.rocm_steam", "to": "rocm_steam.in", "resource": "Steam", "links": [["consume", "Steam"], ["expend", "ROCM"]]},
+    "rocm_coolant": {
+      "from": "site.rocm_coolant",
+      "to": "rocm_coolant.in",
+      "resource": "Cooling water",
+      "links": [["consume", "Cooling water"], ["expend", "ROCM"]]
+    },
+    "rocm_oxygen": {"from": "site.rocm_oxygen", "to": "rocm_oxygen.in", "resource": "Oxygen", "links": [["consume", "Oxygen"], ["expend", "ROCM"]]},
+    "rocm_hydrogen": {"from": "site.rocm_hydrogen", "to": "rocm_hydrogen.in", "resource": "Hydrogen", "links": [["consume", "Hydrogen"], ["expend", "ROCM"]]},
+    "rocm_vent": {"from": "rocm_vent.out", "to": "CO2_Vent.rocm_vent", "resource": "CO2_Vent", "links": [["produce", "ROCM"]]},
+    "rmto_ethylene": {"from": "rmto.ethylene", "to": "ethylene.pool", "resource": "Ethylene", "links": [["produce", "RMTO"]]},
+    "rocm_ethylene": {"from": "rocm.ethylene", "to": "ethylene.pool", "resource": "Ethylene", "links": [["produce", "ROCM"]]},
+    "propylene": {"from": "propylene.out", "to": "site.propylene", "resource": "Propylene", "links": [["produce", "RMTO"], ["release", "Propylene"]]},
+    "fraction": {"from": "fraction.out", "to": "site.fraction", "resource": "C4 fraction", "links": [["produce", "RMTO"], ["release", "C4 fraction"]]},
+    "lpg": {"from": "lpg.out", "to": "site.lpg", "resource": "LPG", "links": [["produce", "RMTO"], ["release", "LPG"]]},
+    "natural_gas": {"from": "site.natural_gas", "to": "natural_gas.in", "resource": "Natural Gas", "links": [["consume", "Natural Gas"], ["expend", "HDPE BAU"]]},
+    "oil": {"from": "site.oil", "to": "oil.in", "resource": "Oil", "links": [["consume", "Oil"], ["expend", "HDPE BAU"]]},
+    "conventional_power": {"from": "Power.conventional_power", "to": "conventional_power.in", "resource": "Power", "links": [["expend", "HDPE BAU"]]},
+    "conventional_vent": {"from": "conventional_vent.out", "to": "CO2_Vent.conventional_vent", "resource": "CO2_Vent", "links": [["produce", "HDPE BAU"]]},
+    "conventional_polymer": {"from": "conventional.out", "to": "hdpe.conventional", "resource": "High density polyethylene", "links": [["produce", "HDPE BAU"]]},
+    "ethylene": {"from": "Ethylene.ethylene", "to": "ethylene.in", "resource": "Ethylene", "links": [["expend", "HDPE CO2"]]},
+    "polymer_water": {"from": "site.polymer_water", "to": "polymer_water.in", "resource": "H2O", "links": [["consume", "H2O"], ["expend", "HDPE CO2"]]},
+    "polymer_power": {"from": "Power.polymer_power", "to": "polymer_power.in", "resource": "Power", "links": [["expend", "HDPE CO2"]]},
+    "polymer_vent": {"from": "polymer_vent.out", "to": "CO2_Vent.polymer_vent", "resource": "CO2_Vent", "links": [["produce", "HDPE CO2"]]},
+    "co2_polymer": {"from": "co2_polymer.out", "to": "hdpe.co2", "resource": "High density polyethylene", "links": [["produce", "HDPE CO2"]]},
+    "compression_power": {"from": "Power.compression_power", "to": "compression_power.in", "resource": "Power", "links": [["expend", "Compression molding"]]},
+    "compression_vent": {"from": "compression_vent.out", "to": "CO2_Vent.compression_vent", "resource": "CO2_Vent", "links": [["produce", "Compression molding"]]},
+    "compression_polymer": {"from": "hdpe.compression", "to": "compression.in", "resource": "High density polyethylene", "links": [["expend", "Compression molding"]]},
+    "compression_product": {"from": "compression_product.out", "to": "HDPE_CM.compression_product", "resource": "HDPE_CM", "links": [["produce", "Compression molding"]]},
+    "extrusion_power": {"from": "Power.extrusion_power", "to": "extrusion_power.in", "resource": "Power", "links": [["expend", "Extrusion"]]},
+    "extrusion_vent": {"from": "extrusion_vent.out", "to": "CO2_Vent.extrusion_vent", "resource": "CO2_Vent", "links": [["produce", "Extrusion"]]},
+    "extrusion_polymer": {"from": "hdpe.extrusion", "to": "extrusion.in", "resource": "High density polyethylene", "links": [["expend", "Extrusion"]]},
+    "extrusion_product": {"from": "extrusion_product.out", "to": "HDPE_E.extrusion_product", "resource": "HDPE_E", "links": [["produce", "Extrusion"]]},
+    "injection_power": {"from": "Power.injection_power", "to": "injection_power.in", "resource": "Power", "links": [["expend", "Injection molding"]]},
+    "injection_vent": {"from": "injection_vent.out", "to": "CO2_Vent.injection_vent", "resource": "CO2_Vent", "links": [["produce", "Injection molding"]]},
+    "injection_polymer": {"from": "hdpe.injection", "to": "injection.in", "resource": "High density polyethylene", "links": [["expend", "Injection molding"]]},
+    "injection_product": {"from": "injection_product.out", "to": "HDPE_IM.injection_product", "resource": "HDPE_IM", "links": [["produce", "Injection molding"]]},
+    "station_polymer": {"from": "hdpe.station", "to": "station.in", "resource": "High density polyethylene", "links": [["expend", "Electric Charging station"]]},
+    "station_product": {
+      "from": "station_product.out",
+      "to": "Electric charging station.station_product",
+      "resource": "Electric charging station",
+      "links": [["produce", "Electric Charging station"]]
+    },
+    "ev_cm": {"from": "HDPE_CM.ev_cm", "to": "ev_cm.in", "resource": "HDPE_CM", "links": [["expend", "EV_prod"]]},
+    "ev_ex": {"from": "HDPE_E.ev_ex", "to": "ev_ex.in", "resource": "HDPE_E", "links": [["expend", "EV_prod"]]},
+    "ev_im": {"from": "HDPE_IM.ev_im", "to": "ev_im.in", "resource": "HDPE_IM", "links": [["expend", "EV_prod"]]},
+    "ev_station": {
+      "from": "Electric charging station.ev_station",
+      "to": "ev_station.in",
+      "resource": "Electric charging station",
+      "links": [["expend", "EV_prod"]]
+    },
+    "ev_delivery": {"from": "ev_delivery.out", "to": "site.ev_delivery", "resource": "EV", "links": [["produce", "EV_prod"], ["release", "EV"]]}
+  },
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "layers": ["operations", "resources", "boundaries", "labels", "key", "construction"],
+    "nodes": [
+      "pv", "wind_farm", "stationary", "ccus", "rmto",
+      "rocm", "conventional", "co2_polymer", "compression", "extrusion",
+      "injection", "station", "ev"
+    ],
+    "edges": [
+      "sun", "wind", "pv_power", "wind_farm_power", "charge",
+      "deposit", "withdraw", "return", "capture_power", "capture_water",
+      "capture_vent", "vent_release", "stack", "captured", "rmto_captured",
+      "rmto_electricity", "rmto_steam", "rmto_coolant", "rmto_oxygen", "rmto_hydrogen",
+      "rmto_vent", "rocm_captured", "rocm_electricity", "rocm_steam", "rocm_coolant",
+      "rocm_oxygen", "rocm_hydrogen", "rocm_vent", "rmto_ethylene", "rocm_ethylene",
+      "propylene", "fraction", "lpg", "natural_gas", "oil",
+      "conventional_power", "conventional_vent", "conventional_polymer", "ethylene", "polymer_water",
+      "polymer_power", "polymer_vent", "co2_polymer", "compression_power", "compression_vent",
+      "compression_polymer", "compression_product", "extrusion_power", "extrusion_vent", "extrusion_polymer",
+      "extrusion_product", "injection_power", "injection_vent", "injection_polymer", "injection_product",
+      "station_polymer", "station_product", "ev_cm", "ev_ex", "ev_im",
+      "ev_station", "ev_delivery"
+    ],
+    "boundary": [
+      "site.sun", "site.wind", "site.capture_water", "site.vent", "site.stack",
+      "site.rmto_steam", "site.rmto_coolant", "site.rmto_oxygen", "site.rmto_hydrogen", "site.rocm_steam",
+      "site.rocm_coolant", "site.rocm_oxygen", "site.rocm_hydrogen", "site.propylene", "site.fraction",
+      "site.lpg", "site.natural_gas", "site.oil", "site.polymer_water", "site.ev_delivery"
+    ],
+    "rails": ["Power", "High density polyethylene"],
+    "junctions": [
+      "power.pv", "power.charge", "vent.pool", "captured.pool", "ethylene.pool",
+      "hdpe.co2", "hdpe.conventional", "hdpe.extrusion", "hdpe.injection"
+    ],
+    "braces": ["pv", "wind_farm", "charge"],
+    "annotations": [
+      "power_heading", "sun_input", "wind_input", "power_pool", "yield",
+      "solar_build", "wind_build", "charge_build", "inventory_state", "construction",
+      "capture_heading", "capture_power_input", "capture_water_input", "vent_pool", "vent_release",
+      "stack", "captured_pool", "rmto_electricity_input", "rmto_steam_input", "rmto_coolant_input",
+      "rmto_oxygen_input", "rmto_hydrogen_input", "rmto_vent_output", "rocm_electricity_input", "rocm_steam_input",
+      "rocm_coolant_input", "rocm_oxygen_input", "rocm_hydrogen_input", "rocm_vent_output", "ethylene_pool",
+      "propylene_output", "fraction_output", "lpg_output", "capture_e", "capture_v",
+      "ethylene_destination", "parts_heading", "natural_gas_input", "oil_input", "conventional_power_input",
+      "conventional_vent_output", "ethylene_input", "polymer_water_input", "polymer_power_input", "polymer_vent_output",
+      "ethylene_source", "polymer_pool", "compression_power_input", "compression_vent_output", "compression_product_output",
+      "extrusion_power_input", "extrusion_vent_output", "extrusion_product_output", "injection_power_input", "injection_vent_output",
+      "injection_product_output", "station_product_output", "assembly_heading", "ev_cm_input", "ev_ex_input",
+      "ev_im_input", "ev_station_input", "ev_delivery_output", "hourly_demand", "demand_amount",
+      "vehicle_parts", "product_names", "vehicle_scope"
+    ],
+    "keys": [
+      "power_generation", "power_storage", "power_electricity", "power_renewables", "capture_capture",
+      "capture_materials", "capture_carbon", "capture_water", "capture_hydrogen", "capture_inputs",
+      "parts_process", "parts_electricity", "parts_vent", "parts_carbon", "parts_water",
+      "parts_product", "assembly_assembly", "assembly_products"
+    ]
+  },
+  "details": [
+    {
+      "title": "Electricity and stationary storage",
+      "caption": "Solar and wind generation share the electricity balance E with the stationary battery. Braces identify construction materials. Charging and discharging have separate capacities.",
+      "alt": "Solar PV and wind supply E. Charging adds to inventory. Discharge returns 0.8 units of electricity per activity. Separate braces identify materials for PV, wind and charging capacity.",
+      "view": {
+        "name": "power",
+        "frame": "power",
+        "layers": ["operations", "resources", "boundaries", "labels", "key", "construction"],
+        "nodes": ["pv", "wind_farm", "stationary"],
+        "edges": ["sun", "wind", "pv_power", "wind_farm_power", "charge", "deposit", "withdraw", "return"],
+        "boundary": ["site.sun", "site.wind"],
+        "rails": ["Power"],
+        "junctions": ["power.pv", "power.charge"],
+        "braces": ["pv", "wind_farm", "charge"],
+        "annotations": [
+          "power_heading", "sun_input", "wind_input", "power_pool", "yield",
+          "solar_build", "wind_build", "charge_build", "inventory_state", "construction"
+        ],
+        "keys": ["power_generation", "power_storage", "power_electricity", "power_renewables"]
+      }
+    },
+    {
+      "title": "Capture and ethylene production",
+      "caption": "Vent carbon dioxide can leave the system or return to capture. RMTO and ROCM both use captured carbon dioxide to supply the ethylene pool for HDPE production in C.",
+      "alt": "Capture takes electricity, water and vent carbon dioxide. It emits stack carbon dioxide and supplies both ethylene processes. RMTO also releases propylene, C4 fraction and LPG. Both routes contribute to the shared vent pool.",
+      "view": {
+        "name": "capture",
+        "frame": "capture",
+        "layers": ["operations", "resources", "boundaries", "labels", "key"],
+        "nodes": ["ccus", "rmto", "rocm"],
+        "edges": [
+          "capture_power", "capture_water", "capture_vent", "vent_release", "stack",
+          "captured", "rmto_captured", "rmto_electricity", "rmto_steam", "rmto_coolant",
+          "rmto_oxygen", "rmto_hydrogen", "rmto_vent", "rocm_captured", "rocm_electricity",
+          "rocm_steam", "rocm_coolant", "rocm_oxygen", "rocm_hydrogen", "rocm_vent",
+          "rmto_ethylene", "rocm_ethylene", "propylene", "fraction", "lpg"
+        ],
+        "boundary": [
+          "site.capture_water", "site.vent", "site.stack", "site.rmto_steam", "site.rmto_coolant",
+          "site.rmto_oxygen", "site.rmto_hydrogen", "site.rocm_steam", "site.rocm_coolant", "site.rocm_oxygen",
+          "site.rocm_hydrogen", "site.propylene", "site.fraction", "site.lpg"
+        ],
+        "rails": [],
+        "junctions": ["vent.pool", "captured.pool", "ethylene.pool"],
+        "braces": [],
+        "annotations": [
+          "capture_heading", "capture_power_input", "capture_water_input", "vent_pool", "vent_release",
+          "stack", "captured_pool", "rmto_electricity_input", "rmto_steam_input", "rmto_coolant_input",
+          "rmto_oxygen_input", "rmto_hydrogen_input", "rmto_vent_output", "rocm_electricity_input", "rocm_steam_input",
+          "rocm_coolant_input", "rocm_oxygen_input", "rocm_hydrogen_input", "rocm_vent_output", "ethylene_pool",
+          "propylene_output", "fraction_output", "lpg_output", "capture_e", "capture_v",
+          "ethylene_destination"
+        ],
+        "keys": ["capture_capture", "capture_materials", "capture_carbon", "capture_water", "capture_hydrogen", "capture_inputs"]
+      }
+    },
+    {
+      "title": "Polyethylene, parts and charging stations",
+      "caption": "Conventional and ethylene-based routes supply one high-density polyethylene (HDPE) pool. Three forming processes and station provision draw on this pool. Only the forming processes also take electricity.",
+      "alt": "The gas and oil route and the ethylene route supply a common HDPE balance. Compression molding, extrusion and injection molding use electricity and HDPE and release vent carbon dioxide. Charging stations use HDPE alone. All four products continue to D.",
+      "view": {
+        "name": "parts",
+        "frame": "parts",
+        "layers": ["operations", "resources", "boundaries", "labels", "key"],
+        "nodes": ["conventional", "co2_polymer", "compression", "extrusion", "injection", "station"],
+        "edges": [
+          "natural_gas", "oil", "conventional_power", "conventional_vent", "conventional_polymer",
+          "ethylene", "polymer_water", "polymer_power", "polymer_vent", "co2_polymer",
+          "compression_power", "compression_vent", "compression_polymer", "compression_product", "extrusion_power",
+          "extrusion_vent", "extrusion_polymer", "extrusion_product", "injection_power", "injection_vent",
+          "injection_polymer", "injection_product", "station_polymer", "station_product"
+        ],
+        "boundary": ["site.natural_gas", "site.oil", "site.polymer_water"],
+        "rails": ["High density polyethylene"],
+        "junctions": ["hdpe.co2", "hdpe.conventional", "hdpe.extrusion", "hdpe.injection"],
+        "braces": [],
+        "annotations": [
+          "parts_heading", "natural_gas_input", "oil_input", "conventional_power_input", "conventional_vent_output",
+          "ethylene_input", "polymer_water_input", "polymer_power_input", "polymer_vent_output", "ethylene_source",
+          "polymer_pool", "compression_power_input", "compression_vent_output", "compression_product_output", "extrusion_power_input",
+          "extrusion_vent_output", "extrusion_product_output", "injection_power_input", "injection_vent_output", "injection_product_output",
+          "station_product_output"
+        ],
+        "keys": ["parts_process", "parts_electricity", "parts_vent", "parts_carbon", "parts_water", "parts_product"]
+      }
+    },
+    {
+      "title": "Electric vehicle delivery",
+      "caption": "Each electric vehicle requires three formed products and charging station provision. Divide annual demand by 8,760 for the minimum delivery in every hour.",
+      "alt": "Compression-molded, extruded and injection-molded parts and charging stations from C enter vehicle production. Hourly EV releases must reach the annual target of 1,300,000 divided by 8,760.",
+      "view": {
+        "name": "assembly",
+        "frame": "assembly",
+        "layers": ["operations", "resources", "boundaries", "labels", "key"],
+        "nodes": ["ev"],
+        "edges": ["ev_cm", "ev_ex", "ev_im", "ev_station", "ev_delivery"],
+        "boundary": ["site.ev_delivery"],
+        "rails": [],
+        "junctions": [],
+        "braces": [],
+        "annotations": [
+          "assembly_heading", "ev_cm_input", "ev_ex_input", "ev_im_input", "ev_station_input",
+          "ev_delivery_output", "hourly_demand", "demand_amount", "vehicle_parts", "product_names",
+          "vehicle_scope"
+        ],
+        "keys": ["assembly_assembly", "assembly_products"]
+      }
+    }
+  ]
+}
