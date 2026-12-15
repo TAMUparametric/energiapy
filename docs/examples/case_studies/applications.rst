@@ -1,4 +1,6 @@
-Applications
+.. _applications:
+
+Built Models
 ============
 
 These notebooks use compact models to explore an engineering decision.

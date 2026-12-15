@@ -1,0 +1,49 @@
+Front page assets
+=================
+
+Result figures
+--------------
+
+Each PNG is an unmodified image/png output from docs/examples/case_studies
+in TAMUparametric/energiapy at 8d7c037669a24f25c5c6792f976d3fb278c57661.
+Cell and output positions are zero-based.
+
+storage_inventory.png — storage_chronology.ipynb, cell 37 (inventory-plot), output 0
+industrial_dispatch.png — industrial_energy_hub.ipynb, cell 36 (plot-supply), output 0
+regional_shipments.png — multilocation_hydrogen.ipynb, cell 51 (multilocation-hydrogen-plot), output 0
+hydrogen_regions.png — parametric_hydrogen.ipynb, cell 35 (boundaries), output 0
+mobility_frontier.png — materials_mobility_nexus.ipynb, cell 90 (478c6666), output 0
+
+Branding and type
+-----------------
+
+The GitHub and PyPI symbols are from Simple Icons (https://simpleicons.org/).
+The Latin Modern fonts and GUST license are in tools/networks/assets/fonts.
+The Energia logo variants are in docs/_static.
+
+The Gana and Vaelchi light and dark logos are from docs/_static in
+https://github.com/cacodcar/gana/tree/aa70be57b0594ec0b290dac8a95160873154e485
+https://github.com/cacodcar/vaelchi/tree/4ba6eeb7461ebc009ab236ba4b666f338b2afd68
+
+MIT License
+
+Gana — Copyright (c) 2025 Rahul Kakodkar
+Vaelchi — Copyright (c) 2023-2026 Rahul Kakodkar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

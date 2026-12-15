@@ -1,0 +1,32 @@
+{% extends "!layout.html" %}
+
+{% block docs_navbar %}
+  {{ super() }}
+  <header class="ep-header d-print-none">
+    <div class="ep-wrap ep-header-inner">
+      {% include "navbar-logo.html" %}
+      <nav class="ep-nav" aria-label="Documentation">
+        {% for doc, label, phrase in energia_navigation %}
+          <a href="{{ pathto(doc) }}"{% if pagename == doc %} aria-current="page"{% endif %}>{{ label | e }}</a>
+        {% endfor %}
+      </nav>
+      {% if pagename == root_doc %}
+        {# On inner pages these controls live in Book Theme's article toolbar. #}
+        <div class="ep-controls">
+          {% include "toggle-primary-sidebar.html" %}
+          {% include "search-button.html" %}
+          {% include "theme-switcher.html" %}
+        </div>
+      {% endif %}
+    </div>
+  </header>
+{% endblock %}
+
+{% block docs_main %}
+  {% if pagename == root_doc %}
+    <div class="sbt-scroll-pixel-helper"></div>
+    {% include "frontpage/home.html" %}
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}

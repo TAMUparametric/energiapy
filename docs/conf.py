@@ -7,8 +7,6 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from docutils import nodes
-
 sys.setrecursionlimit(10000)
 
 # -- Project information -----------------------------------------------------
@@ -210,6 +208,9 @@ suppress_warnings = [
 # -----# Bibtex configuration-------------------------------------------------------
 bibtex_bibfiles = ["refs.bib"]
 bibtex_default_style = "unsrt"
+# Keep generated references separate from legacy numeric publication anchors.
+bibtex_bibliography_id = "references-{bibliography_count}"
+bibtex_cite_id = "ref-{key}-{bibliography_count}"
 
 
 # Display the operators that form Energia's modeling language, including
@@ -233,17 +234,26 @@ def include_model_operator(app, what, name, obj, skip, options):
     return None
 
 
-def defer_badges(app, doctree, docname):
-    """Keep the README's live badges out of the home page load event."""
-    if docname == app.config.root_doc:
-        for image in doctree.findall(nodes.image):
-            if image["uri"].startswith("https://"):
-                image["loading"] = "lazy"
+def page_navigation(app, pagename, templatename, context, doctree):
+    """Use the document titles for both the site navigation and home links."""
+    destinations = (
+        ("tutorials/index", "Learn"),
+        ("examples/case_studies/applications", "start with an existing model"),
+        ("examples/case_studies/studies_from_papers", "read a case study"),
+        ("publication_history", "understand the math"),
+        ("api", "see what’s under the hood"),
+    )
+    context["energia_navigation"] = [
+        (doc, app.env.titles[doc].astext(), phrase) for doc, phrase in destinations
+    ]
+    if pagename == app.config.root_doc:
+        app.add_css_file("frontpage/home.css")
+        app.add_js_file("frontpage/home.js", loading_method="defer")
 
 
 def setup(app):
     app.connect("autodoc-skip-member", include_model_operator)
-    app.connect("doctree-resolved", defer_badges)
+    app.connect("html-page-context", page_navigation)
 
 
 # Import only local build configuration; package APIs come from the installation.
@@ -252,3 +262,4 @@ from family_docs import configure
 
 configure(globals(), Path(__file__).resolve().parent, incompatible=("vaelchi",))
 globals()["html_static_path"].append("../tools/networks/assets/fonts")
+globals()["html_css_files"].append("frontpage/header.css")

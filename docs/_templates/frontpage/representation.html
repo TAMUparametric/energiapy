@@ -1,0 +1,55 @@
+{% macro component(pattern, title, types, description, links) %}
+  <article class="ep-family">
+    <div class="ep-family-title">
+      <span aria-hidden="true" class="ep-pattern {{ pattern }}"></span>
+      <h3>{{ title }}</h3>
+    </div>
+    <p>{{ description }}</p>
+    <div class="ep-types">{{ types }}</div>
+    <div class="ep-evidence">
+      {% for doc, text in links %}
+        <a href="{{ pathto(cases ~ doc) }}">{{ text }}</a>
+      {% endfor %}
+    </div>
+  </article>
+{% endmacro %}
+
+<section aria-labelledby="ep-representation-title" class="ep-section" id="ep-representation" tabindex="-1">
+  <div class="ep-section-head">
+    <h2 id="ep-representation-title">Representing the world,<br>a component at a time.</h2>
+    <p>The flows that define our industrial systems, the materials that build them, and the energy that runs them.</p>
+  </div>
+  <div class="ep-spread" id="modeled-aspects">
+    {{ component("resources", "Resources", "Resource · Currency",
+        "Chemicals, fuels, utilities, currency and any other commodity.",
+        [("parametric_hydrogen", "See renewable hydrogen")]) }}
+    {{ component("processes", "Processes", "Process",
+        "Power generation, dense energy carrier (DEC) production, carbon capture and other transformations.",
+        [("industrial_energy_hub", "Power generation"), ("materials_mobility_nexus", "Fuels &amp; carbon capture")]) }}
+    {{ component("storage", "Storage &amp; Transport", "Storage · Transport",
+        "Charge, hold and discharge. Move hydrogen by rail or electricity by grid.",
+        [("storage_chronology", "Storage"), ("multilocation_hydrogen", "Transportation")]) }}
+    {{ component("space", "Space &amp; Time", "Location · Linkage · Periods",
+        "Connect sites and regions. Model phenomena occurring at different rates across hours, days, seasons and years.",
+        [("multiscale_network", "Multiscale networks"), ("capacity_expansion", "Capacity planning")]) }}
+    {{ component("materials", "Materials &amp; Land", "Material · Land",
+        "Silicon and lithium choices, construction requirements and land occupied.",
+        [("materials_and_emissions", "Material choices"), ("sustainable_design", "Land limits")]) }}
+    {{ component("impacts", "Costs &amp; Impacts", "Currency · Emission<br>Economic · Environ · Social",
+        "Spending, operating emissions, embodied carbon and employment indicators.",
+        [("sustainable_design", "Policy limits"), ("industrial_energy_hub", "Operating emissions")]) }}
+  </div>
+  <div class="ep-questions" id="objective-criteria">
+    <h3>Model systems to optimize them, compare objectives, and determine trade-offs.</h3>
+    <div class="ep-aspect-list">
+      <p><code>capacity</code>How large should the electrolyzer be? Would a larger unit capture enough surplus
+        renewable electricity to justify the investment?</p>
+      <p><code>operate</code>When sunlight falls, should the wind farm make up the shortfall, or can hydrogen
+        production wait until solar power returns?</p>
+      <p><code>inventory</code>How much hydrogen should remain in storage at sunset to cover overnight deliveries
+        and still meet the morning reserve?</p>
+      <p><code>consume · release</code>How much water must enter the site to meet a hydrogen order?
+        How much oxygen leaves as a coproduct, and how much electricity stays within the site?</p>
+    </div>
+  </div>
+</section>
