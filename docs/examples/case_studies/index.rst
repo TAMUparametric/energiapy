@@ -56,6 +56,8 @@ you want to answer.
         - Cases shipped, available supply, market orders and freight by route
       * - :doc:`Weighted representative periods <../temporal_clustering>`
         - Hourly profiles, grid purchases and the cost of using representative hours
+      * - :doc:`Weather to dispatch <../weather_to_dispatch>`
+        - Hourly availability, solar and wind generation, grid purchases and demand
       * - :doc:`coffee`
         - Daily cherry purchases and brewed coffee deliveries in tonnes
       * - :doc:`ivanov_network`
