@@ -50,8 +50,9 @@ code, pre { font-family: var(--mono-font); }
 .bd-header-article { position: static; z-index: 20; min-height: 0; height: auto; padding: 26px 64px 19px; background: none; }
 .scrolled .bd-header-article { box-shadow: none; }
 .bd-header-article .header-article-items { min-height: 24px; height: auto; align-items: start; gap: 20px; }
+.bd-header-article .header-article-item { min-height: 24px; }
 .header-article-items__start { min-width: 0; }
-.header-article-items__end { flex: none; gap: 20px; align-items: start; }
+.header-article-items__end { display: flex; flex: none; gap: 20px; align-items: start; }
 .ep-article-eyebrow, .ep-section-breadcrumb, .bd-breadcrumbs { margin: 0; color: var(--ep-muted); font-size: 14px; line-height: 1.5; }
 .ep-section-breadcrumb { display: flex; flex-wrap: wrap; gap: 9px; }
 .bd-breadcrumbs .breadcrumb-item { font-size: inherit; }

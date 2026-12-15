@@ -110,7 +110,7 @@ html[data-theme="light"] .bd-content .highlight :is(.n, .nn, .nx, .p, .pm) { col
 }
 
 .ep-controls { flex: none; gap: 12px; }
-.ep-controls .btn { color: var(--ep-muted); }
+.ep-controls .btn { color: var(--ep-muted); transition: none; }
 .ep-controls .btn:hover { color: var(--ep-blue); }
 .ep-controls .dropdown-toggle::after { display: none; }
 
