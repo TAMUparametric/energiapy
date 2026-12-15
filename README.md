@@ -12,6 +12,10 @@
 
 <!-- documentation-content -->
 
+Energia brings resource flows, production, storage and transportation into one model across locations and time scales. Choose infrastructure capacity and operation, account for construction materials, and compare costs and environmental impacts. Study how the solution changes as demand or resource availability varies.
+
+<h2 align="center"><a href="https://energiapy.readthedocs.io/en/latest/">Explore Energia →</a></h2>
+
 <p align="center">
   <a href="https://pypi.org/project/energiapy"><img src="https://img.shields.io/pypi/v/energiapy.svg" alt="PyPI"></a>
   <a href="https://pypi.org/project/energiapy/"><img src="https://img.shields.io/pypi/pyversions/energiapy.svg" alt="Python Versions"></a>
@@ -25,8 +29,6 @@
   <a href="https://app.codacy.com/gh/TAMUparametric/energiapy/dashboard?utm_source=gh&amp;utm_medium=referral&amp;utm_content=&amp;utm_campaign=Badge_grade"><img src="https://app.codacy.com/project/badge/Grade/994d46ab40ac4f0ead5ed9d1ea1b0fab" alt="Codacy Badge"></a>
   <a href="https://doi.org/10.5281/zenodo.17478608"><img src="https://zenodo.org/badge/600269309.svg" alt="DOI"></a>
 </p>
-
-Energia brings resource flows, production, storage and transportation into one model across locations and time scales. Choose infrastructure capacity and operation, account for construction materials, and compare costs and environmental impacts. Study how the solution changes as demand or resource availability varies.
 
 ## Build with Energia
 
@@ -44,7 +46,7 @@ Say, how would you make H<sub>2</sub>ydrogen from the Sun and Wind? Solar and wi
 
 [Explore the renewable hydrogen model](https://energiapy.readthedocs.io/en/latest/examples/case_studies/parametric_hydrogen.html).
 
-## Explore Energia
+## Documentation
 
 | Section | Start here |
 | --- | --- |
