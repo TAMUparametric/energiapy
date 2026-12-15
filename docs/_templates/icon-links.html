@@ -1,0 +1,4 @@
+{# Let the live PyPI badge load independently of the sidebar controls. #}
+{% filter replace('<img src="https://', '<img loading="lazy" src="https://') %}
+  {% include "pydata_sphinx_theme/components/icon-links.html" %}
+{% endfilter %}

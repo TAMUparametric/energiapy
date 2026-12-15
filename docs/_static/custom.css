@@ -1,5 +1,16 @@
-/* Import the web font (Latin Modern from fonts.cdnfonts.com) */
-@import url("https://fonts.cdnfonts.com/css/latin-modern-roman");
+/* Use the same Latin Modern files as the network diagrams. */
+@font-face {
+  font-family: "Latin Modern Roman";
+  src: url("lmroman10-regular.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Latin Modern Roman";
+  src: url("lmroman10-bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
 
 /* Base font stack */
 :root {
