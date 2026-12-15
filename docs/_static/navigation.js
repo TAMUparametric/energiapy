@@ -4,15 +4,29 @@ const sectionDialog = document.getElementById("pst-primary-sidebar-modal");
 const sectionClose = document.querySelector(".ep-sidebar-close");
 
 if (sectionToggle && sectionDialog) {
+  let sectionFocusTarget = null;
   sectionDialog.setAttribute("aria-label", sectionToggle.textContent.trim());
   new MutationObserver(() => {
     sectionToggle.setAttribute("aria-expanded", String(sectionDialog.open));
   }).observe(sectionDialog, { attributes: true, attributeFilter: ["open"] });
 
   sectionClose?.addEventListener("click", () => sectionDialog.close());
+  sectionDialog.addEventListener("click", event => {
+    const anchor = event.target.closest("a[href]");
+    if (!anchor) return;
+    const destination = new URL(anchor.href);
+    if (destination.origin !== location.origin || destination.pathname !== location.pathname || destination.search !== location.search) return;
+    const target = document.getElementById(decodeURIComponent(destination.hash.slice(1)))
+      || document.getElementById("main-content");
+    sectionFocusTarget = target.querySelector("h1, h2, h3, h4, h5, h6") || target;
+    sectionFocusTarget.setAttribute("tabindex", "-1");
+    sectionDialog.close();
+  });
   sectionDialog.addEventListener("close", () => {
+    const destination = sectionFocusTarget || sectionToggle;
+    sectionFocusTarget = null;
     requestAnimationFrame(() => {
-      if (sectionToggle.getClientRects().length) sectionToggle.focus({ preventScroll: true });
+      if (destination.getClientRects().length) destination.focus({ preventScroll: true });
     });
   });
   window.matchMedia("(min-width: 992px)").addEventListener("change", event => {
