@@ -343,7 +343,7 @@ def build_navigation(app, env):
         ]),
         group("About Energia", [
             link("changelog", "What’s new"),
-            link("license", "License"),
+            link("license", "Open Source, Always"),
         ]),
     ]
     section_groups = [tutorial_groups, model_groups, groups(studies),

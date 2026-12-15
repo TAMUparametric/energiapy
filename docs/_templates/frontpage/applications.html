@@ -6,15 +6,7 @@
       <a class="ep-figure-button" href="{{ src }}" aria-label="Open full-size figure. {{ alt }}">
         <img class="ep-result-figure" loading="lazy" alt="{{ alt }}" src="{{ src }}" width="{{ width }}" height="{{ height }}">
       </a>
-      <figcaption>
-        <span>{{ caption }}</span>
-        <a class="ep-figure-zoom" href="{{ src }}" aria-label="View figure for {{ model }}">View figure ↗</a>
-        <span class="ep-figure-downloads" aria-label="Download {{ model }} figure">
-          Download <a href="{{ assets }}{{ image }}.pdf" download aria-label="Download {{ model }} figure as PDF">PDF</a>
-          <span aria-hidden="true">·</span>
-          <a href="{{ assets }}{{ image }}.png" download aria-label="Download {{ model }} figure as PNG">PNG</a>
-        </span>
-      </figcaption>
+      <figcaption>{{ caption }}</figcaption>
     </figure>
     <div class="ep-app-copy">
       <h4>{{ heading }}</h4>
