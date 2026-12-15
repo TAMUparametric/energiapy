@@ -1,5 +1,7 @@
-Studies from papers
-===================
+.. _studies-from-papers:
+
+Case Studies
+============
 
 In the first study we follow a day of hydrogen production. Does it
 matter when we draw electricity from the grid if the emission factor

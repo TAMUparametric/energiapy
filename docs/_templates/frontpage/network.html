@@ -1,0 +1,24 @@
+<div class="ep-model pst-js-only" id="ep-model">
+  <div class="ep-system-label">
+    <span>Renewable hydrogen production</span>
+    <span>One site · one period</span>
+  </div>
+  <svg class="ep-network" id="ep-network" role="img" aria-labelledby="ep-network-title ep-network-desc">
+    <title id="ep-network-title">A small renewable hydrogen system</title>
+    <desc id="ep-network-desc">Solar and wind farms supply electricity to the electrolyzer.</desc>
+    <defs>
+      {% for kind, color in [('solar', 'var(--ep-sun)'), ('wind', 'var(--ep-wind)'), ('hydrogen', '#507d9b')] %}
+        <pattern id="ep-{{ kind }}-pattern" width="6" height="6" patternUnits="userSpaceOnUse">
+          <path d="{{ 'M-1 5L1 7 M0 0L6 6 M5 -1L7 1' if kind == 'hydrogen' else 'M-1 1L1 -1 M0 6L6 0 M5 7L7 5' }}"
+                stroke="{{ color }}" stroke-width="1.25"/>
+        </pattern>
+      {% endfor %}
+      {% for kind, color in [('solar', 'sun'), ('wind', 'wind'), ('neutral', 'ink'), ('target', 'focus')] %}
+        <marker id="ep-{{ kind }}-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+          <path fill="var(--ep-{{ color }})" d="M0 0L10 5L0 10Z"/>
+        </marker>
+      {% endfor %}
+    </defs>
+    <g id="ep-flows"></g>
+  </svg>
+</div>

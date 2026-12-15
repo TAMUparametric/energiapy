@@ -1,21 +1,113 @@
 .. _publication_history:
+.. _id1:
 
+Publications
+============
 
-Publication History
-===================
+.. The numbered targets preserve links to the former topic list and citations.
 
-The applications of Energia have been reported for the following concerns:
+.. _references:
+.. _id8:
+.. _id2:
 
-- Multiperiod Multiscale Design and Scheduling :cite:`kakodkar2023hydrogen, kakodkar2024multiperiod`
-- Modeling the Material-Energy-Mobility Nexus :cite:`montano2025modeling, flores2025integrating`
-- Carbon Accounting and Life Cycle Assessment Under Uncertainty :cite:`sousa2025integrating, de2025integrated`
-- Robust Scheduling Using Multiparametric Programming :cite:`kakodkar2024robust`
-- Resilience Analysis of Distributed Energy and Manufacturing Systems :cite:`vedant2024information`
-- Modeling of Reverse Supply Chain Networks :cite:`iakovou2024next`
+Hydrogen supply chains
+----------------------
 
-
-References
-----------
+.. _id14:
 
 .. bibliography::
-    :filter: cited
+   :list: enumerated
+   :filter: key == "kakodkar2023hydrogen"
+
+.. _id15:
+
+.. bibliography::
+   :list: enumerated
+   :start: continue
+   :filter: key == "kakodkar2024multiperiod"
+
+.. _id3:
+
+Energy, materials and mobility
+------------------------------
+
+.. _id17:
+
+.. bibliography::
+   :list: enumerated
+   :start: continue
+   :filter: key == "montano2025modeling"
+
+In the :doc:`Texas mobility case study <examples/case_studies/materials_mobility_nexus>`,
+compare the energy and materials needed to meet travel demand with different
+mixes of electric and combustion vehicles.
+
+.. _id21:
+
+.. bibliography::
+   :list: enumerated
+   :start: continue
+   :filter: key == "flores2025integrating"
+
+.. _id4:
+
+Carbon accounting and life cycle assessment
+-------------------------------------------
+
+.. _id19:
+
+.. bibliography::
+   :list: enumerated
+   :start: continue
+   :filter: key == "sousa2025integrating"
+
+The :doc:`time-varying emissions case study <examples/case_studies/time_varying_emissions>`
+compares hydrogen production schedules under constant and hourly grid
+emission factors.
+
+.. _id18:
+
+.. bibliography::
+   :list: enumerated
+   :start: continue
+   :filter: key == "de2025integrated"
+
+In the :doc:`Scope 3 case study <examples/case_studies/scope_three_emissions>`,
+trace the emissions from construction materials back to the capacities
+chosen for a hydrogen plant.
+
+.. _id5:
+
+Robust scheduling under uncertainty
+-----------------------------------
+
+.. _id16:
+
+.. bibliography::
+   :list: enumerated
+   :start: continue
+   :filter: key == "kakodkar2024robust"
+
+.. _id6:
+
+Supply chain resilience
+-----------------------
+
+.. _id20:
+
+.. bibliography::
+   :list: enumerated
+   :start: continue
+   :filter: key == "vedant2024information"
+
+.. _id7:
+
+Photovoltaic recycling and reverse logistics
+--------------------------------------------
+
+.. _id22:
+
+.. bibliography::
+   :list: enumerated
+   :start: continue
+   :filter: key == "iakovou2024next"

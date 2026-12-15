@@ -1,0 +1,77 @@
+{% macro application(title, doc, model, image, width, height, alt, caption, heading, description) %}
+  {% set src = assets ~ image ~ '.png' %}
+  <article class="ep-app" aria-labelledby="ep-{{ image }}">
+    <h3 class="ep-depth" id="ep-{{ image }}">{{ title }}</h3>
+    <figure>
+      <a class="ep-figure-button" href="{{ src }}" aria-label="Open full-size figure. {{ alt }}">
+        <img class="ep-result-figure" loading="lazy" alt="{{ alt }}" src="{{ src }}" width="{{ width }}" height="{{ height }}">
+      </a>
+      <figcaption>
+        <span>{{ caption }}</span>
+        <a class="ep-figure-zoom" href="{{ src }}" aria-label="View figure for {{ model }}">View figure ↗</a>
+      </figcaption>
+    </figure>
+    <div class="ep-app-copy">
+      <h4>{{ heading }}</h4>
+      <p>{{ description }}</p>
+      <a class="ep-case-link" href="{{ pathto(cases ~ doc) }}">
+        <small>Case study</small>
+        {{ model }}
+      </a>
+    </div>
+  </article>
+{% endmacro %}
+
+<section aria-labelledby="ep-applications-title" class="ep-section" id="ep-applications">
+  <h2 id="ep-applications-title">Bigger questions,<br>for a better tomorrow.</h2>
+  <div class="ep-app-list" id="visualization">
+    {{ application(
+        "Design Your Future", "storage_chronology", "Storage and terminal reserve",
+        "storage_inventory", 651, 371,
+        "Battery inventory across six hours with an empty terminal state or a 3 MWh reserve, against an 8 MWh capacity limit.",
+        "How a final reserve changes the battery schedule over six hours.",
+        "Store electricity for later.",
+        "When should a battery charge, and what should remain at the end? Meet demand over six hours while preserving a final reserve."
+    ) }}
+    {{ application(
+        "Integrated Process Systems", "industrial_energy_hub", "Electricity, heat and cooling",
+        "industrial_dispatch", 731, 791,
+        "Six panels compare electricity, heat and cooling supply over four hours at gas prices of 25 and 90 currency units per MWh.",
+        "Electricity, heat and cooling schedules at two gas prices.",
+        "Supply heat, power<br>and cooling together.",
+        "Coordinate combined heat and power, a boiler and two kinds of chillers. Compare their operation as fuel prices change."
+    ) }}
+    {{ application(
+        "Connect Regions", "multilocation_hydrogen", "Multi-location hydrogen supply",
+        "regional_shipments", 731, 371,
+        "Daily hydrogen and electricity shipments from Houston and San Diego to New York, comparing rail only with rail plus grid transmission.",
+        "Supply New York’s electricity demand by rail hydrogen, grid electricity, or both.",
+        "Bring production<br>and demand together.",
+        "New York needs electricity. Generate it in Houston or San Diego and send it through the grid, or produce hydrogen, ship it by rail and convert it back to electricity in a fuel cell. Account for losses along each route."
+    ) }}
+    {{ application(
+        "Hedge Against Uncertainty", "parametric_hydrogen", "Multiparametric hydrogen production",
+        "hydrogen_regions", 731, 411,
+        "Two feasible dispatch regions over hydrogen demand and water availability, with evaluated points at demand 0.75 and 2.",
+        "Dispatch regions as hydrogen demand and available water change.",
+        "Return to hydrogen.<br>Let the request change.",
+        "Now vary hydrogen demand and water availability. Find dispatch rules across both ranges, and identify requests the system cannot meet."
+    ) }}
+    {{ application(
+        "Assess Impact Over Technology Life", "materials_mobility_nexus", "Energy, materials and mobility",
+        "mobility_frontier", 731, 391,
+        "Annual system cost rises from about 101 to 160 billion USD as required GWP reduction increases from zero to about 73.14 percent.",
+        "The cost of reducing GWP across power, materials, vehicle production and travel.",
+        "Follow the whole system.",
+        "Connect power and storage to materials, vehicle production and a year of travel in Texas. Compare system designs as emissions limits tighten."
+    ) }}
+  </div>
+  <dialog aria-labelledby="ep-figure-dialog-title" aria-describedby="ep-full-caption" id="ep-figure-dialog">
+    <form method="dialog">
+      <h2 id="ep-figure-dialog-title"></h2>
+      <button aria-label="Close figure" type="submit" autofocus>Close ×</button>
+    </form>
+    <div class="ep-figure-scroll" tabindex="0"><img alt="" id="ep-full-figure"></div>
+    <p id="ep-full-caption"></p>
+  </dialog>
+</section>

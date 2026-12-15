@@ -1,0 +1,77 @@
+{% set assets = pathto('_static/frontpage/', 1) %}
+{% set cases = 'examples/case_studies/' %}
+<article id="energia-page" class="ep-wrap">
+  <nav aria-label="On this page" class="ep-onpage" id="easy-navigation">
+    <a href="#ep-start">Start Small</a>
+    <a href="#ep-representation">Represent Systems</a>
+    <a href="#ep-applications">Model &amp; Optimize</a>
+    <span class="ep-icons">
+      <a aria-label="GitHub" href="https://github.com/TAMUparametric/energiapy" title="GitHub"></a>
+      <a aria-label="PyPI" href="https://pypi.org/project/energiapy/" title="PyPI"></a>
+    </span>
+  </nav>
+  {% include "frontpage/badges.html" %}
+
+  <section aria-labelledby="ep-title" class="ep-opening" id="ep-start">
+    <div class="ep-lead" id="decision-making-with-energia">
+      <h1 aria-label="Say, you want to make hydrogen from the Sun and Wind." id="ep-title">
+        <span>Say, you want to make</span>
+        <span>H<sub aria-hidden="true">2</sub>ydrogen</span>
+        <span>from the <span class="ep-sun-word">Sun</span> and <span class="ep-wind-word">Wind</span>.</span>
+      </h1>
+      <p class="ep-intro">You’ll need an electrolyzer powered by electricity from solar and wind farms.
+        Water serves as the chemical feedstock. The electrolyzer produces both hydrogen and oxygen.</p>
+    </div>
+
+    {% include "frontpage/network.html" %}
+    <div class="ep-walkthrough">
+      <div aria-label="Steps in the hydrogen model" class="ep-steps pst-js-only" role="group">
+        {% for name in ["Define Flows", "Setup Processes", "Connect Sites", "Set Targets", "Optimize!"] %}
+          <button aria-controls="ep-lesson" aria-pressed="{{ 'true' if loop.first else 'false' }}"
+                  class="ep-step" type="button"><span>0{{ loop.index }}</span>{{ name }}</button>
+        {% endfor %}
+      </div>
+      <div id="ep-lesson" aria-live="polite">
+        {{ body }}
+      </div>
+      <div class="ep-lesson-foot">
+        <a href="{{ pathto(cases ~ 'parametric_hydrogen') }}">Explore the hydrogen case study</a>
+        <button class="ep-next pst-js-only" id="ep-next" type="button"></button>
+      </div>
+    </div>
+  </section>
+
+  {% include "frontpage/representation.html" %}
+  {% include "frontpage/applications.html" %}
+
+  <section aria-labelledby="ep-close-title" class="ep-close" id="dive-into-energia">
+    <div>
+      <h2 id="ep-close-title">What are you building?</h2>
+      <p id="background-and-theory">
+        {%- for doc, label, phrase in energia_navigation %}
+          {%- if loop.last %}or {% endif -%}
+          <a href="{{ pathto(doc) }}"{% if doc == 'api' %} id="the-api"{% endif %}>{{ phrase }}</a>
+          {{- '.' if loop.last else ', ' }}
+        {%- endfor -%}
+      </p>
+    </div>
+    <a class="ep-button" href="{{ pathto('tutorials/getting_started/installation') }}">Build with Energia</a>
+  </section>
+  <nav id="managing-complexity" aria-label="Related packages" class="ep-partners">
+    {% for package, description in [('Gana', 'The Mathematical Modeler'), ('Vaelchi', 'For Temporal Clustering')] %}
+      <a href="https://{{ package | lower }}.readthedocs.io/en/latest/">
+        <span>{{ description }}</span>
+        <span class="ep-logo">
+          {% for appearance in ['light', 'dark'] %}
+            <img class="only-{{ appearance }}" loading="lazy" alt="{{ package }}"
+                 src="{{ assets }}{{ package | lower }}-logo-{{ appearance }}.png">
+          {% endfor %}
+        </span>
+      </a>
+    {% endfor %}
+  </nav>
+  <nav aria-label="Project information" class="ep-footer">
+    <a href="{{ pathto('license') }}">License</a>
+    <a href="{{ pathto('changelog') }}">What’s New?</a>
+  </nav>
+</article>

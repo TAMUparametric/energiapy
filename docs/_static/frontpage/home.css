@@ -1,0 +1,425 @@
+/* The front page has its own full-width article inside Book Theme's main. */
+html { scroll-padding-top: 0; }
+body { background: var(--ep-paper); }
+#energia-page {
+  --ep-muted: #555d63;
+  --ep-soft: #f5f6f6;
+  --ep-code: #354e61;
+  --ep-green: #526a42;
+  --ep-red: #a74848;
+  --ep-focus: #bc3139;
+  --ep-sun: #a86700;
+  --ep-wind: #147b80;
+  color: var(--ep-ink);
+  font: 18px/1.45 var(--main-font);
+  container-type: inline-size;
+}
+html[data-theme="dark"] #energia-page {
+  --ep-muted: #b9bfc3;
+  --ep-soft: #22282d;
+  --ep-code: #b7cfe0;
+  --ep-green: #b5c79f;
+  --ep-red: #eea3a3;
+  --ep-focus: #ff8587;
+  --ep-sun: #efb64b;
+  --ep-wind: #72c7c4;
+}
+
+#energia-page :is(h1, h2, h3, h4, p, figure, dl, dd, pre) { margin: 0; }
+#energia-page :is(h1, h2, h3, h4) { color: inherit; font-weight: 700; }
+#energia-page h2 { font-size: 39px; line-height: 1.1; letter-spacing: -.8px; }
+#energia-page p { color: var(--ep-muted); text-wrap: pretty; }
+#energia-page a { color: var(--ep-blue); text-decoration: none; text-underline-offset: 4px; }
+#energia-page a:hover { text-decoration: underline; }
+#energia-page button { cursor: pointer; font-family: inherit; }
+#energia-page :is(a, button):focus-visible { outline: 2px solid var(--ep-blue); outline-offset: 4px; }
+#energia-page :where(.docutils.container) { max-width: none; margin: 0; padding: 0; }
+#energia-page [hidden] { display: none; }
+
+/* Section strip and live project badges. */
+.ep-onpage { display: flex; align-items: center; gap: 27px; padding-top: 15px; font-size: 14px; }
+#energia-page .ep-onpage > a:not(:first-child) { color: var(--ep-muted); }
+.ep-icons { margin-left: auto; display: flex; gap: 13px; }
+.ep-icons a {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: var(--ep-paper);
+  box-shadow: 0 2px 9px #0002, 0 1px 3px #0001;
+}
+.ep-icons a::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  background: var(--ep-ink);
+  mask: url(github.svg) center / contain no-repeat;
+}
+.ep-icons a + a::before { mask-image: url(pypi.svg); background: var(--ep-blue); }
+html[data-theme="dark"] .ep-icons a { background: #282e34; }
+.ep-icons a:hover { background: var(--ep-soft); }
+.ep-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 21px auto 0;
+}
+.ep-badges a { display: inline-flex; font: 13px/1.2 sans-serif; }
+.ep-badges img { height: 19px; width: auto; }
+.ep-badges a:hover { opacity: .8; }
+#energia-page .ep-badge-label {
+  color: var(--ep-ink);
+  font-size: 12px;
+  padding: 2px 6px;
+  background: var(--ep-soft);
+  border-radius: 3px;
+}
+
+/* Start Small */
+.ep-opening { padding-top: 43px; }
+.ep-lead { display: grid; grid-template-columns: 1.18fr 1fr; align-items: center; gap: 52px; }
+#energia-page h1 { font-size: clamp(23px, 4cqw, 41px); line-height: 1.13; letter-spacing: -.8px; }
+.ep-lead h1 > span { display: block; }
+.ep-lead h1 sub { font-size: .42em; opacity: .5; vertical-align: sub; bottom: 0; line-height: 0; }
+.ep-sun-word { color: var(--ep-sun); }
+.ep-wind-word { color: var(--ep-wind); }
+.ep-intro { font-size: 20px; line-height: 1.5; padding-bottom: 4px; max-width: 445px; }
+.ep-model { padding: 18px 0 8px; scroll-margin-top: 10px; }
+.ep-system-label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ep-muted);
+  font-size: 13px;
+  margin-top: 13px;
+}
+.ep-system-label span:last-child { font-style: italic; }
+
+/* Fixed resource colors stay distinct from the current lesson's red focus. */
+.ep-network { display: block; width: 100%; overflow: visible; }
+.ep-network text { fill: var(--ep-ink); font: 18px var(--main-font); }
+.ep-network .ep-line { fill: none; stroke: var(--ep-ink); stroke-width: 1.6; marker-end: url(#ep-neutral-arrow); }
+.ep-network .ep-join { marker-end: none; }
+.ep-network .ep-water { stroke-dasharray: 1 4; stroke-linecap: round; }
+.ep-network .ep-goal { stroke-dasharray: 6 4; }
+.ep-network .ep-panel { fill: var(--ep-paper); stroke: var(--ep-ink); stroke-width: 1.4; }
+.ep-network .ep-node-label { font-size: 20px; font-weight: 700; }
+.ep-network text.ep-solar { fill: var(--ep-sun); }
+.ep-network text.ep-wind { fill: var(--ep-wind); }
+.ep-network .ep-line.ep-solar { stroke: var(--ep-sun); marker-end: url(#ep-solar-arrow); }
+.ep-network .ep-line.ep-wind { stroke: var(--ep-wind); marker-end: url(#ep-wind-arrow); }
+.ep-network .ep-panel.ep-solar { stroke: var(--ep-sun); }
+.ep-network .ep-panel.ep-wind { stroke: var(--ep-wind); }
+.ep-network .ep-site { fill: none; stroke: var(--ep-focus); stroke-width: 1.8; stroke-dasharray: 5 5; }
+.ep-network .ep-site-label { fill: var(--ep-focus); font-size: 13px; }
+.ep-network .solved { font-size: 16px; }
+.ep-network[data-stage="0"] .ep-resource-label,
+.ep-network .ep-target,
+.ep-network .solved { fill: var(--ep-focus); font-weight: 700; }
+.ep-network[data-stage="1"] .ep-panel { stroke: var(--ep-focus); stroke-width: 2.8; }
+.ep-network:not([data-stage="2"]) :is(.ep-site, .ep-site-label),
+.ep-network:not([data-stage="3"]) .ep-target,
+.ep-network[data-stage="3"] .ep-product,
+.ep-network:not([data-stage="4"]) .solved { display: none; }
+.ep-network[data-stage="3"] .ep-goal { stroke: var(--ep-focus); stroke-width: 2.4; marker-end: url(#ep-target-arrow); }
+
+/* Sphinx supplies the lesson text, Python excerpts and full download. */
+.ep-walkthrough { border-block: 1px solid var(--ep-rule); padding-bottom: 27px; }
+.ep-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; border-bottom: 1px solid var(--ep-rule); }
+.ep-step {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 56px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  padding: 12px 0;
+  color: var(--ep-muted);
+  font-size: 17px;
+}
+.ep-step span { font: 12px ui-monospace, monospace; opacity: .7; }
+.ep-step[aria-pressed="true"] { border-color: var(--ep-blue); color: var(--ep-blue); font-weight: 700; }
+.ep-step:hover { color: var(--ep-blue); }
+#energia-page .ep-lesson {
+  display: grid;
+  grid-template-columns: .9fr 1.25fr;
+  align-items: start;
+  gap: 36px;
+  margin-top: 30px;
+  min-height: 236px;
+}
+#energia-page .ep-text .rubric {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.3px;
+  margin-bottom: 11px;
+  border: none;
+  text-wrap: balance;
+  color: var(--ep-ink);
+}
+.ep-text { line-height: 1.5; }
+#energia-page code, #energia-page pre {
+  padding: 0;
+  background: none;
+  color: var(--ep-code);
+  font: .77em ui-monospace, SFMono-Regular, Consolas, monospace;
+  border: 0;
+  box-shadow: none;
+}
+#energia-page .ep-code-block { border-left: 2px solid var(--ep-rule); padding-left: 20px; min-width: 0; }
+.ep-code-block > p { font-size: 14px; }
+#energia-page .ep-code-block > p:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  font: 13px ui-monospace, monospace;
+}
+#energia-page a.download code { font: 14px var(--main-font); color: inherit; }
+#energia-page .highlight-python { margin: 0 0 14px; }
+#energia-page .copybtn { top: -2.35rem; right: 8rem; width: 1.5rem; height: 1.5rem; }
+#energia-page .ep-code-block:is(:hover, :focus-within) .copybtn { opacity: 1; }
+#energia-page .highlight { background: none; border: 0; margin: 0; }
+#energia-page pre { font-size: 14px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+#energia-page pre span { color: inherit; font-weight: normal; }
+#energia-page pre :is(.kn, .k, .ow, .kc) { color: var(--ep-blue); font-weight: 700; }
+#energia-page pre :is(.s2, .si, .sa) { color: var(--ep-green); }
+#energia-page pre :is(.mi, .mf) { color: var(--ep-red); }
+#energia-page .ep-result dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  border-top: 1px solid var(--ep-rule);
+  margin: 15px 0 12px;
+  padding-top: 11px;
+  font-size: 16px;
+}
+.ep-result dt { font-weight: normal; }
+.ep-result dd { text-align: right; font-variant-numeric: tabular-nums; }
+#energia-page .ep-result dd p { color: inherit; }
+.ep-result dt:first-child { color: var(--ep-blue); font-size: 18px; font-weight: 700; }
+.ep-result strong { color: var(--ep-blue); font-size: 24px; }
+.ep-result > p { font-size: 13px; }
+.ep-lesson-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-top: 21px; font-size: 16px; }
+.ep-next { border: 1px solid var(--ep-blue); background: var(--ep-paper); color: var(--ep-blue); padding: 8px 17px; font-size: 15px; min-height: 40px; }
+.ep-next:hover { background: var(--ep-soft); }
+
+/* Represent Systems */
+.ep-section { padding-top: 76px; scroll-margin-top: -22px; }
+.ep-section-head { display: grid; grid-template-columns: 1fr .9fr; gap: 60px; align-items: end; margin-bottom: 32px; }
+.ep-section-head p { line-height: 1.5; }
+.ep-spread {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px 34px;
+  border-top: 1px solid var(--ep-rule);
+  padding: 30px 0;
+}
+.ep-family { display: flex; flex-direction: column; align-items: flex-start; }
+.ep-family-title { display: flex; gap: 12px; align-items: center; margin-bottom: 9px; }
+.ep-family h3 { font-size: 23px; line-height: 1.2; }
+.ep-pattern { display: inline-block; flex: 0 0 32px; width: 32px; height: 25px; border: 1px solid var(--ep-ink); }
+.ep-pattern.resources { background: radial-gradient(var(--ep-blue) .9px, transparent 1px) 0 0 / 5px 5px; }
+.ep-pattern.processes { background: repeating-linear-gradient(135deg, transparent 0 3px, #c49a20 3px 4px); }
+.ep-pattern.storage { background: radial-gradient(transparent 1px, var(--ep-red) 1.2px 1.7px, transparent 1.9px) 0 0 / 6px 6px; }
+.ep-pattern.space {
+  background-image: linear-gradient(transparent 85%, var(--ep-blue) 85%), linear-gradient(90deg, transparent 85%, var(--ep-blue) 85%);
+  background-size: 7px 7px;
+}
+.ep-pattern.materials { background: repeating-linear-gradient(45deg, transparent 0 4px, var(--ep-green) 4px 5px); }
+.ep-pattern.impacts { background: repeating-linear-gradient(0deg, transparent 0 4px, var(--ep-muted) 4px 5px); }
+#energia-page .ep-family p { font-size: 16px; margin-bottom: 10px; }
+.ep-types { font: 11px/1.8 ui-monospace, monospace; color: var(--ep-code); margin-bottom: 9px; overflow-wrap: anywhere; }
+.ep-evidence { display: flex; flex-wrap: wrap; gap: 3px 14px; margin-top: auto; font-size: 14px; }
+.ep-questions {
+  border-block: 1px solid var(--ep-rule);
+  padding: 35px 0;
+  display: grid;
+  grid-template-columns: .75fr 1.6fr;
+  gap: 36px;
+}
+.ep-questions h3 { font-size: 26px; line-height: 1.23; text-wrap: pretty; }
+.ep-aspect-list { display: grid; grid-template-columns: 1fr 1fr; gap: 23px 30px; font-size: 16px; }
+#energia-page .ep-aspect-list code { display: block; color: var(--ep-blue); font-size: 14px; margin-bottom: 6px; }
+
+/* Model & Optimize. Only the two columns alternate, the title always spans both. */
+.ep-app-list { margin-top: 32px; border-top: 1px solid var(--ep-rule); }
+.ep-app {
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  gap: 18px 46px;
+  align-items: center;
+  padding: 38px 0;
+  border-bottom: 1px solid var(--ep-rule);
+}
+.ep-app:nth-child(even) { grid-template-columns: 1fr 46%; }
+.ep-app:nth-child(even) figure { order: 2; }
+#energia-page .ep-depth { grid-column: 1 / -1; font-size: 20px; line-height: 1.3; letter-spacing: .015em; color: var(--ep-blue); }
+.ep-app figure { min-width: 0; }
+.ep-figure-button { display: block; background: white; border: 1px solid var(--ep-rule); padding: 9px; cursor: zoom-in; }
+.ep-figure-button:hover { border-color: var(--ep-blue); }
+.ep-result-figure { display: block; width: 100%; height: auto; object-fit: contain; filter: none; }
+.ep-app figcaption { font-family: var(--main-font); font-size: 13px; line-height: 1.45; color: var(--ep-muted); margin-top: 10px; }
+#energia-page .ep-figure-zoom { margin-left: 9px; white-space: nowrap; text-decoration: underline; }
+#energia-page .ep-app-copy h4 { font-size: 31px; line-height: 1.12; letter-spacing: -.5px; margin-bottom: 12px; }
+#energia-page .ep-app-copy p { font-size: 17px; line-height: 1.5; margin-bottom: 14px; }
+.ep-case-link { font-size: 16px; display: inline-block; font-weight: 700; line-height: 1.4; }
+.ep-case-link small { display: block; color: var(--ep-muted); font-size: 11px; font-weight: 400; letter-spacing: .09em; text-transform: uppercase; }
+
+/* Keep the original pixel dimensions, including on a narrow, scrollable screen. */
+#ep-figure-dialog {
+  color: #24272b;
+  background: white;
+  border: 1px solid #9da7ad;
+  max-width: calc(100vw - 30px);
+  width: fit-content;
+  max-height: 92dvh;
+  padding: 22px;
+  box-shadow: 0 12px 55px #0004;
+}
+#ep-figure-dialog::backdrop { background: #0e152bb5; }
+#ep-figure-dialog form {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #dce0e2;
+  margin-bottom: 16px;
+}
+#energia-page #ep-figure-dialog-title { font-size: 25px; letter-spacing: 0; }
+#ep-figure-dialog button { color: #24272b; background: white; border: 1px solid #9da7ad; white-space: nowrap; padding: 6px 10px; font-size: 15px; }
+.ep-figure-scroll { max-height: calc(86dvh - 135px); overflow: auto; overscroll-behavior: contain; }
+#ep-full-figure { display: block; width: auto; max-width: none; height: auto; margin: auto; filter: none; }
+#energia-page #ep-full-caption { font-size: 16px; line-height: 1.4; margin-top: 16px; color: #555d63; }
+
+/* Closing links and package family */
+.ep-close { padding: 68px 0 46px; display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+#energia-page .ep-close h2 { font-size: 33px; }
+#energia-page .ep-close p { max-width: 655px; margin-top: 10px; line-height: 1.6; }
+#energia-page .ep-button { display: inline-block; flex: none; background: var(--ep-blue); color: var(--ep-paper); padding: 13px 20px; font-size: 17px; }
+.ep-partners { border-top: 1px solid var(--ep-rule); display: grid; grid-template-columns: 1fr 1fr; padding: 44px 0; }
+#energia-page .ep-partners a {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--ep-ink);
+}
+.ep-partners a + a { border-left: 1px solid var(--ep-rule); }
+.ep-logo { height: 74px; display: flex; align-items: center; }
+.ep-logo img { width: 222px; height: auto; }
+.ep-partners a + a img { width: 248px; }
+.ep-footer { border-top: 1px solid var(--ep-rule); padding: 24px 0 27px; display: flex; justify-content: center; gap: 46px; }
+#energia-page .ep-footer a { color: var(--ep-ink); font-size: 18px; font-weight: 700; padding: 8px 0; }
+
+/* Follow the space left by the collapsible documentation tree. */
+@container (max-width: 989px) {
+  .ep-badges { justify-content: center; gap: 8px 12px; max-width: 648px; margin-top: 20px; }
+  .ep-lead { gap: 32px; }
+  .ep-intro { font-size: 18px; }
+  .ep-steps { gap: 6px; }
+  .ep-step { font-size: 15px; gap: 6px; }
+  .ep-step span { font-size: 11px; }
+  #energia-page .ep-lesson { gap: 24px; grid-template-columns: .78fr 1.25fr; }
+  .ep-text { font-size: 16px; }
+  #energia-page pre { font-size: clamp(11px, 1.68cqw, 14px); }
+  .ep-questions { grid-template-columns: 1fr; gap: 24px; }
+  .ep-questions h3 { max-width: 610px; }
+  .ep-app { column-gap: 32px; }
+}
+
+@container (max-width: 800px) {
+  #energia-page h2 { font-size: 34px; }
+  .ep-network .ep-node-label { font-size: 17px; }
+  .ep-network .ep-resource-label { font-size: 16px; }
+  .ep-lead, .ep-section-head { gap: 28px; }
+  .ep-spread { gap: 28px 22px; }
+  .ep-family h3 { font-size: 21px; }
+  #energia-page .ep-app-copy h4 { font-size: 28px; }
+  #energia-page .ep-partners a { font-size: 20px; }
+  .ep-logo img { width: 178px; }
+  .ep-partners a + a img { width: 196px; }
+}
+
+@container (max-width: 699px) {
+  .ep-badges { max-width: 560px; gap: 8px; }
+  .ep-badges img { height: 17px; }
+  .ep-steps { gap: 3px; }
+  .ep-step { flex-direction: column; justify-content: center; gap: 4px; font-size: 14px; line-height: 1.17; text-wrap: balance; }
+  #energia-page .ep-lesson { grid-template-columns: 1fr; gap: 17px; min-height: 0; margin-top: 20px; }
+  .ep-text { font-size: 17px; }
+  #energia-page .ep-code-block { padding-left: 12px; }
+  #energia-page pre { font-size: 13px; }
+  .ep-system-label { margin-top: 6px; }
+  .ep-section-head { grid-template-columns: 1fr; gap: 18px; }
+  .ep-spread { grid-template-columns: 1fr 1fr; }
+  .ep-result { max-width: 380px; }
+  .ep-section { scroll-margin-top: -12px; }
+}
+
+@container (max-width: 570px) {
+  .ep-onpage { justify-content: space-between; flex-wrap: wrap; gap: 12px 4px; font-size: clamp(12px, 3.8cqw, 15px); }
+  .ep-icons { gap: 7px; margin: auto; }
+  .ep-icons a { height: 30px; width: 30px; }
+  .ep-icons a::before { width: 18px; height: 18px; }
+  .ep-badges { max-width: 424px; gap: 6px; margin-top: 12px; }
+  .ep-badges img { height: 16px; }
+  .ep-opening { padding-top: 32px; }
+  .ep-lead { grid-template-columns: 1fr; gap: 20px; }
+  #energia-page h1 { font-size: clamp(22px, 7.93cqw, 38px); letter-spacing: -.4px; }
+  .ep-intro { font-size: 17px; max-width: none; }
+  .ep-system-label { font-size: clamp(10px, 3.4cqw, 13px); gap: 4px; }
+  .ep-network .solved { font-size: 14px; }
+  .ep-network .ep-node-label { font-size: 16px; }
+  .ep-step { font-size: clamp(11px, 3.55cqw, 15px); }
+  .ep-lesson-foot { gap: 15px; font-size: 14px; }
+  .ep-next { font-size: 14px; margin-left: auto; }
+  #energia-page pre { font-size: clamp(10px, 3.2cqw, 13px); }
+  .ep-code-block > p { font-size: 13px; }
+  .ep-section { padding-top: 48px; }
+  #energia-page h2, #energia-page .ep-close h2 { font-size: clamp(24px, 8cqw, 33px); }
+  .ep-spread { gap: 28px 18px; padding: 25px 0; }
+  .ep-family-title { display: block; }
+  .ep-pattern { margin-bottom: 9px; height: 20px; width: 29px; }
+  .ep-family h3 { font-size: 20px; }
+  .ep-types { font-size: 10px; }
+  .ep-aspect-list { grid-template-columns: 1fr; gap: 20px; }
+  .ep-questions h3 { font-size: 23px; }
+  .ep-questions { padding: 28px 0; }
+  .ep-app, .ep-app:nth-child(even) { grid-template-columns: 1fr; padding: 29px 0 33px; }
+  .ep-app:nth-child(even) figure { order: 0; }
+  .ep-figure-button { padding: 5px; }
+  .ep-close { display: block; padding: 51px 0 41px; font-size: 17px; }
+  .ep-button { margin-top: 22px; }
+  #ep-figure-dialog { padding: 13px; max-width: calc(100vw - 20px); max-height: 95dvh; }
+  #energia-page #ep-figure-dialog-title { font-size: 21px; }
+  #ep-figure-dialog form { gap: 13px; }
+  .ep-figure-scroll { max-height: max(140px, calc(83dvh - 140px)); }
+  #energia-page #ep-full-caption { font-size: 14px; }
+  .ep-partners { grid-template-columns: 1fr; gap: 28px; padding: 33px 0; }
+  #energia-page .ep-partners a { gap: 10px; font-size: 22px; }
+  .ep-partners a + a { border: 0; }
+  .ep-logo { height: 60px; }
+  .ep-footer { gap: 32px; }
+}
+
+@container (max-width: 339px) {
+  .ep-spread { grid-template-columns: 1fr; }
+  .ep-family-title { display: flex; }
+  .ep-pattern { margin-bottom: 0; }
+  .ep-network .ep-node-label { font-size: 15.5px; }
+  .ep-network .ep-resource-label { font-size: 14px; }
+  .ep-network .solved { font-size: 13px; }
+  #energia-page .ep-code-block { padding-left: 6px; }
+}
