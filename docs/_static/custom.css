@@ -71,6 +71,16 @@ code, pre {
   --sb-width: 320px;  /* or whatever width you like */
 }
 
+/* Offset the theme's link padding so section titles align with the sidebar heading. */
+.bd-sidenav {
+  margin-inline-start: -0.65rem;
+}
+
+ul.bd-sidenav > li > a {
+  color: var(--pst-color-text-base);
+  font-weight: var(--pst-sidebar-header-font-weight);
+}
+
 /* Justify all normal text in Book Theme */
 .bd-content p,
 .bd-content li {
