@@ -363,6 +363,12 @@ def build_navigation(app, env):
 def page_navigation(app, pagename, templatename, context, doctree):
     """Apply the shared header and the current section's navigation."""
     context["energia_navigation"] = _navigation
+    # Use section names in the breadcrumb and reading order, even when a
+    # landing page has a longer headline.
+    section_labels = {context["pathto"](doc): label for doc, label, _ in _navigation}
+    for item in (*context.get("parents", ()), context.get("prev"), context.get("next")):
+        if item and item.get("link") in section_labels:
+            item["title"] = section_labels[item["link"]]
     section = next((item for item in app.env.energia_sections
                     if pagename in item["members"]), None)
     if pagename.startswith("_modules/") or pagename in {"genindex", "py-modindex"}:

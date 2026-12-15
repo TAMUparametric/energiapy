@@ -35,6 +35,10 @@ code, pre { font-family: var(--mono-font); }
 .bd-main .bd-content { display: block; }
 .bd-main .bd-content .bd-article-container { width: 100%; max-width: 1110px; margin-inline: auto; overflow-x: visible; }
 .bd-main .bd-content .bd-article-container .bd-article { padding: 16px 64px 0; }
+/* Long module paths and inline identifiers may exceed a phone viewport. */
+.bd-article, .ep-page-outline nav { overflow-wrap: anywhere; }
+.bd-article :is(.sig, code.docutils) .pre { white-space: normal; overflow-wrap: anywhere; }
+.bd-article .indextable { display: block; overflow-x: auto; }
 .bd-article :is(p, li) { text-align: start; }
 .bd-article :is(h1, h2, h3, h4, h5, h6) { font-weight: 700; }
 .bd-article h1 { font-size: 43px; line-height: 1.12; letter-spacing: -0.7px; margin-bottom: 24px; }
@@ -51,12 +55,17 @@ code, pre { font-family: var(--mono-font); }
 .scrolled .bd-header-article { box-shadow: none; }
 .bd-header-article .header-article-items { min-height: 24px; height: auto; align-items: start; gap: 20px; }
 .bd-header-article .header-article-item { min-height: 24px; }
-.header-article-items__start { min-width: 0; }
+.bd-header-article .header-article-items__start { min-width: 0; max-width: 100%; }
 .header-article-items__end { display: flex; flex: none; gap: 20px; align-items: start; }
 .ep-article-eyebrow, .ep-section-breadcrumb, .bd-breadcrumbs { margin: 0; color: var(--ep-muted); font-size: 14px; line-height: 1.5; }
 .ep-section-breadcrumb { display: flex; flex-wrap: wrap; gap: 9px; }
 .bd-breadcrumbs .breadcrumb-item { font-size: inherit; }
-.bd-breadcrumbs .breadcrumb-item .ellipsis { white-space: normal; }
+.bd-breadcrumbs :is(.breadcrumb-item, .breadcrumb-item a, .ellipsis) {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 
 .ep-article-menu { position: relative; font-size: 14px; color: var(--ep-muted); }
 .ep-article-menu > summary { display: flex; align-items: baseline; gap: 10px; list-style: none; cursor: pointer; white-space: nowrap; }
@@ -165,6 +174,12 @@ code, pre { font-family: var(--mono-font); }
   .bd-article h3 { font-size: 23px; }
 }
 
+@media (max-width: 575px) {
+  .bd-article dl.field-list { display: block; }
+  .bd-article dl.field-list dd { margin-left: 0; }
+  .bd-article .genindextable td { display: block; width: 100%; }
+}
+
 @media (max-width: 420px) {
   .bd-main .bd-content .bd-article-container .bd-article { padding-inline: 22px; }
   .bd-header-article { padding-inline: 22px; }
@@ -173,6 +188,10 @@ code, pre { font-family: var(--mono-font); }
   .bd-article h2 { font-size: 28px; }
   .prev-next-area { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .prev-next-area a.right-next { grid-column: 1; justify-self: end; }
+}
+
+@media (max-width: 360px) {
+  .bd-article h1 { font-size: 31px; }
 }
 
 @media print {

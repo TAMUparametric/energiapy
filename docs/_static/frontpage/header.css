@@ -180,6 +180,6 @@ html[data-theme="light"] .bd-content .highlight :is(.n, .nn, .nx, .p, .pm) { col
 @media (max-width: 360px) {
   .ep-header .ep-header-inner { padding-inline: 16px; }
   .ep-header .logo__image { width: 108px; }
-  .ep-controls .ep-search { width: 142px; padding-inline: 8px; gap: 5px; }
+  .ep-controls .ep-search { width: min(142px, 41vw); padding-inline: 8px; gap: 5px; }
   .ep-nav { column-gap: 16px; }
 }
