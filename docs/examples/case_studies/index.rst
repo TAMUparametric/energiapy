@@ -63,7 +63,7 @@ you want to answer.
       * - :doc:`multiscale_network`
         - Hourly hydrogen receipts and two-hour production totals against A’s budget
       * - :doc:`houston_design`
-        - Electricity generation, delivery and stored energy
+        - Installed capacities, power and hydrogen delivery, and battery inventory
       * - :doc:`capacity_expansion`
         - Annual capacity, additions, retirements and cost components
       * - :doc:`flexible_dispatch`
@@ -71,11 +71,11 @@ you want to answer.
       * - :doc:`storage_chronology`
         - Prices, purchases, battery operation and end-of-hour inventory
       * - :doc:`multilocation_hydrogen`
-        - Shipments by origin, with separate hydrogen and electricity panels
+        - Hydrogen and electricity shipments by origin for rail and grid service
       * - :doc:`hydrogen_pathways`
-        - Planning cost and residual emissions
+        - Capacity additions, installed capacity, planning cost and vented carbon dioxide
       * - :doc:`materials_and_emissions`
-        - Cost and embodied emissions at three solved designs
+        - PV capacity, battery space, cost and embodied emissions for three designs
       * - :doc:`materials_mobility_nexus`
         - Vehicle materials, electricity schedules and Texas mobility
       * - :doc:`renewable_production`
@@ -85,7 +85,7 @@ you want to answer.
       * - :doc:`chance_constrained_demand`
         - Demand intervals, a one-sided service threshold and reliability cost
       * - :doc:`hydrogen_flexibility`
-        - Supply cost and unmet demand across shortage penalties
+        - Supply cost, unmet hydrogen and the two production routes by block
       * - :doc:`warped_profiles`
         - Original and reduced profiles on the source coordinates
 

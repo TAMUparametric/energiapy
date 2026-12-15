@@ -1,0 +1,379 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "commit": "43cae0ce18a395a4421c0ef3096945063e7b6342",
+    "notebook": "docs/examples/case_studies/materials_and_emissions.ipynb",
+    "site": "m.network",
+    "time": "Four operating blocks in one representative day.",
+    "locate": "cell-3"
+  },
+  "variant": "Identical physical alternatives for minimum cost, minimum embodied emissions and a cost minimum subject to an emissions budget.",
+  "scope": "All operating pathways, plus a construction requirement for every installation. Embodied emissions are an account of construction purchases. There is no grid connection.",
+  "layout": "materials-emissions-v1",
+  "resources": {
+    "sun": {
+      "code": "m.sun",
+      "family": "feed",
+      "period": "m.block"
+    },
+    "power": {
+      "code": "m.power",
+      "family": "electricity",
+      "period": "m.block"
+    },
+    "rock_battery_stored": {
+      "code": "m.rock_battery.stored",
+      "family": "electricity",
+      "period": "m.block"
+    },
+    "brine_battery_stored": {
+      "code": "m.brine_battery.stored",
+      "family": "electricity",
+      "period": "m.block"
+    }
+  },
+  "operations": {
+    "mono_pv": {
+      "code": "m.mono_pv",
+      "cell": "cell-3"
+    },
+    "poly_pv": {
+      "code": "m.poly_pv",
+      "cell": "cell-3"
+    },
+    "thin_film_pv": {
+      "code": "m.thin_film_pv",
+      "cell": "cell-3"
+    },
+    "rock_battery": {
+      "code": "m.rock_battery",
+      "cell": "cell-3",
+      "charge": "m.rock_battery.charge",
+      "inventory": "m.rock_battery.inventory",
+      "discharge": "m.rock_battery.discharge"
+    },
+    "brine_battery": {
+      "code": "m.brine_battery",
+      "cell": "cell-3",
+      "charge": "m.brine_battery.charge",
+      "inventory": "m.brine_battery.inventory",
+      "discharge": "m.brine_battery.discharge"
+    }
+  },
+  "edges": {
+    "sun": {
+      "from": "site.sun",
+      "to": "sun.middle",
+      "resource": "sun",
+      "links": [
+        [
+          "consume",
+          "cell-3"
+        ]
+      ]
+    },
+    "load": {
+      "from": "power.return",
+      "to": "site.electricity",
+      "resource": "power",
+      "links": [
+        [
+          "release",
+          "cell-3"
+        ]
+      ]
+    },
+    "mono_pv_input": {
+      "from": "sun.mono_pv",
+      "to": "mono_pv.in",
+      "resource": "sun",
+      "links": [
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "mono_pv_power": {
+      "from": "mono_pv.out",
+      "to": "power.top",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ]
+      ]
+    },
+    "poly_pv_input": {
+      "from": "sun.poly_pv",
+      "to": "poly_pv.in",
+      "resource": "sun",
+      "links": [
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "poly_pv_power": {
+      "from": "poly_pv.out",
+      "to": "power.poly",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ]
+      ]
+    },
+    "thin_film_pv_input": {
+      "from": "sun.thin_film_pv",
+      "to": "thin_film_pv.in",
+      "resource": "sun",
+      "links": [
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "thin_film_pv_power": {
+      "from": "thin_film_pv.out",
+      "to": "power.film",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ]
+      ]
+    },
+    "rock_battery_charge": {
+      "from": "power.battery",
+      "to": "rock_battery.charge.in",
+      "resource": "power",
+      "links": [
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "rock_battery_store": {
+      "from": "rock_battery.charge.out",
+      "to": "rock_battery.stored.in",
+      "resource": "rock_battery_stored",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ]
+      ]
+    },
+    "rock_battery_draw": {
+      "from": "rock_battery.stored.out",
+      "to": "rock_battery.discharge.in",
+      "resource": "rock_battery_stored",
+      "links": [
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "rock_battery_return": {
+      "from": "rock_battery.discharge.out",
+      "to": "rock_battery.return",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ]
+      ]
+    },
+    "brine_battery_charge": {
+      "from": "power.brine",
+      "to": "brine_battery.charge.in",
+      "resource": "power",
+      "links": [
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "brine_battery_store": {
+      "from": "brine_battery.charge.out",
+      "to": "brine_battery.stored.in",
+      "resource": "brine_battery_stored",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ]
+      ]
+    },
+    "brine_battery_draw": {
+      "from": "brine_battery.stored.out",
+      "to": "brine_battery.discharge.in",
+      "resource": "brine_battery_stored",
+      "links": [
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "brine_battery_return": {
+      "from": "brine_battery.discharge.out",
+      "to": "brine_battery.return",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ]
+      ]
+    },
+    "common": {
+      "from": "power.middle",
+      "to": "power.return",
+      "resource": "power",
+      "links": []
+    },
+    "returns": {
+      "from": "brine_battery.return",
+      "to": "power.return",
+      "resource": "power",
+      "links": []
+    }
+  },
+  "title": "Three PV plants and two batteries under a construction budget",
+  "caption": "The braces show the material needed to install one unit of each plant or one unit of battery space. Only the arrows carry operating flows. We can build any combination of the five installations.",
+  "alt": "The mono, poly and thin-film PV plants feed a shared electricity balance. Two batteries can charge and discharge. Each brace identifies the material required per unit of installed size.",
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "layers": [
+      "site",
+      "operations",
+      "resources",
+      "boundaries",
+      "key",
+      "construction"
+    ],
+    "nodes": [
+      "mono_pv",
+      "poly_pv",
+      "thin_film_pv",
+      "rock_battery",
+      "brine_battery"
+    ],
+    "edges": [
+      "sun",
+      "load",
+      "mono_pv_input",
+      "mono_pv_power",
+      "poly_pv_input",
+      "poly_pv_power",
+      "thin_film_pv_input",
+      "thin_film_pv_power",
+      "rock_battery_charge",
+      "rock_battery_store",
+      "rock_battery_draw",
+      "rock_battery_return",
+      "brine_battery_charge",
+      "brine_battery_store",
+      "brine_battery_draw",
+      "brine_battery_return",
+      "common",
+      "returns"
+    ],
+    "boundary": [
+      "site.sun",
+      "site.electricity"
+    ],
+    "rails": [
+      "sun",
+      "power"
+    ],
+    "junctions": [
+      "sun.mono_pv",
+      "sun.middle",
+      "sun.thin_film_pv",
+      "power.top",
+      "power.middle",
+      "power.poly",
+      "power.battery",
+      "power.film",
+      "power.brine",
+      "power.return",
+      "rock_battery.return",
+      "brine_battery.return"
+    ],
+    "annotations": [
+      "power",
+      "load",
+      "sun",
+      "title",
+      "basis",
+      "mono_pv_use",
+      "poly_pv_use",
+      "thin_film_pv_use",
+      "rock_battery_use",
+      "brine_battery_use"
+    ],
+    "keys": [
+      "power_generation",
+      "energy_storage",
+      "feed",
+      "electricity"
+    ],
+    "braces": [
+      "mono_pv",
+      "poly_pv",
+      "thin_film_pv",
+      "rock_battery",
+      "brine_battery"
+    ],
+    "joined": [
+      "common",
+      "returns"
+    ]
+  },
+  "construction": {
+    "mono_pv": {
+      "material": "m.monocrystalline",
+      "coefficient": 0.4,
+      "source": "m.mono_pv.capacity",
+      "cell": "cell-3"
+    },
+    "poly_pv": {
+      "material": "m.polycrystalline",
+      "coefficient": 0.36,
+      "source": "m.poly_pv.capacity",
+      "cell": "cell-3"
+    },
+    "thin_film_pv": {
+      "material": "m.cdte",
+      "coefficient": 0.02,
+      "source": "m.thin_film_pv.capacity",
+      "cell": "cell-3"
+    },
+    "rock_battery": {
+      "material": "m.rock_lithium",
+      "coefficient": 20,
+      "source": "m.rock_battery.capacity",
+      "cell": "cell-3"
+    },
+    "brine_battery": {
+      "material": "m.brine_lithium",
+      "coefficient": 20,
+      "source": "m.brine_battery.capacity",
+      "cell": "cell-3"
+    }
+  }
+}

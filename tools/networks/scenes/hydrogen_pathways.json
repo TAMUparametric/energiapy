@@ -1,0 +1,275 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "commit": "43cae0ce18a395a4421c0ef3096945063e7b6342",
+    "notebook": "docs/examples/case_studies/hydrogen_pathways.ipynb",
+    "site": "m.network",
+    "time": "Each of three sampled years represents 8,760 hours.",
+    "locate": "cell-3"
+  },
+  "variant": "Both routes can supply one hydrogen load. Reformer carbon leaves as vented or sequestered CO₂. The sequestration credit changes the objective only.",
+  "scope": "All operating connections in the portfolio. The two restricted designs keep just the upper or lower production route. Installed capacity, additions and credits have no separate physical flows.",
+  "layout": "hydrogen-pathways-v1",
+  "resources": {
+    "solar": {
+      "code": "m.solar",
+      "family": "feed",
+      "period": "m.year"
+    },
+    "gas": {
+      "code": "m.gas",
+      "family": "feed",
+      "period": "m.year"
+    },
+    "power": {
+      "code": "m.power",
+      "family": "electricity",
+      "period": "m.year"
+    },
+    "hydrogen": {
+      "code": "m.hydrogen",
+      "family": "hydrogen",
+      "period": "m.year"
+    },
+    "vented_co2": {
+      "code": "m.vented_co2",
+      "family": "carbon",
+      "period": "m.year"
+    },
+    "captured_co2": {
+      "code": "m.captured_co2",
+      "family": "carbon",
+      "period": "m.year"
+    },
+    "sequestered_co2": {
+      "code": "m.sequestered_co2",
+      "family": "carbon",
+      "period": "m.year"
+    }
+  },
+  "operations": {
+    "pv": {
+      "code": "m.pv",
+      "cell": "cell-3"
+    },
+    "electrolyzer": {
+      "code": "m.electrolyzer",
+      "cell": "cell-3"
+    },
+    "reformer": {
+      "code": "m.reformer",
+      "cell": "cell-3"
+    },
+    "sequestration": {
+      "code": "m.sequestration",
+      "cell": "cell-3"
+    }
+  },
+  "edges": {
+    "solar": {
+      "from": "site.solar",
+      "to": "pv.in",
+      "resource": "solar",
+      "links": [
+        [
+          "consume",
+          "cell-3"
+        ],
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "solar_power": {
+      "from": "pv.out",
+      "to": "electrolyzer.power",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ],
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "electrolysis": {
+      "from": "electrolyzer.out",
+      "to": "hydrogen.top",
+      "resource": "hydrogen",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ]
+      ]
+    },
+    "reforming": {
+      "from": "reformer.out",
+      "to": "hydrogen.lower",
+      "resource": "hydrogen",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ]
+      ]
+    },
+    "supply": {
+      "from": "hydrogen.top",
+      "to": "site.demand",
+      "resource": "hydrogen",
+      "links": [
+        [
+          "release",
+          "cell-3"
+        ]
+      ]
+    },
+    "gas": {
+      "from": "site.gas",
+      "to": "reformer.gas",
+      "resource": "gas",
+      "links": [
+        [
+          "consume",
+          "cell-3"
+        ],
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "vent": {
+      "from": "reformer.vent",
+      "to": "site.vent",
+      "resource": "vented_co2",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ],
+        [
+          "release",
+          "cell-3"
+        ]
+      ]
+    },
+    "capture": {
+      "from": "reformer.capture",
+      "to": "sequestration.in",
+      "resource": "captured_co2",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ],
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "store": {
+      "from": "sequestration.out",
+      "to": "site.store",
+      "resource": "sequestered_co2",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ],
+        [
+          "release",
+          "cell-3"
+        ]
+      ]
+    }
+  },
+  "title": "Hydrogen from electrolysis and gas reforming",
+  "caption": "The portfolio can use both routes. Green uses just PV and electrolysis. Blue uses reforming and sequestration. Only the carbon dioxide leaving the sequestration process earns a credit.",
+  "alt": "Solar power drives an electrolyzer. A reformer uses gas, vents part of its carbon dioxide and sends captured carbon dioxide to sequestration. Both routes feed the same hydrogen delivery.",
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "layers": [
+      "site",
+      "operations",
+      "resources",
+      "boundaries",
+      "key"
+    ],
+    "nodes": [
+      "pv",
+      "electrolyzer",
+      "reformer",
+      "sequestration"
+    ],
+    "edges": [
+      "solar",
+      "solar_power",
+      "electrolysis",
+      "reforming",
+      "supply",
+      "gas",
+      "vent",
+      "capture",
+      "store"
+    ],
+    "boundary": [
+      "site.solar",
+      "site.demand",
+      "site.gas",
+      "site.vent",
+      "site.store"
+    ],
+    "rails": [
+      "hydrogen"
+    ],
+    "junctions": [
+      "hydrogen.top",
+      "hydrogen.lower"
+    ],
+    "annotations": [
+      "solar",
+      "electricity",
+      "hydrogen",
+      "gas",
+      "vented",
+      "stored",
+      "green",
+      "blue",
+      "captured"
+    ],
+    "keys": [
+      "power_generation",
+      "dec_production",
+      "carbon_management",
+      "feed",
+      "electricity",
+      "hydrogen",
+      "carbon"
+    ]
+  },
+  "pathways": {
+    "Green": [
+      "pv",
+      "electrolyzer"
+    ],
+    "Blue": [
+      "reformer",
+      "sequestration"
+    ],
+    "Portfolio": [
+      "pv",
+      "electrolyzer",
+      "reformer",
+      "sequestration"
+    ]
+  }
+}

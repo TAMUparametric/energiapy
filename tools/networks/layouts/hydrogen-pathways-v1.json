@@ -1,0 +1,245 @@
+{
+  "family": "hydrogen-pathways-v1",
+  "frames": {
+    "full": {
+      "viewport": [
+        0,
+        0,
+        720,
+        365
+      ],
+      "site": [
+        74,
+        12,
+        525,
+        261
+      ],
+      "keys_y": 307
+    }
+  },
+  "nodes": {
+    "reformer": {
+      "box": [
+        294,
+        150,
+        124,
+        76
+      ],
+      "at": [
+        356.0,
+        188.0
+      ],
+      "label": "Reformer\nwith capture",
+      "pattern": "dec_production",
+      "size": 12.5
+    },
+    "sequestration": {
+      "box": [
+        449,
+        195,
+        137,
+        58
+      ],
+      "at": [
+        517.5,
+        224.0
+      ],
+      "label": "Sequestration",
+      "pattern": "carbon_management",
+      "size": 12.5
+    }
+  },
+  "ports": {
+    "hydrogen.top": [
+      462,
+      60
+    ],
+    "reformer.out": [
+      418,
+      165
+    ],
+    "hydrogen.lower": [
+      462,
+      165
+    ],
+    "site.demand": [
+      621,
+      60
+    ],
+    "site.gas": [
+      51,
+      188
+    ],
+    "reformer.gas": [
+      294,
+      188
+    ],
+    "reformer.vent": [
+      356,
+      226
+    ],
+    "site.vent": [
+      356,
+      285
+    ],
+    "reformer.capture": [
+      418,
+      209
+    ],
+    "sequestration.in": [
+      449,
+      224
+    ],
+    "sequestration.out": [
+      586,
+      224
+    ],
+    "site.store": [
+      621,
+      224
+    ]
+  },
+  "bends": {
+    "capture": [
+      [
+        433,
+        209
+      ],
+      [
+        433,
+        224
+      ]
+    ]
+  },
+  "rails": {
+    "hydrogen": [
+      "hydrogen.top",
+      "hydrogen.lower"
+    ]
+  },
+  "keys": {
+    "power_generation": {
+      "at": [
+        52,
+        17
+      ]
+    },
+    "dec_production": {
+      "at": [
+        232,
+        17
+      ],
+      "label": "Hydrogen production"
+    },
+    "carbon_management": {
+      "at": [
+        432,
+        17
+      ]
+    },
+    "feed": {
+      "at": [
+        52,
+        48
+      ]
+    },
+    "electricity": {
+      "at": [
+        232,
+        48
+      ]
+    },
+    "hydrogen": {
+      "at": [
+        395,
+        48
+      ]
+    },
+    "carbon": {
+      "at": [
+        550,
+        48
+      ]
+    }
+  },
+  "annotations": {
+    "electricity": {
+      "at": [
+        255,
+        43
+      ],
+      "label": "Power"
+    },
+    "hydrogen": {
+      "at": [
+        670,
+        60
+      ],
+      "label": "Hydrogen\ndelivery"
+    },
+    "gas": {
+      "at": [
+        24,
+        188
+      ],
+      "label": "Gas"
+    },
+    "vented": {
+      "at": [
+        343,
+        294
+      ],
+      "label": "Vented CO$_2$",
+      "align": "right"
+    },
+    "stored": {
+      "at": [
+        670,
+        224
+      ],
+      "label": "Stored\nCO$_2$"
+    },
+    "green": {
+      "at": [
+        155,
+        116
+      ],
+      "label": "Green route",
+      "accent": true,
+      "bold": true
+    },
+    "blue": {
+      "at": [
+        155,
+        169
+      ],
+      "label": "Blue route",
+      "accent": true,
+      "bold": true
+    },
+    "captured": {
+      "at": [
+        409,
+        249
+      ],
+      "label": "Captured\nCO$_2$",
+      "size": 11.5
+    }
+  },
+  "carrier_anchors": {
+    "nodes": [
+      "pv",
+      "electrolyzer"
+    ],
+    "ports": [
+      "site.solar",
+      "pv.in",
+      "pv.out",
+      "electrolyzer.power",
+      "electrolyzer.out"
+    ],
+    "annotations": [
+      "solar"
+    ]
+  }
+}
