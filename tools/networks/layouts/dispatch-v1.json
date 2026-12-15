@@ -1,0 +1,29 @@
+{
+  "family": "dispatch-v1",
+  "carrier_anchors": {
+    "ports": ["power.middle", "site.electricity"],
+    "annotations": ["power"]
+  },
+  "frames": {
+    "full": {"viewport": [0, 0, 720, 244], "site": [74, 42, 525, 150], "keys_y": 216}
+  },
+  "nodes": {
+    "thermal": {"box": [94, 115, 122, 62], "pattern": "power_generation", "label": "Thermal\nunit", "at": [155, 146]}
+  },
+  "ports": {
+    "site.fuel": [51, 146], "thermal.in": [94, 146], "thermal.out": [216, 146], "site.backup": [252, 29]
+  },
+  "bends": {},
+  "annotations": {
+    "fuel": {"label": "Fuel", "at": [25, 146]},
+    "backup": {"label": "Backup electricity", "at": [252, 14]},
+    "demand": {"label": "Fixed\ndelivery", "at": [670, 146]},
+    "initial": {"label": "Initially off, with zero output.", "at": [425, 66], "bold": true, "accent": true},
+    "ramp": {"label": "Limit each hourly change to 8 or 2 MWh.", "at": [425, 91]}
+  },
+  "keys": {
+    "power_generation": {"at": [78, 0]},
+    "feed": {"at": [291, 0], "label": "Fuel"},
+    "electricity": {"at": [450, 0]}
+  }
+}

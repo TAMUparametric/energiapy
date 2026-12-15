@@ -18,6 +18,8 @@ make that choice and account for the materials used in construction.
    Material and operating modes <material_process_modes>
    Seattle to Topeka <seattle_topeka>
    Weighted representative periods <temporal_clustering>
+   Weather to dispatch <weather_to_dispatch>
+   Custom scores and solution recovery <solution_workflow>
 
 For a spatial model, try :doc:`Seattle to Topeka <seattle_topeka>`.
 There we have to decide how much to ship along each route. For a

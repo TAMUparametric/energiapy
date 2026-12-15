@@ -115,9 +115,7 @@ Callable external packages are available for:
 
 # Interface 
 
-Energia is optimized for use in jupyter notebooks. Note that some of these functionalities 
-are available in [Energia<2.0.0](https://github.com/TAMUparametric/energiapy/tree/v1.0.7) 
-and are being ported to the 2.0 interface. 
+You can build, solve and inspect an Energia model in a Jupyter notebook.
 
 ## Exporting example notebooks
 

@@ -1,0 +1,290 @@
+{
+  "frames": {
+    "full": {
+      "viewport": [0, 0, 720, 605],
+      "groups": {
+        "market": [151, 340, 443, 211]
+      },
+      "keys_y": 579
+    }
+  },
+  "nodes": {
+    "node_1": {
+      "box": [56, 158, 100, 48],
+      "pattern": "purchase",
+      "label": "Depot 1",
+      "at": [106, 182],
+      "size": 12
+    },
+    "node_2": {
+      "box": [56, 58, 100, 48],
+      "pattern": "relay",
+      "label": "2",
+      "at": [106, 82],
+      "size": 12
+    },
+    "node_3": {
+      "box": [211, 158, 100, 48],
+      "pattern": "relay",
+      "label": "3",
+      "at": [261, 182],
+      "size": 12
+    },
+    "node_4": {
+      "box": [366, 158, 100, 48],
+      "pattern": "relay",
+      "label": "4",
+      "at": [416, 182],
+      "size": 12
+    },
+    "node_5": {
+      "box": [564, 158, 100, 48],
+      "pattern": "dispatch",
+      "label": "Market 5",
+      "at": [614, 182],
+      "size": 12
+    },
+    "node_6": {
+      "box": [366, 264, 100, 48],
+      "pattern": "purchase",
+      "label": "Depot 6",
+      "at": [416, 288],
+      "size": 12
+    },
+    "node_7": {
+      "box": [564, 264, 100, 48],
+      "pattern": "relay",
+      "label": "7",
+      "at": [614, 288],
+      "size": 12
+    },
+    "warehouse": {
+      "box": [174, 370, 130, 46],
+      "pattern": "materials",
+      "label": "Warehouse",
+      "at": [239, 393],
+      "size": 12
+    },
+    "backup": {
+      "box": [174, 446, 130, 46],
+      "pattern": "materials",
+      "label": "Backup",
+      "at": [239, 469],
+      "size": 12
+    },
+    "stock": {
+      "box": [424, 444, 130, 46],
+      "pattern": "stored",
+      "label": "Inventory",
+      "at": [489, 467],
+      "size": 12
+    }
+  },
+  "ports": {
+    "route_1_2.out": [99, 158],
+    "route_1_2.in": [99, 106],
+    "route_2_1.out": [113, 106],
+    "route_2_1.in": [113, 158],
+    "route_1_3.out": [156, 175],
+    "route_1_3.in": [211, 175],
+    "route_3_1.out": [211, 189],
+    "route_3_1.in": [156, 189],
+    "route_2_4.out": [156, 75],
+    "route_2_4.in": [423, 158],
+    "route_4_2.out": [409, 158],
+    "route_4_2.in": [156, 89],
+    "route_2_5.out": [99, 58],
+    "route_2_5.in": [621, 158],
+    "route_5_2.out": [607, 158],
+    "route_5_2.in": [113, 58],
+    "route_3_4.out": [311, 175],
+    "route_3_4.in": [366, 175],
+    "route_4_3.out": [366, 189],
+    "route_4_3.in": [311, 189],
+    "route_4_5.out": [466, 175],
+    "route_4_5.in": [564, 175],
+    "route_5_4.out": [564, 189],
+    "route_5_4.in": [466, 189],
+    "route_6_4.out": [409, 264],
+    "route_6_4.in": [409, 206],
+    "route_4_6.out": [423, 206],
+    "route_4_6.in": [423, 264],
+    "route_4_7.out": [446, 206],
+    "route_4_7.in": [564, 289],
+    "route_7_4.out": [564, 275],
+    "route_7_4.in": [457, 206],
+    "route_7_5.out": [607, 264],
+    "route_7_5.in": [607, 206],
+    "route_5_7.out": [621, 206],
+    "route_5_7.in": [621, 264],
+    "site.raw1": [42, 182],
+    "node_1.supply": [56, 182],
+    "site.raw6": [307, 288],
+    "node_6.supply": [366, 288],
+    "site.arrivals": [136, 393],
+    "warehouse.raw": [174, 393],
+    "warehouse.finished": [304, 393],
+    "site.purchase": [136, 469],
+    "backup.in": [174, 469],
+    "backup.out": [304, 469],
+    "goods.backup": [359, 393],
+    "goods.to_stock": [453, 393],
+    "goods.return": [525, 393],
+    "stock.in": [453, 444],
+    "stock.out": [525, 444],
+    "site.delivery": [609, 393]
+  },
+  "bends": {
+    "route_2_4": [
+      [423, 75]
+    ],
+    "route_4_2": [
+      [409, 89]
+    ],
+    "route_2_5": [
+      [99, 13],
+      [621, 13]
+    ],
+    "route_5_2": [
+      [607, 27],
+      [113, 27]
+    ],
+    "route_4_7": [
+      [446, 228],
+      [506, 228],
+      [506, 289]
+    ],
+    "route_7_4": [
+      [520, 275],
+      [520, 214],
+      [457, 214]
+    ],
+    "backup_output": [
+      [359, 469]
+    ]
+  },
+  "annotations": {
+    "shipment": {
+      "label": "Raw material routes",
+      "at": [277, 50],
+      "bold": true,
+      "accent": true,
+      "size": 13
+    },
+    "regular": {
+      "label": "Raw",
+      "at": [22, 182]
+    },
+    "depot6": {
+      "label": "Raw",
+      "at": [284, 288]
+    },
+    "affected": {
+      "label": "Closed in\nperiods 2 and 3",
+      "at": [515, 118],
+      "size": 11,
+      "bold": true,
+      "accent": true
+    },
+    "which": {
+      "label": "4 $\\longrightarrow$ 5",
+      "at": [515, 158],
+      "bold": true,
+      "size": 11
+    },
+    "detour": {
+      "label": "Via 7",
+      "at": [552, 244],
+      "size": 11
+    },
+    "inside": {
+      "label": "Inside market 5",
+      "at": [360, 340],
+      "bold": true,
+      "accent": true,
+      "size": 13,
+      "clear": true
+    },
+    "raw_in": {
+      "label": "Raw arrivals",
+      "at": [84, 393]
+    },
+    "emergency": {
+      "label": "Emergency\npurchases",
+      "at": [84, 469]
+    },
+    "demand": {
+      "label": "Deliveries",
+      "at": [655, 393]
+    },
+    "bound": {
+      "label": "Inventory $\\leq$ 50 $\\times$ capacity",
+      "at": [489, 508],
+      "size": 11
+    },
+    "cap": {
+      "label": "Capacity $\\leq$ 50",
+      "at": [489, 531],
+      "size": 11
+    }
+  },
+  "patterns": {
+    "purchase": {
+      "color": "gray",
+      "hatch": "------",
+      "label": "Purchase"
+    },
+    "dispatch": {
+      "color": "blue",
+      "hatch": "||||||",
+      "label": "Dispatch"
+    },
+    "relay": {
+      "color": "gray",
+      "hatch": "..",
+      "label": "Transit"
+    },
+    "stored": {
+      "color": "black",
+      "hatch": "OOOO",
+      "label": "Stock"
+    }
+  },
+  "lines": {
+    "raw": {
+      "color": "#191919",
+      "dash": [],
+      "label": "Raw material"
+    },
+    "supply": {
+      "color": "#555555",
+      "dash": [7, 2.5],
+      "label": "Supply"
+    },
+    "finished": {
+      "color": "#416C88",
+      "dash": [5, 2, 1, 2],
+      "label": "Finished goods"
+    }
+  },
+  "keys": {
+    "purchase": {
+      "at": [27, 0],
+      "label": "Depot"
+    },
+    "relay": {
+      "at": [145, 0]
+    },
+    "dispatch": {
+      "at": [264, 0],
+      "label": "Market"
+    },
+    "raw": {
+      "at": [384, 0]
+    },
+    "finished": {
+      "at": [541, 0]
+    }
+  },
+  "family": "ivanov-v1"
+}

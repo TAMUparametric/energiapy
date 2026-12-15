@@ -22,6 +22,7 @@ release = '2.3.0'
 html_logo = "_static/energia-logo-light.png"
 html_title = "Energia"
 html_theme_options = {
+    "max_navbar_depth": 6,
     "repository_url": "https://github.com/TAMUparametric/energiapy",
     "logo": {
         "image_light": "_static/energia-logo-light.png",

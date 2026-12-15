@@ -1,0 +1,243 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "commit": "43cae0ce18a395a4421c0ef3096945063e7b6342",
+    "notebook": "docs/examples/case_studies/parametric_hydrogen.ipynb",
+    "site": "m.network",
+    "time": "One operating period.",
+    "locate": "cell-1"
+  },
+  "variant": "One network for both evaluated realizations with fixed solar and wind input bounds.",
+  "scope": "Complete operating network in one period. Demand and the available water bound are parameter inputs. Oxygen leaves as a by-product. No storage or outside electricity supply.",
+  "layout": "parametric-hydrogen-v1",
+  "resources": {
+    "sun": {
+      "code": "m.sun",
+      "family": "feed"
+    },
+    "wind": {
+      "code": "m.wind",
+      "family": "feed"
+    },
+    "power": {
+      "code": "m.power",
+      "family": "electricity"
+    },
+    "water": {
+      "code": "m.water",
+      "family": "water"
+    },
+    "oxygen": {
+      "code": "m.oxygen",
+      "family": "oxygen"
+    },
+    "hydrogen": {
+      "code": "m.hydrogen",
+      "family": "hydrogen"
+    }
+  },
+  "operations": {
+    "pv": {
+      "code": "m.pv",
+      "cell": "cell-1"
+    },
+    "wind_farm": {
+      "code": "m.wind_farm",
+      "cell": "cell-1"
+    },
+    "electrolyzer": {
+      "code": "m.electrolyzer",
+      "cell": "cell-1"
+    }
+  },
+  "edges": {
+    "sun_feed": {
+      "from": "site.solar",
+      "to": "pv.in",
+      "resource": "sun",
+      "links": [
+        [
+          "consume",
+          "cell-1"
+        ],
+        [
+          "expend",
+          "cell-1"
+        ]
+      ]
+    },
+    "sun_power": {
+      "from": "pv.out",
+      "to": "power.top",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "cell-1"
+        ]
+      ]
+    },
+    "wind_feed": {
+      "from": "site.wind",
+      "to": "wind_farm.in",
+      "resource": "wind",
+      "links": [
+        [
+          "consume",
+          "cell-1"
+        ],
+        [
+          "expend",
+          "cell-1"
+        ]
+      ]
+    },
+    "wind_power": {
+      "from": "wind_farm.out",
+      "to": "power.middle",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "cell-1"
+        ]
+      ]
+    },
+    "electrolysis": {
+      "from": "power.top",
+      "to": "electrolyzer.power",
+      "resource": "power",
+      "links": [
+        [
+          "expend",
+          "cell-1"
+        ]
+      ]
+    },
+    "water": {
+      "from": "site.water",
+      "to": "electrolyzer.water",
+      "resource": "water",
+      "links": [
+        [
+          "consume",
+          "cell-1"
+        ],
+        [
+          "expend",
+          "cell-1"
+        ]
+      ]
+    },
+    "hydrogen": {
+      "from": "electrolyzer.out",
+      "to": "site.load",
+      "resource": "hydrogen",
+      "links": [
+        [
+          "produce",
+          "cell-1"
+        ],
+        [
+          "release",
+          "cell-1"
+        ]
+      ]
+    },
+    "oxygen": {
+      "from": "electrolyzer.oxygen",
+      "to": "site.oxygen",
+      "resource": "oxygen",
+      "links": [
+        [
+          "produce",
+          "cell-1"
+        ],
+        [
+          "release",
+          "cell-1"
+        ]
+      ]
+    }
+  },
+  "title": "Hydrogen demand and available water",
+  "caption": "We can change the minimum hydrogen delivery and the water available to the electrolyzer. The limits on sunshine and wind stay fixed.",
+  "alt": "Solar and wind generators supply electricity to an electrolyzer. The water input has a variable upper bound. Hydrogen has a variable minimum delivery. Oxygen leaves as a by-product.",
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "layers": [
+      "site",
+      "operations",
+      "resources",
+      "boundaries",
+      "key"
+    ],
+    "nodes": [
+      "pv",
+      "wind_farm",
+      "electrolyzer"
+    ],
+    "edges": [
+      "sun_feed",
+      "sun_power",
+      "wind_feed",
+      "wind_power",
+      "electrolysis",
+      "water",
+      "hydrogen",
+      "oxygen"
+    ],
+    "boundary": [
+      "site.solar",
+      "site.wind",
+      "site.water",
+      "site.load",
+      "site.oxygen"
+    ],
+    "rails": [
+      "power"
+    ],
+    "junctions": [
+      "power.top",
+      "power.middle"
+    ],
+    "annotations": [
+      "solar",
+      "wind",
+      "power",
+      "hydrogen",
+      "demand",
+      "water",
+      "oxygen"
+    ],
+    "keys": [
+      "power_generation",
+      "dec_production",
+      "feed",
+      "electricity",
+      "hydrogen",
+      "water",
+      "oxygen"
+    ]
+  },
+  "parameters": {
+    "hydrogen": {
+      "code": "m.program.demand",
+      "domain": [
+        0.5,
+        2.5
+      ],
+      "cell": "cell-1"
+    },
+    "water": {
+      "code": "m.program.water_supply",
+      "domain": [
+        6,
+        28
+      ],
+      "cell": "cell-1"
+    }
+  }
+}

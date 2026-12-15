@@ -1,0 +1,135 @@
+{
+  "source": {
+    "notebook": "docs/examples/case_studies/flexible_dispatch.ipynb",
+    "repository": "TAMUparametric/energiapy",
+    "site": "m.network",
+    "time": "Six one-hour intervals (m.hour) in a day (m.day).",
+    "locate": "dispatch"
+  },
+  "variant": "Thermal generation and backup supply under ramp limits of 8 and 2 MW per hour.",
+  "layout": "dispatch-v1",
+  "operations": {
+    "thermal": {
+      "code": "m.thermal",
+      "cell": "power-balance"
+    }
+  },
+  "resources": {
+    "fuel": {
+      "code": "m.fuel",
+      "family": "feed",
+      "period": "m.hour"
+    },
+    "power": {
+      "code": "m.power",
+      "family": "electricity",
+      "period": "m.hour"
+    }
+  },
+  "edges": {
+    "fuel": {
+      "from": "site.fuel",
+      "to": "thermal.in",
+      "resource": "fuel",
+      "links": [
+        [
+          "consume",
+          "power-balance"
+        ],
+        [
+          "expend",
+          "power-balance"
+        ]
+      ]
+    },
+    "generation": {
+      "from": "thermal.out",
+      "to": "power.middle",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "power-balance"
+        ]
+      ]
+    },
+    "backup": {
+      "from": "site.backup",
+      "to": "power.middle",
+      "resource": "power",
+      "links": [
+        [
+          "consume",
+          "power-balance"
+        ]
+      ]
+    },
+    "delivery": {
+      "from": "power.middle",
+      "to": "site.electricity",
+      "resource": "power",
+      "links": [
+        [
+          "release",
+          "power-balance"
+        ]
+      ]
+    }
+  },
+  "title": "Dispatch with ramp limits",
+  "alt": "Fuel supplies a thermal unit. Its output and backup electricity meet a fixed demand. The unit starts off at zero output.",
+  "caption": "Both sources supply the same electricity balance. Only the thermal unit has a startup cost and a limit on how fast its output can change.",
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "nodes": [
+      "thermal"
+    ],
+    "edges": [
+      "fuel",
+      "generation",
+      "backup",
+      "delivery"
+    ],
+    "boundary": [
+      "site.fuel",
+      "site.backup",
+      "site.electricity"
+    ],
+    "junctions": [
+      "power.middle"
+    ],
+    "rails": [],
+    "joined": [],
+    "annotations": [
+      "fuel",
+      "backup",
+      "demand",
+      "initial",
+      "ramp"
+    ],
+    "keys": [
+      "power_generation",
+      "feed",
+      "electricity"
+    ]
+  },
+  "scope": "The same thermal unit and external supply serve the fixed load under both ramp limits. The bounds apply to changes in thermal generation.",
+  "relations": {
+    "thermal": {
+      "code": [
+        "m.thermal.operate",
+        "m.thermal.rampup",
+        "m.thermal.rampdown",
+        "m.program.startup"
+      ],
+      "cells": [
+        "power-balance",
+        "transitions",
+        "dispatch",
+        "solve"
+      ]
+    }
+  }
+}

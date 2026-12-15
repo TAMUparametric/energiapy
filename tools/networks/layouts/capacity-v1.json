@@ -1,0 +1,38 @@
+{
+  "family": "capacity-v1",
+  "frames": {
+    "full": {"viewport": [0, 0, 720, 274], "site": [124, 12, 472, 90], "keys_y": 124}
+  },
+  "patterns": {
+    "conversion": {"color": "gray", "hatch": "------", "label": "Conversion"}
+  },
+  "lines": {
+    "service": {"color": "#555555", "dash": [], "label": "Service"}
+  },
+  "nodes": {
+    "plant": {"box": [270, 26, 180, 62], "pattern": "conversion", "label": "Plant", "at": [360, 57]}
+  },
+  "ports": {
+    "site.feed": [100, 57], "plant.in": [270, 57], "plant.out": [450, 57], "site.service": [620, 57]
+  },
+  "bends": {},
+  "annotations": {
+    "feed": {"label": "Feed", "at": [68, 57]},
+    "service": {"label": "Service", "at": [663, 57]},
+    "stock": {"label": "Annual capacity", "at": [360, 164], "accent": true, "bold": true, "size": 14},
+    "opening": {"label": "Opening stock", "at": [100, 199], "bold": true},
+    "addition": {"label": "Additions", "at": [280, 199], "bold": true},
+    "retirement": {"label": "Retirements", "at": [442, 199], "bold": true},
+    "closing": {"label": "Installed stock", "at": [620, 199], "bold": true},
+    "plus": {"label": "$+$", "at": [197, 199], "size": 15},
+    "minus": {"label": "$-$", "at": [355, 199], "size": 15},
+    "becomes": {"label": "$\\longrightarrow$", "at": [530, 199], "size": 14},
+    "initial": {"label": "Start with 2 units. Retire at most the opening stock.", "at": [360, 230]},
+    "carry": {"label": "The installed stock becomes next year’s opening stock.", "at": [360, 253]}
+  },
+  "keys": {
+    "conversion": {"at": [126, 0]},
+    "feed": {"at": [302, 0], "label": "Feed"},
+    "service": {"at": [468, 0]}
+  }
+}

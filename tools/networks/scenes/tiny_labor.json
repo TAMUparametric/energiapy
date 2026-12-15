@@ -1,0 +1,66 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "commit": "43cae0ce18a395a4421c0ef3096945063e7b6342",
+    "notebook": "docs/examples/tiny.ipynb",
+    "site": "m.network",
+    "time": "One period (m.horizon).",
+    "locate": null,
+    "declaration": "2386ee5a"
+  },
+  "variant": "Two units of labor at a unit price in [7.86, 8.89].",
+  "scope": "Only labor crosses the site. Candy has no outlet and the declared sorting process has no location.",
+  "layout": "tiny-v1",
+  "resources": {
+    "mytime": {
+      "code": "m.mytime",
+      "family": "labor",
+      "period": "m.horizon"
+    }
+  },
+  "operations": {},
+  "edges": {
+    "labor": {
+      "from": "site.labor",
+      "to": "site.release",
+      "resource": "mytime",
+      "links": [
+        [
+          "consume",
+          "2386ee5a"
+        ],
+        [
+          "release",
+          "evaluate-unit-price"
+        ]
+      ]
+    }
+  },
+  "view": {
+    "name": "operating-network",
+    "frame": "labor",
+    "comparison_frame": "labor",
+    "nodes": [],
+    "edges": [
+      "labor"
+    ],
+    "boundary": [
+      "site.labor",
+      "site.release"
+    ],
+    "junctions": [],
+    "rails": [],
+    "joined": [],
+    "annotations": [
+      "supply",
+      "prices",
+      "delivery",
+      "declaration",
+      "inactive"
+    ],
+    "keys": []
+  },
+  "title": "Labor delivery at uncertain prices",
+  "caption": "How much will it cost to deliver two units of labor when we know only the range of the unit price?",
+  "alt": "Labor enters and leaves one site. Two units are required at a unit price between 7.86 and 8.89. The candy sorting process has no location and uses no labor."
+}

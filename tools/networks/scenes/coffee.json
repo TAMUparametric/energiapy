@@ -1,0 +1,299 @@
+{
+  "source": {
+    "notebook": "docs/examples/case_studies/coffee.ipynb",
+    "repository": "TAMUparametric/energiapy",
+    "site": "m.network",
+    "time": "m.day within m.week",
+    "locate": "stages"
+  },
+  "title": "Coffee production over a week",
+  "alt": "Electricity supplies all five processes from drying to brewing. Hulling releases husk, roasting releases whole beans and silverskin, and brewing uses water and releases spent grounds.",
+  "caption": "Follow the cherries from left to right. Only the roasted coffee sent to grinding reaches the brewer. The other four outlets carry coproducts.",
+  "operations": {
+    "drying": {
+      "code": "m.drying",
+      "cell": "recipe"
+    },
+    "hulling": {
+      "code": "m.hulling",
+      "cell": "recipe"
+    },
+    "roasting": {
+      "code": "m.roasting",
+      "cell": "recipes"
+    },
+    "grinding": {
+      "code": "m.grinding",
+      "cell": "brew"
+    },
+    "brewing": {
+      "code": "m.brewing",
+      "cell": "brew"
+    }
+  },
+  "resources": {
+    "cherries": {
+      "code": "m.cherries",
+      "family": "material",
+      "period": "m.day"
+    },
+    "dried_cherries": {
+      "code": "m.dried_cherries",
+      "family": "material",
+      "period": "m.day"
+    },
+    "green_beans": {
+      "code": "m.green_beans",
+      "family": "material",
+      "period": "m.day"
+    },
+    "roasted_coffee": {
+      "code": "m.roasted_coffee",
+      "family": "material",
+      "period": "m.day"
+    },
+    "grounds": {
+      "code": "m.grounds",
+      "family": "material",
+      "period": "m.day"
+    },
+    "brewed_coffee": {
+      "code": "m.brewed_coffee",
+      "family": "material",
+      "period": "m.day"
+    },
+    "husk": {
+      "code": "m.husk",
+      "family": "coproduct",
+      "period": "m.day"
+    },
+    "whole_beans": {
+      "code": "m.whole_beans",
+      "family": "coproduct",
+      "period": "m.day"
+    },
+    "silverskin": {
+      "code": "m.silverskin",
+      "family": "coproduct",
+      "period": "m.day"
+    },
+    "spent_grounds": {
+      "code": "m.spent_grounds",
+      "family": "coproduct",
+      "period": "m.day"
+    },
+    "power": {
+      "code": "m.power",
+      "family": "electricity",
+      "period": "m.day"
+    },
+    "water": {
+      "code": "m.water",
+      "family": "water",
+      "period": "m.day"
+    }
+  },
+  "edges": {
+    "cherries": {
+      "from": "site.cherries",
+      "to": "drying.in",
+      "resource": "cherries",
+      "links": [
+        ["consume", "purchases"],
+        ["expend", "recipe"]
+      ]
+    },
+    "dried_cherries": {
+      "from": "drying.out",
+      "to": "hulling.in",
+      "resource": "dried_cherries",
+      "links": [
+        ["produce", "recipe"],
+        ["expend", "recipe"]
+      ]
+    },
+    "green_beans": {
+      "from": "hulling.out",
+      "to": "roasting.in",
+      "resource": "green_beans",
+      "links": [
+        ["produce", "recipe"],
+        ["expend", "recipes"]
+      ]
+    },
+    "roasted_coffee": {
+      "from": "roasting.out",
+      "to": "grinding.in",
+      "resource": "roasted_coffee",
+      "links": [
+        ["produce", "recipes"],
+        ["expend", "brew"]
+      ]
+    },
+    "grounds": {
+      "from": "grinding.out",
+      "to": "brewing.in",
+      "resource": "grounds",
+      "links": [
+        ["produce", "brew"],
+        ["expend", "brew"]
+      ]
+    },
+    "brewed_coffee": {
+      "from": "brewing.out",
+      "to": "site.coffee",
+      "resource": "brewed_coffee",
+      "links": [
+        ["produce", "brew"],
+        ["release", "deliveries"]
+      ]
+    },
+    "husk": {
+      "from": "hulling.husk",
+      "to": "site.husk",
+      "resource": "husk",
+      "links": [
+        ["produce", "recipe"],
+        ["release", "deliveries"]
+      ]
+    },
+    "whole_beans": {
+      "from": "roasting.whole_beans",
+      "to": "site.whole_beans",
+      "resource": "whole_beans",
+      "links": [
+        ["produce", "recipes"],
+        ["release", "deliveries"]
+      ]
+    },
+    "silverskin": {
+      "from": "roasting.silverskin",
+      "to": "site.silverskin",
+      "resource": "silverskin",
+      "links": [
+        ["produce", "recipes"],
+        ["release", "deliveries"]
+      ]
+    },
+    "spent_grounds": {
+      "from": "brewing.spent_grounds",
+      "to": "site.spent_grounds",
+      "resource": "spent_grounds",
+      "links": [
+        ["produce", "brew"],
+        ["release", "deliveries"]
+      ]
+    },
+    "grid": {
+      "from": "site.power",
+      "to": "power.drying",
+      "resource": "power",
+      "links": [
+        ["consume", "purchases"]
+      ]
+    },
+    "drying_power": {
+      "from": "power.drying",
+      "to": "drying.power",
+      "resource": "power",
+      "links": [
+        ["expend", "recipe"]
+      ]
+    },
+    "hulling_power": {
+      "from": "power.hulling",
+      "to": "hulling.power",
+      "resource": "power",
+      "links": [
+        ["expend", "recipe"]
+      ]
+    },
+    "roasting_power": {
+      "from": "power.roasting",
+      "to": "roasting.power",
+      "resource": "power",
+      "links": [
+        ["expend", "recipes"]
+      ]
+    },
+    "grinding_power": {
+      "from": "power.grinding",
+      "to": "grinding.power",
+      "resource": "power",
+      "links": [
+        ["expend", "brew"]
+      ]
+    },
+    "brewing_power": {
+      "from": "power.brewing",
+      "to": "brewing.power",
+      "resource": "power",
+      "links": [
+        ["expend", "brew"]
+      ]
+    },
+    "water": {
+      "from": "site.water",
+      "to": "brewing.water",
+      "resource": "water",
+      "links": [
+        ["consume", "purchases"],
+        ["expend", "brew"]
+      ]
+    }
+  },
+  "layout": "coffee-v1",
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "nodes": ["drying", "hulling", "roasting", "grinding", "brewing"],
+    "edges": [
+      "cherries",
+      "dried_cherries",
+      "green_beans",
+      "roasted_coffee",
+      "grounds",
+      "brewed_coffee",
+      "husk",
+      "whole_beans",
+      "silverskin",
+      "spent_grounds",
+      "grid",
+      "drying_power",
+      "hulling_power",
+      "roasting_power",
+      "grinding_power",
+      "brewing_power",
+      "water"
+    ],
+    "boundary": [
+      "site.cherries",
+      "site.coffee",
+      "site.husk",
+      "site.whole_beans",
+      "site.silverskin",
+      "site.spent_grounds",
+      "site.power",
+      "site.water"
+    ],
+    "junctions": ["power.hulling", "power.roasting", "power.grinding"],
+    "rails": ["power"],
+    "joined": ["grid"],
+    "annotations": [
+      "power",
+      "water",
+      "cherries",
+      "dried",
+      "green",
+      "roast",
+      "grounds",
+      "coffee",
+      "husk",
+      "beans",
+      "skin",
+      "spent"
+    ],
+    "keys": ["materials", "material", "coproduct", "electricity", "water"]
+  }
+}

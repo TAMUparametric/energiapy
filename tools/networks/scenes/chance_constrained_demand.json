@@ -1,0 +1,206 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "commit": "43cae0ce18a395a4421c0ef3096945063e7b6342",
+    "notebook": "docs/examples/case_studies/chance_constrained_demand.ipynb",
+    "site": "m.network",
+    "time": "m.block, four six-hour blocks in m.day",
+    "locate": "cell-3"
+  },
+  "variant": "The same three available plants and one delivery point for all four per-block service targets.",
+  "scope": "Complete supply network. A service probability sets the minimum electricity delivery in each six-hour block. Each plant can be sized up to 100 MW.",
+  "layout": "chance-constrained-demand-v1",
+  "resources": {
+    "sun": {
+      "code": "m.sun",
+      "family": "feed"
+    },
+    "wind": {
+      "code": "m.wind",
+      "family": "feed"
+    },
+    "gas": {
+      "code": "m.gas",
+      "family": "feed"
+    },
+    "power": {
+      "code": "m.power",
+      "family": "electricity"
+    }
+  },
+  "operations": {
+    "pv": {
+      "code": "m.pv",
+      "cell": "cell-3"
+    },
+    "wind_farm": {
+      "code": "m.wind_farm",
+      "cell": "cell-3"
+    },
+    "gas_generator": {
+      "code": "m.gas_plant",
+      "cell": "cell-3"
+    }
+  },
+  "edges": {
+    "sun_feed": {
+      "from": "site.solar",
+      "to": "pv.in",
+      "resource": "sun",
+      "links": [
+        [
+          "consume",
+          "cell-3"
+        ],
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "sun_power": {
+      "from": "pv.out",
+      "to": "power.top",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ]
+      ]
+    },
+    "wind_feed": {
+      "from": "site.wind",
+      "to": "wind_farm.in",
+      "resource": "wind",
+      "links": [
+        [
+          "consume",
+          "cell-3"
+        ],
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "wind_power": {
+      "from": "wind_farm.out",
+      "to": "power.middle",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ]
+      ]
+    },
+    "gas_feed": {
+      "from": "site.gas",
+      "to": "gas_generator.in",
+      "resource": "gas",
+      "links": [
+        [
+          "consume",
+          "cell-3"
+        ],
+        [
+          "expend",
+          "cell-3"
+        ]
+      ]
+    },
+    "gas_power": {
+      "from": "gas_generator.out",
+      "to": "power.lower",
+      "resource": "power",
+      "links": [
+        [
+          "produce",
+          "cell-3"
+        ]
+      ]
+    },
+    "serve": {
+      "from": "power.middle",
+      "to": "site.electricity",
+      "resource": "power",
+      "links": [
+        [
+          "release",
+          "cell-3"
+        ]
+      ]
+    }
+  },
+  "title": "Serving a block of uncertain electricity demand",
+  "caption": "All three generators can supply the load. We choose a service target and apply it separately to each of the four blocks.",
+  "alt": "Sun, wind and gas feed three generators that supply a common electricity load. The minimum scheduled delivery depends on the chosen quantile in each six-hour block.",
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "layers": [
+      "site",
+      "operations",
+      "resources",
+      "boundaries",
+      "key"
+    ],
+    "nodes": [
+      "pv",
+      "wind_farm",
+      "gas_generator"
+    ],
+    "edges": [
+      "sun_feed",
+      "sun_power",
+      "wind_feed",
+      "wind_power",
+      "gas_feed",
+      "gas_power",
+      "serve"
+    ],
+    "boundary": [
+      "site.solar",
+      "site.wind",
+      "site.gas",
+      "site.electricity"
+    ],
+    "rails": [
+      "power"
+    ],
+    "junctions": [
+      "power.top",
+      "power.middle",
+      "power.lower"
+    ],
+    "annotations": [
+      "solar",
+      "wind",
+      "gas",
+      "power",
+      "load",
+      "target",
+      "level",
+      "bound",
+      "quantile"
+    ],
+    "keys": [
+      "power_generation",
+      "feed",
+      "electricity"
+    ]
+  },
+  "service": {
+    "code": "distribution.inv_cdf(probability)",
+    "cell": "cell-3",
+    "each": "m.block",
+    "targets": [
+      0.5,
+      0.9,
+      0.95,
+      0.99
+    ]
+  }
+}

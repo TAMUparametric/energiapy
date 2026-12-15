@@ -1,0 +1,120 @@
+{
+  "source": {
+    "repository": "TAMUparametric/energiapy",
+    "notebook": "docs/examples/material_process_modes.ipynb",
+    "site": "h2.network",
+    "time": "Four hours (h2.hour) in a model day (h2.day).",
+    "locate": "limit-technologies"
+  },
+  "variant": "Choose one electrolyzer technology and limit hourly operation by that technology's capacity.",
+  "scope": "One electricity input and fixed hydrogen deliveries. The brace shows mutually exclusive construction choices and their materials.",
+  "layout": "electrolyzer-modes-v1",
+  "resources": {
+    "power": {
+      "code": "h2.power",
+      "family": "electricity",
+      "period": "h2.hour"
+    },
+    "hydrogen": {
+      "code": "h2.hydrogen",
+      "family": "hydrogen",
+      "period": "h2.hour"
+    }
+  },
+  "operations": {
+    "electrolyzer": {
+      "code": "h2.electrolyzer",
+      "cell": "two-technologies"
+    }
+  },
+  "edges": {
+    "electricity": {
+      "from": "site.power",
+      "to": "electrolyzer.power",
+      "resource": "power",
+      "links": [
+        [
+          "consume",
+          "hourly-load"
+        ],
+        [
+          "expend",
+          "two-technologies"
+        ]
+      ]
+    },
+    "production": {
+      "from": "electrolyzer.out",
+      "to": "site.hydrogen",
+      "resource": "hydrogen",
+      "links": [
+        [
+          "produce",
+          "two-technologies"
+        ],
+        [
+          "release",
+          "hourly-load"
+        ]
+      ]
+    }
+  },
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "layers": [
+      "site",
+      "operations",
+      "resources",
+      "boundaries",
+      "key",
+      "construction"
+    ],
+    "nodes": [
+      "electrolyzer"
+    ],
+    "edges": [
+      "electricity",
+      "production"
+    ],
+    "boundary": [
+      "site.power",
+      "site.hydrogen"
+    ],
+    "rails": [],
+    "junctions": [],
+    "annotations": [
+      "power",
+      "hydrogen",
+      "standard",
+      "efficient"
+    ],
+    "keys": [
+      "dec_production",
+      "electricity",
+      "hydrogen"
+    ],
+    "braces": [
+      "electrolyzer"
+    ]
+  },
+  "title": "Choose one technology to supply hydrogen",
+  "caption": "We build one electrolyzer. Its construction determines both the materials we use and the electricity we need per tonne of hydrogen.",
+  "alt": "The electrolyzer uses purchased electricity to supply hydrogen. Standard construction takes steel alone. Efficient construction also takes membrane.",
+  "construction": {
+    "electrolyzer": {
+      "code": "h2.electrolyzer.construction",
+      "cell": "two-technologies",
+      "modes": [
+        {
+          "steel": 2
+        },
+        {
+          "steel": 1,
+          "membrane": 0.5
+        }
+      ]
+    }
+  }
+}

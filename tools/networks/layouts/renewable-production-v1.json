@@ -1,0 +1,143 @@
+{
+  "frames": {
+    "full": {
+      "viewport": [0, 0, 720, 317],
+      "site": [54, 41, 602, 193],
+      "keys_y": 295
+    }
+  },
+  "nodes": {
+    "steelmaking": {
+      "box": [71, 162, 122, 58],
+      "pattern": "materials",
+      "label": "Steelmaking",
+      "at": [132, 191],
+      "size": 11.5
+    },
+    "steel_inventory": {
+      "box": [221, 162, 122, 58],
+      "pattern": "stock",
+      "label": "Steel\ninventory",
+      "at": [282, 191],
+      "size": 11.5
+    },
+    "finishing": {
+      "box": [371, 162, 122, 58],
+      "pattern": "materials",
+      "label": "Finishing",
+      "at": [432, 191],
+      "size": 11.5
+    },
+    "product_inventory": {
+      "box": [521, 162, 122, 58],
+      "pattern": "stock",
+      "label": "Product\ninventory",
+      "at": [582, 191],
+      "size": 11.5
+    },
+    "steel_solar": {
+      "box": [71, 55, 122, 48],
+      "pattern": "power_generation",
+      "label": "Solar",
+      "at": [132, 79],
+      "size": 12
+    },
+    "finish_solar": {
+      "box": [371, 55, 122, 48],
+      "pattern": "power_generation",
+      "label": "Solar",
+      "at": [432, 79],
+      "size": 12
+    }
+  },
+  "ports": {
+    "site.ore": [40, 191],
+    "site.sales": [667, 191],
+    "steelmaking.in": [71, 191],
+    "steelmaking.out": [193, 191],
+    "steel_inventory.in": [221, 191],
+    "steel_inventory.out": [343, 191],
+    "finishing.in": [371, 191],
+    "finishing.out": [493, 191],
+    "product_inventory.in": [521, 191],
+    "product_inventory.out": [643, 191],
+    "site.steel_solar_supply": [132, 27],
+    "steel_solar.in": [132, 55],
+    "steel_solar.out": [132, 103],
+    "steel.electricity": [132, 127],
+    "site.steel_grid": [45, 127],
+    "steelmaking.power": [132, 162],
+    "site.finish_solar_supply": [432, 27],
+    "finish_solar.in": [432, 55],
+    "finish_solar.out": [432, 103],
+    "finish.electricity": [432, 127],
+    "site.finish_grid": [671, 127],
+    "finishing.power": [432, 162]
+  },
+  "bends": {},
+  "annotations": {
+    "ore": {
+      "label": "Ore",
+      "at": [20, 191]
+    },
+    "sales": {
+      "label": "Sales",
+      "at": [693, 191]
+    },
+    "grid1": {
+      "label": "Grid",
+      "at": [25, 127]
+    },
+    "grid2": {
+      "label": "Grid",
+      "at": [694, 127]
+    },
+    "stock": {
+      "label": "Both inventories start and end empty. Each can hold up to 800 units.",
+      "at": [360, 256],
+      "size": 12
+    },
+    "first": {
+      "label": "Steelmaking supply",
+      "at": [132, 15]
+    },
+    "second": {
+      "label": "Finishing supply",
+      "at": [432, 15]
+    }
+  },
+  "patterns": {
+    "stock": {
+      "color": "black",
+      "hatch": "OOOO",
+      "label": "Inventory"
+    }
+  },
+  "lines": {
+    "materials_flow": {
+      "color": "#865B27",
+      "dash": [],
+      "label": "Material"
+    }
+  },
+  "keys": {
+    "materials": {
+      "at": [17, 0],
+      "label": "Process"
+    },
+    "stock": {
+      "at": [141, 0]
+    },
+    "power_generation": {
+      "at": [277, 0],
+      "label": "Solar"
+    },
+    "materials_flow": {
+      "at": [387, 0]
+    },
+    "electricity": {
+      "at": [532, 0]
+    }
+  },
+  "family": "renewable-production-v1"
+}

@@ -1,0 +1,250 @@
+{
+  "source": {
+    "notebook": "docs/examples/case_studies/renewable_production.ipynb",
+    "repository": "TAMUparametric/energiapy",
+    "site": "m.network",
+    "time": "Twelve blocks in m.study",
+    "locate": "power"
+  },
+  "title": "Two production stages and their electricity supplies",
+  "alt": "Steelmaking converts ore to steel. Finishing uses steel to make the product. Each stage has its own solar and grid supply. Steel and finished inventories can carry stock into later blocks.",
+  "caption": "We can hold steel before finishing and finished goods before sale. The two electricity supplies are separate. For the grid-only case we set both solar limits to zero.",
+  "operations": {
+    "steelmaking": {
+      "code": "m.steelmaking",
+      "cell": "plants",
+      "role": "process"
+    },
+    "steel_inventory": {
+      "code": "m.program.steel_inventory",
+      "cell": "stock",
+      "role": "inventory state"
+    },
+    "finishing": {
+      "code": "m.finishing",
+      "cell": "plants",
+      "role": "process"
+    },
+    "product_inventory": {
+      "code": "m.program.product_inventory",
+      "cell": "stock",
+      "role": "inventory state"
+    },
+    "steel_solar": {
+      "code": "m.steel_solar",
+      "cell": "resources"
+    },
+    "finish_solar": {
+      "code": "m.finish_solar",
+      "cell": "resources"
+    }
+  },
+  "resources": {
+    "ore": {
+      "code": "m.ore",
+      "family": "materials_flow",
+      "period": "m.block"
+    },
+    "steel": {
+      "code": "m.steel",
+      "family": "materials_flow",
+      "period": "m.block"
+    },
+    "steel_feed": {
+      "code": "m.steel_feed",
+      "family": "materials_flow",
+      "period": "m.block"
+    },
+    "product": {
+      "code": "m.product",
+      "family": "materials_flow",
+      "period": "m.block"
+    },
+    "steel_energy": {
+      "code": "m.steel_energy",
+      "family": "electricity",
+      "period": "m.block"
+    },
+    "steel_solar_supply": {
+      "code": "m.steel_solar_supply",
+      "family": "feed",
+      "period": "m.block"
+    },
+    "finish_energy": {
+      "code": "m.finish_energy",
+      "family": "electricity",
+      "period": "m.block"
+    },
+    "finish_solar_supply": {
+      "code": "m.finish_solar_supply",
+      "family": "feed",
+      "period": "m.block"
+    }
+  },
+  "states": {
+    "sales": {
+      "code": "m.program.sales",
+      "family": "materials_flow",
+      "period": "m.block"
+    }
+  },
+  "edges": {
+    "ore": {
+      "from": "site.ore",
+      "to": "steelmaking.in",
+      "resource": "ore",
+      "links": [
+        ["consume", "materials"],
+        ["expend", "plants"]
+      ]
+    },
+    "steel": {
+      "from": "steelmaking.out",
+      "to": "steel_inventory.in",
+      "resource": "steel",
+      "links": [
+        ["produce", "plants"],
+        ["release", "materials"],
+        ["increase", "flows"]
+      ]
+    },
+    "steel_feed": {
+      "from": "steel_inventory.out",
+      "to": "finishing.in",
+      "resource": "steel_feed",
+      "links": [
+        ["decrease", "flows"],
+        ["consume", "materials"],
+        ["expend", "plants"]
+      ]
+    },
+    "product": {
+      "from": "finishing.out",
+      "to": "product_inventory.in",
+      "resource": "product",
+      "links": [
+        ["produce", "plants"],
+        ["release", "materials"],
+        ["increase", "flows"]
+      ]
+    },
+    "sales": {
+      "from": "product_inventory.out",
+      "to": "site.sales",
+      "resource": "sales",
+      "links": [
+        ["decrease", "flows"],
+        ["sales", "stock"]
+      ]
+    },
+    "steel_solar_supply": {
+      "from": "site.steel_solar_supply",
+      "to": "steel_solar.in",
+      "resource": "steel_solar_supply",
+      "links": [
+        ["consume", "energy"],
+        ["expend", "resources"]
+      ]
+    },
+    "steel_solar": {
+      "from": "steel_solar.out",
+      "to": "steel.electricity",
+      "resource": "steel_energy",
+      "links": [
+        ["produce", "resources"]
+      ]
+    },
+    "steel_grid": {
+      "from": "site.steel_grid",
+      "to": "steel.electricity",
+      "resource": "steel_energy",
+      "links": [
+        ["consume", "energy"]
+      ]
+    },
+    "steel_use": {
+      "from": "steel.electricity",
+      "to": "steelmaking.power",
+      "resource": "steel_energy",
+      "links": [
+        ["expend", "plants"]
+      ]
+    },
+    "finish_solar_supply": {
+      "from": "site.finish_solar_supply",
+      "to": "finish_solar.in",
+      "resource": "finish_solar_supply",
+      "links": [
+        ["consume", "power"],
+        ["expend", "resources"]
+      ]
+    },
+    "finish_solar": {
+      "from": "finish_solar.out",
+      "to": "finish.electricity",
+      "resource": "finish_energy",
+      "links": [
+        ["produce", "resources"]
+      ]
+    },
+    "finish_grid": {
+      "from": "site.finish_grid",
+      "to": "finish.electricity",
+      "resource": "finish_energy",
+      "links": [
+        ["consume", "power"]
+      ]
+    },
+    "finish_use": {
+      "from": "finish.electricity",
+      "to": "finishing.power",
+      "resource": "finish_energy",
+      "links": [
+        ["expend", "plants"]
+      ]
+    }
+  },
+  "scope": "The two inventory boxes represent explicit Gana state equations. Material can pass through in the same block. The two cases share the physical network.",
+  "layout": "renewable-production-v1",
+  "view": {
+    "name": "operating-network",
+    "frame": "full",
+    "comparison_frame": "full",
+    "nodes": [
+      "steelmaking",
+      "steel_inventory",
+      "finishing",
+      "product_inventory",
+      "steel_solar",
+      "finish_solar"
+    ],
+    "edges": [
+      "ore",
+      "steel",
+      "steel_feed",
+      "product",
+      "sales",
+      "steel_solar_supply",
+      "steel_solar",
+      "steel_grid",
+      "steel_use",
+      "finish_solar_supply",
+      "finish_solar",
+      "finish_grid",
+      "finish_use"
+    ],
+    "boundary": [
+      "site.ore",
+      "site.sales",
+      "site.steel_solar_supply",
+      "site.steel_grid",
+      "site.finish_solar_supply",
+      "site.finish_grid"
+    ],
+    "junctions": ["steel.electricity", "finish.electricity"],
+    "rails": [],
+    "joined": [],
+    "annotations": ["ore", "sales", "grid1", "grid2", "stock", "first", "second"],
+    "keys": ["materials", "stock", "power_generation", "materials_flow", "electricity"]
+  }
+}

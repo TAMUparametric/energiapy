@@ -1,0 +1,29 @@
+{
+  "family": "chronology-v1",
+  "carrier_anchors": {
+    "nodes": ["battery"],
+    "ports": ["power.middle", "power.battery", "power.return", "charge.in", "charge.out", "stored.in", "stored.out", "discharge.in", "discharge.out", "site.electricity"],
+    "bends": ["return"],
+    "annotations": ["power"]
+  },
+  "frames": {
+    "full": {"viewport": [0, 91, 720, 255], "site": [102, 106, 497, 184], "keys_y": 317}
+  },
+  "nodes": {},
+  "ports": {"site.purchase": [86, 146]},
+  "bends": {},
+  "rails": {"power": ["power.middle", "power.battery"]},
+  "annotations": {
+    "purchase": {"label": "Purchases", "at": [42, 146]},
+    "delivery": {"label": "Fixed\ndelivery", "at": [670, 146]},
+    "stock": {"label": "Inventory", "at": [177, 187], "bold": true, "accent": true},
+    "opening": {"label": "Start at 0 MWh.", "at": [177, 211], "size": 11},
+    "capacity": {"label": "Limit of 8 MWh.", "at": [177, 234], "size": 11},
+    "reserve": {"label": "End at 0 or 3 MWh.", "at": [177, 257], "size": 11},
+    "yield": {"label": "Discharge efficiency of 90%", "at": [428, 175]}
+  },
+  "keys": {
+    "energy_storage": {"at": [178, 0]},
+    "electricity": {"at": [406, 0]}
+  }
+}

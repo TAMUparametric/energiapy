@@ -1,0 +1,100 @@
+{
+  "family": "electrolyzer-modes-v1",
+  "carrier_anchors": {
+    "nodes": [
+      "electrolyzer"
+    ],
+    "ports": [
+      "electrolyzer.power",
+      "electrolyzer.out"
+    ]
+  },
+  "frames": {
+    "full": {
+      "viewport": [
+        0,
+        0,
+        720,
+        224
+      ],
+      "site": [
+        142,
+        10,
+        428,
+        163
+      ],
+      "keys_y": 199
+    }
+  },
+  "nodes": {},
+  "ports": {
+    "site.power": [
+      118,
+      60
+    ],
+    "site.hydrogen": [
+      594,
+      60
+    ]
+  },
+  "bends": {},
+  "rails": {},
+  "braces": {
+    "electrolyzer": {
+      "start": 294,
+      "end": 418,
+      "y": 97
+    }
+  },
+  "annotations": {
+    "power": {
+      "label": "Purchased\nelectricity",
+      "at": [
+        59,
+        60
+      ]
+    },
+    "hydrogen": {
+      "label": "Hydrogen\ndeliveries",
+      "at": [
+        653,
+        60
+      ]
+    },
+    "standard": {
+      "label": "1. Standard uses steel",
+      "at": [
+        356,
+        124
+      ]
+    },
+    "efficient": {
+      "label": "2. Efficient uses steel and membrane",
+      "at": [
+        356,
+        149
+      ]
+    }
+  },
+  "keys": {
+    "dec_production": {
+      "at": [
+        90,
+        0
+      ],
+      "label": "Hydrogen production"
+    },
+    "electricity": {
+      "at": [
+        325,
+        0
+      ]
+    },
+    "hydrogen": {
+      "at": [
+        486,
+        0
+      ]
+    }
+  }
+}
