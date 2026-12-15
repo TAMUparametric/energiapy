@@ -66,8 +66,12 @@ html[data-theme="dark"] #energia-page {
   height: 22px;
 }
 .ep-icons a[aria-label="GitHub"]::before {
-  background: var(--ep-ink);
-  mask: url(github.svg) center / contain no-repeat;
+  background: url(github.svg) center / contain no-repeat;
+  opacity: .78;
+}
+html[data-theme="dark"] .ep-icons a[aria-label="GitHub"]::before {
+  filter: invert(1);
+  opacity: .92;
 }
 .ep-icons a[aria-label="PyPI"]::before { background: url(pypi.svg) center / contain no-repeat; }
 html[data-theme="dark"] .ep-icons a { background: #282e34; }

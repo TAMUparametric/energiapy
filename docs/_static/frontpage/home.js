@@ -27,7 +27,7 @@
     const w = Math.round(network.getBoundingClientRect().width);
     if (!w) return;
     const narrow = w < 700;
-    const h = narrow ? 354 : 253;
+    const h = narrow ? 358 : 257;
     network.setAttribute("viewBox", `0 0 ${w} ${h}`);
     network.setAttribute("height", h);
 
@@ -79,7 +79,7 @@
       label(wind, 151, "30.263 MWh", "solved", "end");
       line(`M${center} 164V213`);
       label(center + 10, 184, "Electricity", "ep-resource-label", "start");
-      label(center + 10, 204, "105.263 MWh", "solved", "start");
+      label(center + 10, 208, "105.263 MWh", "solved", "start");
       process(center - 62, 216, 124, 52, "Electrolyzer", "hydrogen");
       line(`M12 242H${center - 65}`, "water");
       label(side, 231, "Water");
@@ -89,7 +89,7 @@
       label(w - side, 264, "16 t", "solved");
       line(`M${center} 268V301`, "goal");
       output(center, 322);
-      label(center, 340, "2 t", "solved");
+      label(center, 346, "2 t", "solved");
     } else {
       const farmX = Math.max(102, w * 0.153);
       const farmWidth = w < 800 ? 124 : 139;
@@ -115,10 +115,10 @@
       process(plantX, 94, plantWidth, 62, "Electrolyzer", "hydrogen");
       line(`M${center} 204V160`, "water");
       label(center, 225, "Water");
-      label(center, 244, "18 t", "solved");
+      label(center, 249, "18 t", "solved");
       line(`M${center} 94V61`, "oxygen");
       label(center, 51, "Oxygen");
-      label(center, 31, "16 t", "solved");
+      label(center, 25, "16 t", "solved");
       line(`M${plantX + plantWidth} 125H${end}`, "goal");
       output(product, 111);
       label(product, 149, "2 t", "solved");
