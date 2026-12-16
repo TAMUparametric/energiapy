@@ -179,7 +179,7 @@
   const dialog = document.getElementById("ep-figure-dialog");
   if (dialog.showModal) {
     const full = document.getElementById("ep-full-figure");
-    document.querySelectorAll(".ep-figure-button, .ep-figure-zoom").forEach(link => {
+    document.querySelectorAll(".ep-figure-button").forEach(link => {
       link.setAttribute("aria-haspopup", "dialog");
       link.addEventListener("click", event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -191,7 +191,7 @@
         full.width = Number(image.getAttribute("width"));
         full.height = Number(image.getAttribute("height"));
         document.getElementById("ep-figure-dialog-title").textContent = article.querySelector("h3").textContent;
-        document.getElementById("ep-full-caption").textContent = article.querySelector("figcaption span").textContent;
+        document.getElementById("ep-full-caption").textContent = article.querySelector("figcaption").textContent;
         dialog.showModal();
         full.parentElement.scrollTo(0, 0);
       });

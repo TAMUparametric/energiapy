@@ -239,10 +239,10 @@ def include_model_operator(app, what, name, obj, skip, options):
 
 _navigation = (
     ("tutorials/index", "Tutorials", "Learn how to"),
-    ("examples/case_studies/applications", "Built Models", "start with an existing model"),
-    ("examples/case_studies/studies_from_papers", "Case Studies", "read a case study"),
-    ("publication_history", "Publications", "understand the math"),
-    ("api", "API", "see what’s under the hood"),
+    ("examples/case_studies/applications", "Built Models", "Start with an existing model"),
+    ("examples/case_studies/studies_from_papers", "Case Studies", "Read a case study"),
+    ("publication_history", "Publications", "Understand the math"),
+    ("api", "API", "See what’s under the hood"),
 )
 
 
@@ -342,8 +342,8 @@ def build_navigation(app, env):
             link("tutorials/getting_started/trying_energia", "Try in your browser"),
         ]),
         group("About Energia", [
-            link("changelog", "What’s new"),
-            link("license", "License"),
+            link("changelog", "What’s New?"),
+            link("license", "Open Source, Always."),
         ]),
     ]
     section_groups = [tutorial_groups, model_groups, groups(studies),

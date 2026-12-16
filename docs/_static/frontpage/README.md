@@ -20,7 +20,7 @@ The source formulations, including the parametric notebook's legacy conversion c
 
 ## Website display
 
-The front page displays SVG files inline and in its enlarged views, with widths controlled by CSS. PNG and PDF files are available as downloads. The enlarged view keeps a readable width on narrow screens without stretching a raster image.
+The front page displays SVG files inline and in its enlarged views, with widths controlled by CSS. Select a plot to enlarge it. The PNG and PDF exports remain in this directory. The enlarged view keeps a readable width on narrow screens without stretching a raster image.
 
 The industrial dispatch image contains all six panels. Its enlarged vector view is useful for reading the smaller panel labels.
 

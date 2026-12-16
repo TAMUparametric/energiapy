@@ -85,4 +85,4 @@ Say, how would you make H<sub>2</sub>ydrogen from the Sun and Wind? Solar and wi
   </tr>
 </table>
 
-## [License](https://energiapy.readthedocs.io/en/latest/license.html) · [What’s New?](https://energiapy.readthedocs.io/en/latest/changelog.html)
+## [What’s New?](https://energiapy.readthedocs.io/en/latest/changelog.html) · [Open Source, Always.](https://energiapy.readthedocs.io/en/latest/license.html)
