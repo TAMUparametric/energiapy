@@ -114,8 +114,38 @@ def stacked_bars(ax, x, layers, width):
     return keys
 
 
+def dispatch_row(ax, x, results, service):
+    """Compare supply and load for one service at both gas prices."""
+    key, title, *styles = service
+    low, high = results["supplies_low"][key], results["supplies_high"][key]
+    layers = [(low[k] + high[k], *style) for k, style in zip(low, styles, strict=True)]
+    boxes = stacked_bars(ax, x, layers, 0.71)
+    (load,) = ax.plot(
+        x,
+        results["loads"][key] * 2,
+        "o",
+        markersize=7.5,
+        markeredgewidth=2,
+        markerfacecolor="none",
+        color=RED,
+    )
+    ax.set_xlim(0.35, 9.65)
+    ax.set_ylim(0, 4 if key == "cooling" else 8)
+    ax.set_yticks([0, 2, 4] if key == "cooling" else [0, 4, 8])
+    ax.axvline(5, color=INK, alpha=0.28, linewidth=0.9, linestyle=":")
+    ax.set_title(f"{title} (MWh)", loc="left", pad=12, fontsize=17, color=INK)
+    ax.legend(
+        [*boxes, load],
+        [*low, "Load"],
+        ncols=3,
+        loc="lower right",
+        bbox_to_anchor=(1, 1.1),
+        handler_map={tuple: HandlerTuple(ndivide=1, pad=0)},
+    )
+
+
 def industrial_dispatch():
-    """Compare hourly supplies under the two gas prices on a common scale per service."""
+    """Compare hourly electricity, heat and cooling supply at two gas prices."""
     results = data("industrial_dispatch-data.json")
     fig, axes = plt.subplots(3, 1, sharex=True, figsize=(7.2, 6.7), layout="none")
     fig.subplots_adjust(left=0.07, right=0.988, top=0.838, bottom=0.109, hspace=0.53)
@@ -132,40 +162,13 @@ def industrial_dispatch():
             fontweight="bold",
             transform=axes[0].transAxes,
         )
-    specs = (
+    services = (
         ("power", "Electricity", (BLUE, "////"), (GREEN, "....")),
         ("heat", "Heat", (BLUE, "////"), (GOLD, "xxx")),
         ("cooling", "Cooling", (BLUE, "////"), (GREEN, "....")),
     )
-    for ax, (key, title, first, second) in zip(axes, specs, strict=True):
-        low, high = results["supplies_low"][key], results["supplies_high"][key]
-        layers = [
-            (low[k] + high[k], *style)
-            for k, style in zip(low, (first, second), strict=True)
-        ]
-        boxes = stacked_bars(ax, x, layers, 0.71)
-        (load,) = ax.plot(
-            x,
-            results["loads"][key] * 2,
-            "o",
-            markersize=7.5,
-            markeredgewidth=2,
-            markerfacecolor="none",
-            color=RED,
-        )
-        ax.set_xlim(0.35, 9.65)
-        ax.set_ylim(0, 4 if key == "cooling" else 8)
-        ax.set_yticks([0, 2, 4] if key == "cooling" else [0, 4, 8])
-        ax.axvline(5, color=INK, alpha=0.28, linewidth=0.9, linestyle=":")
-        ax.set_title(f"{title} (MWh)", loc="left", pad=12, fontsize=17, color=INK)
-        ax.legend(
-            [*boxes, load],
-            [*low, "Load"],
-            ncols=3,
-            loc="lower right",
-            bbox_to_anchor=(1, 1.1),
-            handler_map={tuple: HandlerTuple(ndivide=1, pad=0)},
-        )
+    for ax, service in zip(axes, services, strict=True):
+        dispatch_row(ax, x, results, service)
     axes[-1].set_xticks(x, hours * 2)
     axes[-1].set_xlabel("Hour")
     return fig
