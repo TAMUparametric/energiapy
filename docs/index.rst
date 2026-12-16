@@ -130,7 +130,7 @@
          :language: python
          :start-after: # %% Optimize!
 
-      Solved with Energia 2.3.0 and HiGHS.
+      Solved with Energia |release| and HiGHS.
 
 .. toctree::
    :maxdepth: 6

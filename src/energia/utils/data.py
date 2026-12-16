@@ -2,8 +2,9 @@
 
 import numpy as np
 import pandas as pd
+from vaelchi.functions.legacy import remove_outliers
 
-# from ..solution.result import Result
+__all__ = ["make_henry_price_df", "remove_outliers"]
 
 
 def make_henry_price_df(
