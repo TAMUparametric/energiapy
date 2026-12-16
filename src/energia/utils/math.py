@@ -3,8 +3,17 @@
 from math import erf, exp, pi, sqrt
 
 from vaelchi import normalize
+from vaelchi.functions.legacy import (
+    find_euclidean_distance,
+    generate_connectivity_matrix,
+)
 
-__all__ = ["norm_constant", "normalize"]
+__all__ = [
+    "find_euclidean_distance",
+    "generate_connectivity_matrix",
+    "norm_constant",
+    "normalize",
+]
 
 
 def norm_constant(p, mu, sigma) -> float:

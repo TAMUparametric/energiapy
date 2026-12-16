@@ -50,9 +50,9 @@ To check your Energia version, run:
     import energia
     print(energia.__version__)
 
-.. code-block:: console
-    
-    2.2.0
+.. parsed-literal::
+
+    |release|
 
 Older versions use *energiapy* as the package name.
 

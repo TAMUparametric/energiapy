@@ -5,28 +5,38 @@ All notable changes to this project will be documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-15
+
+### Fixed
+- Constraints on selected periods now bind the original operating and inventory
+  variables. For example, `m.battery.inventory(m.hours[-1]) == 0` fixes only
+  the final inventory. Slices across days use each day's capacity and preserve
+  the requested order in results and plots.
+- Large models keep resource balances and bound information in Gana's compact
+  representation. Scalar, time-varying and symbolic bounds retain their values.
+- The wheel installs Python modules only under `energia`, keeping the source
+  directory's `__init__.py` out of the root of `site-packages`.
+
 ### Changed
-- Use Vaelchi 0.3.x for list/interval normalization, DataFrame scaling, and
-  NSRDB access. Existing `energia.utils.math.normalize`,
-  `energia.utils.scaling.scaling`, and `energia.utils.nsrdb.fetch_nsrdb_data`
-  imports remain valid.
-- NSRDB access loads h5pyd when called and closes the remote file after reading.
-  The `energiapy[all]` extra continues to provide h5pyd. The Henry Hub converter
-  and its energy-specific conversion remain unchanged.
+- Energia uses `vaelchi>=0.3.0,<0.4` for normalization, DataFrame scaling and
+  NSRDB access. Existing Energia imports still work. NSRDB loads `h5pyd` on
+  demand and closes the remote file after reading.
+- `energia.utils.math` still exports `find_euclidean_distance` and
+  `generate_connectivity_matrix`. `energia.utils.data` still exports
+  `remove_outliers`. All three now use `vaelchi.functions.legacy`.
 
-
-### Removed
-- Remove the unused `find_euclidean_distance` and
-  `generate_connectivity_matrix` definitions from `energia.utils.math`.
-  Their existing implementations remain in `vaelchi.functions.legacy`.
-- Move the unused `energia.utils.data.remove_outliers` function to
-  `vaelchi.functions.legacy.remove_outliers`. The port preserves its historical
-  behaviour and is available in Vaelchi 0.3.0. Energia itself does not call it.
-  Model normalization, tested DataFrame scaling, NSRDB access and the Henry Hub
-  converter retain their current entry points.
+### Documentation
+- Five introductory notebooks build from a wind-powered factory to hydrogen
+  production, solar power, storage and transport. A plotting tutorial follows
+  a wind schedule from optimization to figure export.
+- The new homepage and navigation separate tutorials, built models, case
+  studies, publications and the API reference. Seventeen applications now
+  explain the modeling steps alongside results and network diagrams.
+- Three studies from published papers cover time-varying grid emissions,
+  Scope 3 emissions in hydrogen production and the energy–materials–mobility
+  nexus.
 
 ## [2.3.0] - 2026-11-22
 
