@@ -1,13 +1,42 @@
 name: Case studies
 on:
   pull_request:
+  release:
+    types: [published]
   push:
     branches: [main]
 permissions:
   contents: read
 
 jobs:
-  notebooks:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      batches: ${{ steps.select.outputs.batches }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: select
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changes="$RUNNER_TEMP/changes"
+          # Compare the tested PR merge against its base. Empty input runs all.
+          if [[ -z "$BASE" ]] || ! git diff --no-renames --name-only -z "$BASE" HEAD > "$changes"; then
+            : > "$changes"
+          fi
+          batches=$(python3 tools/plan_case_studies.py < "$changes")
+          echo "batches=$batches" >> "$GITHUB_OUTPUT"
+
+  execute:
+    needs: plan
+    if: needs.plan.outputs.batches != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.batches) }}
+    name: Run ${{ matrix.group }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,10 +44,34 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -e '.[docs]' ipykernel
-      - name: Execute all case studies and their assertions
-        run: python tools/run_case_studies.py "$RUNNER_TEMP/case-studies"
+      - name: Execute selected notebooks
+        env:
+          FILES: ${{ toJSON(matrix.files) }}
+        run: |
+          mapfile -d '' files < <(jq -j '.[] | ., "\u0000"' <<< "$FILES")
+          (( ${#files[@]} > 0 ))
+          python tools/run_case_studies.py "$RUNNER_TEMP/case-studies" -- "${files[@]}"
       - uses: actions/upload-artifact@v4
         with:
-          name: executed-case-studies
+          name: executed-case-studies-${{ matrix.group }}
           path: ${{ runner.temp }}/case-studies/*.ipynb
           if-no-files-found: error
+
+  # Keep the existing required check stable regardless of matrix size.
+  notebooks:
+    needs: [plan, execute]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify every selected batch passed
+        env:
+          PLAN: ${{ needs.plan.result }}
+          RESULT: ${{ needs.execute.result }}
+          BATCHES: ${{ needs.plan.outputs.batches }}
+        run: |
+          [[ "$PLAN" == success && -n "$BATCHES" ]]
+          if [[ "$BATCHES" == '[]' ]]; then
+            [[ "$RESULT" == skipped ]]
+          else
+            [[ "$RESULT" == success ]]
+          fi
