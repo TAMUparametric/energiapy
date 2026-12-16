@@ -86,7 +86,8 @@ class _Component(_X):
         return self.model.problem
 
     def _handle_norm(self, aspect: str, sample: Sample) -> Sample:
-        """Normalize a profile to its nominal value, if supplied.
+        """
+        Normalize a profile to its nominal value, if supplied.
 
         The ``_nominal`` suffix takes precedence over ``_nom``. Without a
         nominal value, normalization requires ``_normalize`` or ``_norm``.
