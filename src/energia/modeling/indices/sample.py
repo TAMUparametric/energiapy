@@ -43,36 +43,28 @@ if TYPE_CHECKING:
 
 class Sample(_Hash, QuantityPlots):
     """
-    Sets a bound on a variable (V) within a particular domain.
+    Select a modeling aspect over a domain.
 
-    :param aspect: Aspect to which the constraint is applied.
-    :type aspect: Aspect | None
-    :param domain: Domain over which the aspect is defined.
-    :type domain: Domain | None
-    :param timed: If the temporal index is predetermined. Defaults to None.
-    :type timed: bool | None
-    :param spaced: If the spatial index is predetermined. Defaults to None.
-    :type spaced: bool | None
-    :param report: If a reporting binary variable is needed. Defaults to False.
-    :type report: bool, optional
+    :param aspect: Quantity to select, such as operation or capacity.
+    :type aspect: Aspect
+    :param domain: Indices over which the aspect is defined.
+    :type domain: Domain
+    :param timed: Whether the selection specifies a time scale.
+    :type timed: bool
+    :param spaced: Whether the selection specifies a spatial index.
+    :type spaced: bool
+    :param report: Whether to include a binary reporting variable.
+    :type report: bool
 
-    :ivar hasinc: If incidental calculation is generated.
+    :ivar hasinc: Whether the sample has an incidental term.
     :vartype hasinc: bool
-    :ivar nominal: If nominal is provided and multiplied by the nominal value.
+    :ivar nominal: Multiplier for the input profile, if supplied.
     :vartype nominal: float | None
-    :ivar norm: The input argument is normalized if True.
+    :ivar norm: Whether to normalize the profile before scaling it.
     :vartype norm: bool
-    :ivar parameter: Parameter
-    :vartype parameter: P
-    :ivar length: Length of the parameter set.
-    :vartype length: int
-
-    .. note::
-        - ``timed`` and ``spaced`` help skip the calculation of finding the appropriate index.
-            For time, this is done based on the length of the input parameter.
-        - ``opr`` is useful if providing a combined bound to different variables.
-        - ``name`` is generated based on the variable.
-        - ``domains`` are updated as the program is built.
+    :ivar parameter: Input used to infer the time scale.
+    :ivar length: Period count supplied for time matching.
+    :vartype length: int | None
     """
 
     def __init__(
@@ -327,29 +319,18 @@ class Sample(_Hash, QuantityPlots):
         length: int | None = None,
     ) -> V:
         """
-        Returns a gana variable (V) using .domain as the index.
+        Return the Gana variable indexed by the sample's domain.
 
-        If time and space are (or) not given, i.e. .spaced or .timed are False,
-        They can be determined.
+        An explicit time scale takes precedence. Otherwise, Energia matches
+        the number of periods to the input list or the supplied length.
+        With neither, the sample uses the horizon. The default location is
+        the network.
 
-        For identifying the appropriate temporal scale (index):
-            The length of the parameter set is used
-            Alternatively, the length of the parameter set can passed directly
-            If neither are passed, it defaults to horizon
-
-        If the spatial index is not given, it defaults to the network.
-
-        :param parameters: the parameter/parameter set. Defaults to None.
-        :type parameters: int | list, optional
-        :param length: length of the parameter set. Defaults to None.
-        :type length: int, optional
-        :param report: to make a binary reporting variable. Defaults to False.
-        :type report: bool, optional
-        :param incidental: if this is an incidental calculation. Defaults to False.
-        :type incidental: bool, optional
-
-        .. note::
-            - parameters and length are mutually exclusive
+        :param parameter: For a list, use its length to infer the period count.
+            With operating modes, divide this length by the number of modes.
+        :type parameter: float | list[float] | None
+        :param length: Period count to use in the absence of a list.
+        :type length: int | None
         """
         self._init_V(parameter, length)
         full = self._full_sample
@@ -640,10 +621,12 @@ class Sample(_Hash, QuantityPlots):
 
     def obj(self, maximize: bool = False):
         """
-        Set the sample itself as the objective.
+        Set the objective to the sum of the selected entries.
 
-        :param max: if maximization, defaults to False
-        :type max: bool, optional
+        Include the corresponding incidental terms when present.
+
+        :param maximize: Set to ``True`` to maximize the sum. The default is minimization.
+        :type maximize: bool
         """
         if not self.timed:
             # if the temporal index is not passed

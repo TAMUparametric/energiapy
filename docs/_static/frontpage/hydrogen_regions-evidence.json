@@ -1,6 +1,6 @@
 {
-  "source_commit": "571b48255a6d6b972feb149640b03885f787bd66",
-  "notebook_sha256": "cb18822b832613a595aed5ad243c0043153a77761aa2cba69d393c7ef1896a99",
+  "source_commit": "b4f234a140ff704244187f574de3dd75e3a36342",
+  "notebook_sha256": "e784117c7adbb960dd486c4eff858bbffb6177a6197ae6e6576beae793d89c06",
   "executed_original_cells": [
     2,
     4,
@@ -9,77 +9,78 @@
     10,
     12,
     14,
+    16,
     18,
+    20,
     22,
     24,
     26,
     28,
     30,
+    32,
     34,
     36
   ],
-  "model_changes": [],
-  "render_change": "Replace the notebook's inline show call with SVG/PDF/600-dpi PNG exports at the original 7.2 by 4.0 inch size.",
-  "legacy_coefficients_retained": {
-    "electricity_per_hydrogen": 52.631578947368425,
-    "water_per_hydrogen": 9.226315789473684,
-    "oxygen_per_hydrogen": 40.16842105263158
-  },
-  "legacy_coefficient_expressions": {
-    "electricity_per_hydrogen": "1 / 0.019",
-    "water_per_hydrogen": "0.1753 / 0.019",
-    "oxygen_per_hydrogen": "0.7632 / 0.019"
+  "render_change": "Export the notebook's domain_plot at its original 7.2 by 4.0 inch size with Gana Plot.save in SVG, PDF and 600 dpi PNG.",
+  "electrolysis_per_tonne_hydrogen": {
+    "electricity_mwh": 52.631578947368425,
+    "water_t": 9,
+    "oxygen_t": 8
   },
   "versions": {
-    "python": "3.12.16",
-    "energiapy": "2.3.0",
+    "python": "3.13.5",
+    "energiapy": "2.4.0",
     "gana": "1.7.0",
+    "vaelchi": "0.3.0",
     "ppopt": "1.6.12",
     "highspy": "1.16.1",
     "gurobipy": "14.0.0",
-    "numpy": "2.3.5",
-    "pandas": "2.2.3",
-    "matplotlib": "3.10.8"
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2"
   },
   "energia_runtime_source": {
     "repository": "TAMUparametric/energiapy",
-    "commit": "571b48255a6d6b972feb149640b03885f787bd66",
+    "commit": "b4f234a140ff704244187f574de3dd75e3a36342",
     "package": "energia",
-    "distribution_version": "2.3.0"
+    "distribution_version": "2.4.0"
   },
-  "model_run_seconds": 0.3985509899976023,
   "computed_results": [
     {
-      "Hydrogen requested": 0.75,
-      "Delivered": 0.75,
-      "Water available": 9.0,
-      "Water used": 6.9197,
-      "Solar generation": 39.4737,
-      "Wind generation": -0.0
+      "Request (t)": 0.75,
+      "Delivered (t)": 0.75,
+      "Water available (t)": 9.0,
+      "Water used (t)": 6.75,
+      "Oxygen (t)": 6.0,
+      "Solar (MWh)": 39.4737,
+      "Wind (MWh)": 0.0
     },
     {
-      "Hydrogen requested": 2.0,
-      "Delivered": 2.0,
-      "Water available": 22.0,
-      "Water used": 18.4526,
-      "Solar generation": 75.0,
-      "Wind generation": 30.2632
+      "Request (t)": 2.0,
+      "Delivered (t)": 2.0,
+      "Water available (t)": 22.0,
+      "Water used (t)": 18.0,
+      "Oxygen (t)": 16.0,
+      "Solar (MWh)": 75.0,
+      "Wind (MWh)": 30.2632
     }
   ],
   "saved_rounded_table_columns": [
-    "Hydrogen requested",
-    "Delivered",
-    "Water available",
-    "Water used",
-    "Solar generation",
-    "Wind generation"
+    "Request (t)",
+    "Delivered (t)",
+    "Water available (t)",
+    "Water used (t)",
+    "Oxygen (t)",
+    "Solar (MWh)",
+    "Wind (MWh)"
   ],
   "saved_rounded_table": [
     [
       0.75,
       0.75,
       9.0,
-      6.92,
+      6.75,
+      6.0,
       39.474,
       0.0
     ],
@@ -87,7 +88,8 @@
       2.0,
       2.0,
       22.0,
-      18.453,
+      18.0,
+      16.0,
       75.0,
       30.263
     ]
@@ -99,10 +101,11 @@
         9.0
       ],
       "values": {
-        "hydrogen_delivered": 0.75,
-        "water_used": 6.919736842105,
-        "solar_generation": 39.473684210526,
-        "wind_generation": -0.0
+        "hydrogen_delivered_t": 0.75,
+        "water_used_t": 6.75,
+        "oxygen_released_t": 6.0,
+        "solar_generation_mwh": 39.473684210526,
+        "wind_generation_mwh": 0.0
       }
     },
     {
@@ -111,21 +114,87 @@
         22.0
       ],
       "values": {
-        "hydrogen_delivered": 2.0,
-        "water_used": 18.452631578948,
-        "solar_generation": 75.0,
-        "wind_generation": 30.263157894737
+        "hydrogen_delivered_t": 2.0,
+        "water_used_t": 18.0,
+        "oxygen_released_t": 16.0,
+        "solar_generation_mwh": 75.0,
+        "wind_generation_mwh": 30.263157894739
       }
     }
   ],
-  "maximum_evaluation_error_against_original_model_relations": 6.323830348264892e-13,
-  "maximum_raw_vertex_error_against_original_model_constraints": 3.232969447708456e-13,
+  "cost_for_2_t_hydrogen_and_22_t_water_available_cu": 72485.54,
+  "water_boundary_evaluations": [
+    {
+      "parameters": [
+        2,
+        17.999
+      ],
+      "feasible": false
+    },
+    {
+      "parameters": [
+        2,
+        18
+      ],
+      "values": {
+        "hydrogen_delivered_t": 2.0,
+        "water_used_t": 18.0,
+        "oxygen_released_t": 16.0,
+        "solar_generation_mwh": 75.0,
+        "wind_generation_mwh": 30.263157894739
+      },
+      "feasible": true
+    },
+    {
+      "parameters": [
+        2,
+        18.001
+      ],
+      "values": {
+        "hydrogen_delivered_t": 2.0,
+        "water_used_t": 18.0,
+        "oxygen_released_t": 16.0,
+        "solar_generation_mwh": 75.0,
+        "wind_generation_mwh": 30.263157894739
+      },
+      "feasible": true
+    },
+    {
+      "parameters": [
+        1.425,
+        12.825
+      ],
+      "values": {
+        "hydrogen_delivered_t": 1.425,
+        "water_used_t": 12.825,
+        "oxygen_released_t": 11.4,
+        "solar_generation_mwh": 74.999999999999,
+        "wind_generation_mwh": 0.0
+      },
+      "feasible": true
+    },
+    {
+      "parameters": [
+        2.5,
+        22.5
+      ],
+      "values": {
+        "hydrogen_delivered_t": 2.5,
+        "water_used_t": 22.500000000001,
+        "oxygen_released_t": 20.0,
+        "solar_generation_mwh": 75.0,
+        "wind_generation_mwh": 56.578947368424
+      },
+      "feasible": true
+    }
+  ],
+  "maximum_evaluation_error_against_model_relations": 2.149391775674303e-12,
+  "maximum_raw_vertex_error_against_model_constraints": 5.115907697472721e-13,
   "checks": {
     "saved_table_at_3_decimals_matches": true,
     "two_region_geometry_matches_source_constraints": true,
-    "region_1_left_region_2_right_matches_original_figure": true,
     "raw_region_vertices_match_source_constraints_within_1e-9": true,
-    "12_decimal_evaluations_match_original_model_relations_within_1e-9": true
+    "12_decimal_evaluations_match_model_relations_within_1e-9": true
   },
   "png": {
     "size_pixels": [
@@ -141,15 +210,15 @@
   "exports": {
     "svg": {
       "filename": "hydrogen_regions.svg",
-      "bytes": 34401
-    },
-    "pdf": {
-      "filename": "hydrogen_regions.pdf",
-      "bytes": 13062
+      "bytes": 35974
     },
     "png": {
       "filename": "hydrogen_regions.png",
-      "bytes": 241937
+      "bytes": 261334
+    },
+    "pdf": {
+      "filename": "hydrogen_regions.pdf",
+      "bytes": 13705
     }
   }
 }

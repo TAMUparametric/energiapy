@@ -12,17 +12,15 @@ if TYPE_CHECKING:
 
 class Node(_Name):
     """
-    Node of a Graph.
+    Node of a graph.
 
-    :param label: Label of the component, used for plotting. Defaults to None.
-    :type label: str, optional
-    :param graph: Graph to which the node belongs. Defaults to None.
-    :type graph: Graph, optional
-    :ivar name: name. Defaults to ''.
+    :param label: Text displayed when plotting the node.
+    :type label: str
+
+    :ivar graph: Graph associated with this node, initially ``None``.
+    :vartype graph: Graph | None
+    :ivar name: Name of the node, initially empty.
     :vartype name: str
-
-    .. note::
-        - name and Graph are set when made a Graph attribute.
     """
 
     def __init__(self, label: str = ""):
