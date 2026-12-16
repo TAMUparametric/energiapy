@@ -18,21 +18,22 @@ with :doc:`Case Studies <examples/case_studies/studies_from_papers>`.
 Foundations and methods
 -----------------------
 
-The review surveys modeling and optimization methodologies for multiscale
-energy transitions. The dissertation develops Energia as a unified framework
-for energy systems modeling, optimization, and decision-making under
-uncertainty.
-
 .. _ref-kakodkar2022review-15:
 
 .. bibliography::
    :list: enumerated
    :filter: key == "kakodkar2022review"
 
+Surveys modeling and optimization methodologies for multiscale energy
+transitions.
+
 .. bibliography::
    :list: enumerated
    :start: continue
    :filter: key == "kakodkar2025energia"
+
+Presents Energia, a unified multiscale modeling framework for optimization
+under uncertainty.
 
 .. _references:
 .. _id8:
