@@ -12,17 +12,15 @@ if TYPE_CHECKING:
 
 class Edge(_Name):
     """
-    Edge of a Graph.
+    Edge of a graph.
 
-    :param label: Label of the component, used for plotting. Defaults to None.
-    :type label: str, optional
-    :param graph: Graph to which the edge belongs. Defaults to None.
-    :type graph: Graph, optional
-    :ivar name: name. Defaults to ''.
+    :param label: Text displayed when plotting the edge.
+    :type label: str
+
+    :ivar graph: Graph associated with this edge, initially ``None``.
+    :vartype graph: Graph | None
+    :ivar name: Name of the edge, initially empty.
     :vartype name: str
-
-    .. note::
-        - name and Graph are set when made a Graph attribute.
     """
 
     def __init__(self, label: str = ""):

@@ -28,16 +28,21 @@ logger = logging.getLogger("energia")
 
 class Periods(_X):
     """
-    A discretization of Time.
+    A time scale defined relative to a basis period.
 
-    :param periods: Number of periods in Periods. Defaults to 1.
-    :type periods: int | float
-    :param of: The periods of which this is a multiple. Defaults to None.
-    :type of: Periods | Lag, optional
-    :param name: Name of the periods. Defaults to None.
-    :type name: str, optional
-    :param label: Label of the periods. Defaults to None.
-    :type label: str, optional
+    Assign a scale to a model to name it. Given ``m.h = Periods()``,
+    ``m.d = Periods(size=24, of=m.h)`` defines a day of 24 hours.
+
+    :param size: Duration in multiples of the basis period. Defaults to 1.
+    :type size: int | float
+    :param of: Basis scale, if the period is defined relative to another scale.
+    :type of: Periods | None
+    :param n: Position of a selected period within its parent scale.
+    :type n: int | None
+    :param label: Descriptive label for the scale.
+    :type label: str
+    :param citations: Source of the period definition.
+    :type citations: str
     :param weight: Number of original periods represented. Defaults to 1.
         This count is independent of period duration. Use ``Sample.weighted_sum()``
         to apply it explicitly to a total.
@@ -51,12 +56,12 @@ class Periods(_X):
     :vartype horizon: Periods
     :ivar I: Index set of the Periods.
     :vartype I: I
-    :ivar constraints: List of constraints associated with the Periods. Defaults to [].
-    :vartype constraints: list[str]
+    :ivar constraints: Names of constraints associated with this scale.
+    :vartype constraints: set[str]
     :ivar domains: List of domains associated with the Periods. Defaults to [].
     :vartype domains: list[Domain]
     :ivar aspects: Aspects associated with the Periods.
-    :vartype aspects: dict[Aspect, list[Domain]]
+    :vartype aspects: dict[Aspect, set[Domain]]
     """
 
     def __init__(

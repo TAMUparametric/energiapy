@@ -46,34 +46,36 @@ def _apply_coefficients(
 
 class Conversion(Mapping, _Hash):
     """
-    Processes convert one Commodity to another Commodity.
+    Relate an operation to the commodities it consumes and produces.
 
-    Conversion provides the conversion of resources
+    Each coefficient gives the amount of a commodity per unit of the
+    deciding aspect. Negative coefficients denote inputs and positive
+    coefficients denote outputs.
 
-    :param resource: Commodity that is balanced
-    :type resource: Commodity
-    :param operation: Process or Storage that serves as primary spatial index
-    :type operation: Process | Storage
-    :param bind: Sample that is used to define the conversion
-    :type bind: Sample
+    :param aspect: Name of the deciding aspect, such as ``operate``.
+    :type aspect: str
+    :param add: Aspect for a commodity with a positive coefficient.
+    :type add: str
+    :param sub: Aspect for a commodity with a negative coefficient.
+    :type sub: str
+    :param operation: Operation to which the conversion belongs.
+    :type operation: Operation | Storage | None
+    :param resource: Commodity used as the basis of the conversion.
+    :type resource: Commodity | None
+    :param balance: Coefficients by commodity, each a scalar or a time series.
+    :type balance: dict[Commodity, float | list[float]] | None
+    :param hold: Coefficient held until the inventory resource is available.
+    :type hold: int | float | None
+    :param attr_name: Operation attribute for a piecewise linear conversion.
+    :type attr_name: str
+    :param symbol: Symbol used in the conversion name.
+    :type symbol: str
+    :param use_max_time: Use the coarsest applicable balance scale when true.
+        The default is the finest applicable scale.
+    :type use_max_time: bool
 
-    :ivar name: Name of the component, generated based on the operation.
-    :vartype name: str
-    :ivar base: Basis Commodity, usually has a value 1 in the conversion matrix, set using __call__. Defaults to None.
-    :vartype base: Commodity
-    :ivar conversion: {Commoditys: conversion}. Defaults to {}, set using __eq__.
-    :vartype conversion: dict[Commodity : int | float]
-    :ivar lag: Temporal lag (processing time) for conversion, set using __getitem__.
-    :vartype lag: Lag
-    :ivar periods: Periods over which the conversion is defined. Defaults to None.
-    :vartype periods: Periods
-
-    :raises ValueError: If conversion lists are of inconsistent lengths.
-
-    .. note::
-        - name and operation are generated post init
-        - base (__call__), conversion (__eq__), lag (__getitem__) are defined as the program is built
-        - Storage contains two processes (charge and discharge), hence is provided separately
+    :ivar lag: Delay between consumption and production, if specified.
+    :vartype lag: Lag | None
     """
 
     def __init__(

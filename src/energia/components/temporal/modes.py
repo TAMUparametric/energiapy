@@ -17,13 +17,11 @@ if TYPE_CHECKING:
 
 class Modes(_X):
     """
-    Represents a discrete choice to be taken within a spatiotemporal disposition.
+    A set of operating modes for a sample at a given location and time.
 
-    Modes can split usage. A Mode of Operation can be used for Conversion, Use, etc.
-
-    :param n_modes: Number of modes. Defaults to 1.
-    :type n_modes: int
-    :param sample: The aspect and component (sample) which is being 'moded'. Defaults to None.
+    :param size: Number of modes. Defaults to 1.
+    :type size: int
+    :param sample: Sample whose operation is split across the modes.
     :type sample: Sample | None
     :param parent: Parent mode, if any. Defaults to None.
     :type parent: Self | None
@@ -34,12 +32,12 @@ class Modes(_X):
     :vartype model: Model
     :ivar name: Set when the component is assigned as a Model attribute.
     :vartype name: str
-    :ivar constraints: List of constraints associated with the component.
-    :vartype constraints: list[str]
+    :ivar constraints: Names of constraints associated with the component.
+    :vartype constraints: set[str]
     :ivar domains: List of domains associated with the component.
     :vartype domains: list[Domain]
     :ivar aspects: Aspects associated with the component with domains.
-    :vartype aspects: dict[Aspect, list[Domain]]
+    :vartype aspects: dict[Aspect, set[Domain]]
     """
 
     def __init__(

@@ -48,14 +48,14 @@ def pvlib(
     :type data: DataFrame
     :param coord: latitude and longitude
     :type coord: tuple[float, float]
-    :param sam: Defaults to 'cecmod'.
-    :type sam: str, optional
-    :param module_parameters: Defaults to 'Canadian_Solar_Inc__CS5P_220M'.
-    :type module_parameters: str, optional
-    :param inverter:  Defaults to 'cecinverter'.
-    :type inverter: str, optional
-    :param inverter_parameters: Defaults to 'ABB__MICRO_0_25_I_OUTD_US_208__208V_'.
-    :type inverter_parameters: str, optional
+    :param sam: Module database passed to ``retrieve_sam``.
+    :type sam: str
+    :param module_params: Module name in the selected database.
+    :type module_params: str
+    :param inverter: Inverter database passed to ``retrieve_sam``.
+    :type inverter: str
+    :param inverter_params: Inverter name in the selected database.
+    :type inverter_params: str
     :param temperature_params: Defaults to 'open_rack_glass_glass'.
     :type temperature_params: str, optional
     :param aoi_model: Defaults to 'no_loss'.
