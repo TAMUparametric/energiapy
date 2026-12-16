@@ -19,22 +19,25 @@ if TYPE_CHECKING:
 
 class Linkage(_X):
     """
-    Linkage between two Locations.
+    A directed link from one location to another.
 
-    :param name: Name of the Linkage. Defaults to None.
-    :type name: str, optional
-    :param label: Label of the Linkage. Defaults to None.
-    :type label: str, optional
-    :param source: Source Location.
-    :type source: Loc
-    :param sink: Sink Location.
-    :type sink: Loc
-    :param dist: Distance between the two Locations.
-    :type dist: float | Unit
-    :param bi: Is the Linkage bidirectional? Defaults to False.
-    :type bi: bool, optional
-    :param auto: Is the Linkage automatically generated? Defaults to False.
-    :type auto: bool, optional
+    Assign the link to the model to name it. For example,
+    ``m.rail = Linkage(source=m.mine, sink=m.port)`` names the route ``rail``.
+
+    :param source: Location where the route starts.
+    :type source: Location
+    :param sink: Location where the route ends.
+    :type sink: Location
+    :param dist: Distance from source to sink.
+    :type dist: float | None
+    :param bi: Create a second link for the return trip when set to ``True``.
+    :type bi: bool
+    :param auto: Whether the model generated the link automatically.
+    :type auto: bool
+    :param label: Descriptive label for the route.
+    :type label: str
+    :param citations: Source of the route data.
+    :type citations: str
 
     :ivar model: Model to which the Linkage belongs.
     :vartype model: Model

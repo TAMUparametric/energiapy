@@ -692,12 +692,12 @@ class Model(ModelPlots):
 
     def alias(self, *names: str, of: str):
         """
-        Set aspect aliases.
+        Give an existing aspect one or more additional names.
 
-        :param names: Names of the aliases
+        :param names: Aliases to use on this model.
         :type names: str
-        :param to: Name of the aspect to which the aliases point
-        :type to: str
+        :param of: Name of the original aspect, as in ``of="capacity"``.
+        :type of: str
 
         .. admonition:: Example
 

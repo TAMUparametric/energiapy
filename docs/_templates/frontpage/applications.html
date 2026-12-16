@@ -49,18 +49,18 @@
     {{ application(
         "Hedge Against Uncertainty", "parametric_hydrogen", "Multiparametric hydrogen production",
         "hydrogen_regions", 720, 400,
-        "Two feasible dispatch regions over hydrogen demand and water availability, with evaluated points at demand 0.75 and 2.",
-        "Dispatch regions as hydrogen demand and available water change.",
+        "Two feasible dispatch regions meet at 1.425 t of hydrogen. The marked requests are 0.75 t and 2 t.",
+        "Each tonne of hydrogen needs 9 t of water. Requests above 1.425 t require wind generation.",
         "Return to hydrogen.<br>Let the request change.",
         "Now vary hydrogen demand and water availability. Find dispatch rules across both ranges, and identify requests the system cannot meet."
     ) }}
     {{ application(
-        "Assess Impact Over Technology Life", "materials_mobility_nexus", "Energy, materials and mobility",
+        "Compare Mobility Options", "materials_mobility_nexus", "Energy, materials and mobility",
         "mobility_frontier", 720, 380,
-        "Annual system cost rises from about 101 to 160 billion USD as required GWP reduction increases from zero to about 73.14 percent.",
-        "The cost of reducing GWP across power, materials, vehicle production and travel.",
-        "Follow the whole system.",
-        "Connect power and storage to materials, vehicle production and a year of travel in Texas. Compare system designs as emissions limits tighten."
+        "Annual cost rises from 100.98 to 160.33 billion USD as the required reduction in global warming potential rises from zero to 73.14% relative to the least-cost design.",
+        "At the last point, global warming potential (GWP) falls 73.14% relative to the model’s least-cost design. The model assumes a 15-year vehicle replacement cycle and has no separate stream for tailpipe CO₂.",
+        "Compare the cost and climate impact of a year of Texas travel.",
+        "How does a tighter limit on GWP change the vehicles we build, the materials we use and the electricity we generate?"
     ) }}
   </div>
   <dialog aria-labelledby="ep-figure-dialog-title" aria-describedby="ep-full-caption" id="ep-figure-dialog">

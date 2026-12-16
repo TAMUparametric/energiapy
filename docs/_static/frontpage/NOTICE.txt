@@ -4,10 +4,10 @@ Front page assets
 Result figures
 --------------
 
-The five result figures are vector SVG/PDF and 600-dpi PNG exports from
-TAMUparametric/energiapy at 571b48255a6d6b972feb149640b03885f787bd66.
-Original source values, labels, units, and full plotted extents are preserved.
-The notebook files and their saved outputs are unchanged.
+All five figures use vector SVG/PDF and 600-dpi PNG exports from
+TAMUparametric/energiapy. The hydrogen regions use the rounded electrolysis
+balance at b4f234a140ff704244187f574de3dd75e3a36342. The other four figures
+retain their original data from 571b48255a6d6b972feb149640b03885f787bd66.
 
 storage_inventory — storage_chronology.ipynb
 industrial_dispatch — industrial_energy_hub.ipynb
@@ -16,9 +16,8 @@ hydrogen_regions — parametric_hydrogen.ipynb
 mobility_frontier — materials_mobility_nexus.ipynb
 
 README.md and provenance.json record the source versions, numerical comparisons,
-export hashes, and per-figure data. The mobility figure uses exact source arrays;
-the other four use the unchanged compact models. The comparisons are limited
-to the available recorded results, as described in provenance.json.
+export hashes, and per-figure data. The mobility figure uses exact source
+arrays. The other figures use results from their respective compact models.
 
 SVG text is outlined and PDF fonts are embedded. FONT-LICENSE.txt preserves
 the Latin Modern font license used in these exports.
