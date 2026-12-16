@@ -86,26 +86,18 @@ class _Component(_X):
         return self.model.problem
 
     def _handle_norm(self, aspect: str, sample: Sample) -> Sample:
-        """Check if a nominal parameter is set for the aspect."""
-        # check if a request to normalize has been made
-        nominal = aspect + "_nominal"
-        nom = aspect + "_nom"
+        """Normalize a profile to its nominal value, if supplied.
+
+        The ``_nominal`` suffix takes precedence over ``_nom``. Without a
+        nominal value, normalization requires ``_normalize`` or ``_norm``.
+        """
+        for key in (aspect + "_nominal", aspect + "_nom"):
+            if key in self.parameters:
+                return sample.prep(nominal=self.parameters[key])
+
         normalize = aspect + "_normalize"
         norm = aspect + "_norm"
-
-        if normalize in self.parameters or norm in self.parameters:
-            _normalize = self.parameters.get(normalize, self.parameters.get(norm))
-        else:
-            # default behavior is to normalize
-            _normalize = False
-
-        # irrespective of normalize request, check if nominal value set
-        if nominal in self.parameters or nom in self.parameters:
-            # if nominal is given, normalize to it
-            return sample.prep(self.parameters[nominal], True)
-
-        if _normalize:
-            # if _normalize is True but no nominal provided
+        if self.parameters.get(normalize, self.parameters.get(norm)):
             return sample.prep(norm=True)
 
         return sample
