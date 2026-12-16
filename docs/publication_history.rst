@@ -15,6 +15,26 @@ with :doc:`Case Studies <examples/case_studies/studies_from_papers>`.
 
 .. The numbered targets preserve links to the former topic list and citations.
 
+Foundations and methods
+-----------------------
+
+.. _ref-kakodkar2022review-15:
+
+.. bibliography::
+   :list: enumerated
+   :filter: key == "kakodkar2022review"
+
+Surveys modeling and optimization methodologies for multiscale energy
+transitions.
+
+.. bibliography::
+   :list: enumerated
+   :start: continue
+   :filter: key == "kakodkar2025energia"
+
+Presents Energia, a unified multiscale modeling framework for optimization
+under uncertainty.
+
 .. _references:
 .. _id8:
 .. _id2:
@@ -26,6 +46,7 @@ Hydrogen supply chains
 
 .. bibliography::
    :list: enumerated
+   :start: continue
    :filter: key == "kakodkar2023hydrogen"
 
 .. _id15:
@@ -139,15 +160,3 @@ Planning energy transitions
    :start: continue
    :filter: key == "shah2026multiparametric"
 
-Foundations and methods
------------------------
-
-Kakodkar and colleagues review methods for modeling energy transitions
-across spatial and temporal scales.
-
-.. _ref-kakodkar2022review-15:
-
-.. bibliography::
-   :list: enumerated
-   :start: continue
-   :filter: key == "kakodkar2022review"
