@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Component profiles accept `_nom` as an alias for `_nominal`. For example,
+  `demand_nom=180` scales the demand profile to a peak of 180. If both
+  spellings are supplied, `_nominal` takes precedence.
+
 ## [2.4.0] - 2026-12-15
 
 ### Fixed
