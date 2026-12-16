@@ -32,8 +32,9 @@
 
       .. rubric:: How do the flows change?
 
-      The farms draw on the electricity available from solar (``sun``) and
-      wind (``wind``) and supply it to the same ``power`` balance.
+      We measure the available solar electricity (``sun``) and wind electricity
+      (``wind``) in MWh. Each MWh supplied by either farm adds 1 MWh to
+      the shared electricity balance (``power``).
 
       Using the `rounded mass balance for electrolysis <https://www.gov.uk/guidance/hydrogen-production-by-electrolysis-of-water-emerging-techniques#water-supply-and-use>`_,
       **9 t of pure water yield 1 t of hydrogen and 8 t of oxygen**.
@@ -71,8 +72,8 @@
          :start-after: # %% Connect Sites
          :end-before: # %% Set Targets
 
-      Here, all three plants share one site and one electricity balance.
-      Each can sit idle.
+      All three plants share one site. We set each plant’s minimum
+      operation to zero. How does the delivery target affect that choice?
 
 .. container:: ep-lesson
 
@@ -93,13 +94,14 @@
          :start-after: # %% Set Targets
          :end-before: # %% Optimize!
 
-      These limits apply to the whole period.
+      Producing 2 t requires about 105.263 MWh. Neither farm can supply
+      that much alone, so both farms and the electrolyzer must operate.
 
 .. container:: ep-lesson
 
    .. container:: ep-text
 
-      .. rubric:: Which farm runs first?
+      .. rubric:: How much electricity should each farm supply?
 
       We use illustrative rates in currency units (CU). Solar costs
       567 CU/MWh, wind costs 990 CU/MWh and water costs 0.001 CU/t.

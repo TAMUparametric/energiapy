@@ -14,7 +14,7 @@
   const network = document.getElementById("ep-network");
   const flows = document.getElementById("ep-flows");
   const descriptions = [
-    "Sunlight and wind supply electricity. The electrolyzer consumes electricity and water to produce hydrogen and oxygen.",
+    "Solar and wind farms supply electricity. The electrolyzer consumes electricity and water to produce hydrogen and oxygen.",
     "The solar farm, wind farm and electrolyzer are the three processes.",
     "All three processes share one site and one electricity balance.",
     "The minimum hydrogen delivery is two tonnes.",
@@ -68,8 +68,8 @@
       const solar = Math.max(67, w * 0.235);
       const wind = w - solar;
       const side = (center - 62) / 2 + 3;
-      label(solar, 41, "Sunlight", "ep-resource-label ep-solar");
-      label(wind, 41, "Wind", "ep-resource-label ep-wind");
+      label(solar, 41, "Solar electricity", "ep-resource-label ep-solar");
+      label(wind, 41, "Wind electricity", "ep-resource-label ep-wind");
       line(`M${solar} 46V72`, "solar");
       line(`M${wind} 46V72`, "wind");
       process(solar - 57, 76, 114, 50, "Solar farm", "solar");
@@ -100,8 +100,11 @@
       const power = (junction + plantX) / 2;
       const end = w - 19;
       const product = (plantX + plantWidth + end) / 2;
-      label(farmX / 2 + 1, 53, "Sunlight", "ep-resource-label ep-solar");
-      label(farmX / 2 + 1, 169, "Wind", "ep-resource-label ep-wind");
+      const inputX = farmX / 2 + 1;
+      label(inputX, 36, "Solar", "ep-resource-label ep-solar");
+      label(inputX, 58, "electricity", "ep-resource-label ep-solar");
+      label(inputX, 152, "Wind", "ep-resource-label ep-wind");
+      label(inputX, 174, "electricity", "ep-resource-label ep-wind");
       line(`M17 67H${farmX - 4}`, "solar");
       line(`M17 183H${farmX - 4}`, "wind");
       process(farmX, 38, farmWidth, 58, "Solar farm", "solar");

@@ -8,7 +8,7 @@
     "highspy": "1.16.1",
     "matplotlib": "3.10.8"
   },
-  "export_policy": "Original plotted values and physical layout; outlined SVG, vector PDF, 600 dpi PNG. No raster enlargement or pixel-derived data.",
+  "export_policy": "Each figure uses the data from its recorded source revision. Outlined SVG, vector PDF and 600 dpi PNG preserve the physical layout.",
   "figures": {
     "mobility_frontier": {
       "notebook": "docs/examples/case_studies/materials_mobility_nexus.ipynb",
@@ -288,27 +288,27 @@
     },
     "hydrogen_regions": {
       "notebook": "docs/examples/case_studies/parametric_hydrogen.ipynb",
-      "notebook_sha256": "cb18822b832613a595aed5ad243c0043153a77761aa2cba69d393c7ef1896a99",
-      "data_origin": "Original compact parametric model rerun with unchanged source coefficients; saved results and actual region vertices checked.",
+      "notebook_sha256": "e784117c7adbb960dd486c4eff858bbffb6177a6197ae6e6576beae793d89c06",
+      "data_origin": "PPOPT dispatch regions for the rounded electrolysis balance in the updated notebook. The source commit and runtime in this entry supersede the defaults above.",
       "evidence": "hydrogen_regions-evidence.json",
       "geometry": "hydrogen_regions-geometry.json",
       "files": [
         {
           "name": "hydrogen_regions.svg",
-          "bytes": 33763,
-          "sha256": "cbc3a7d3f173b8f229942e8993e4a5d52e64db60f81ad8bacf494593b3cca1ad",
-          "source_export_sha256": "c0d09ef552cbaa29446a71ec3ceaa159e31dc5520e6d1e548077ab5c3c329307",
-          "source_export_bytes": 34401
+          "bytes": 35306,
+          "sha256": "984414224a2897a3f18dc12a8afc2ff4325b492368f4b697f1d33ce8afb412ab",
+          "source_export_sha256": "cdab7fa95594ff850959e6187b16af201e148321c862f2b4b539968b4c028450",
+          "source_export_bytes": 35974
         },
         {
           "name": "hydrogen_regions.png",
-          "bytes": 241937,
-          "sha256": "6eaebf9503458a3b5120be08c2f01b1e14acb24fb2612e92f37c506b96fb4d79"
+          "bytes": 261334,
+          "sha256": "6be31f08fd53767c997a12eec697a42b8e2661bd73dc774cb013fd609206a4e8"
         },
         {
           "name": "hydrogen_regions.pdf",
-          "bytes": 13062,
-          "sha256": "cdb3b38f2509d68a10f84ed9f0a6f15a6bd9db78f964ffed1b9c3901a5627457"
+          "bytes": 13705,
+          "sha256": "956f609b2e931d30a1344c2063074363986b18f046d55a7918fdba19d6753df0"
         }
       ],
       "original_png_pixels": [
@@ -323,8 +323,23 @@
       "png_dpi": [
         599.9988,
         599.9988
-      ]
+      ],
+      "source_commit": "b4f234a140ff704244187f574de3dd75e3a36342",
+      "runtime": {
+        "python": "3.13.5",
+        "energiapy": "2.4.0",
+        "gana": "1.7.0",
+        "vaelchi": "0.3.0",
+        "ppopt": "1.6.12",
+        "highspy": "1.16.1",
+        "gurobipy": "14.0.0",
+        "numpy": "2.5.5",
+        "pandas": "3.1.2",
+        "matplotlib": "3.11.2"
+      },
+      "evidence_sha256": "6ba81902a51faa94b111ebe048eec4679446f9afa2977be7d1a98312e31e4d5a",
+      "geometry_sha256": "9627d5b34a3d14a71fd4e23e98aa3636cd67dbbc907a7eea492fe041e35cd85e"
     }
   },
-  "website_integration": "SVG trailing whitespace normalized without changing parsed elements, attributes, paths, or text. Source export hashes retained; PNG, PDF, and data files are unchanged."
+  "website_integration": "SVG trailing whitespace normalized without changing parsed elements, attributes, paths, or text. The recorded source export hashes refer to the SVGs before whitespace normalization."
 }
