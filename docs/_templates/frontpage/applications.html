@@ -25,16 +25,16 @@
     {{ application(
         "Design Your Future", "storage_chronology", "Storage and terminal reserve",
         "storage_inventory", 640, 360,
-        "Battery inventory across six hours with an empty terminal state or a 3 MWh reserve, against an 8 MWh capacity limit.",
+        "Both battery schedules coincide through hour five. At hour six, one ends empty and the other holds 3 MWh. Capacity is 8 MWh.",
         "How a final reserve changes the battery schedule over six hours.",
         "Store electricity for later.",
         "When should a battery charge, and what should remain at the end? Meet demand over six hours while preserving a final reserve."
     ) }}
     {{ application(
         "Integrated Process Systems", "industrial_energy_hub", "Electricity, heat and cooling",
-        "industrial_dispatch", 720, 780,
-        "Six panels compare electricity, heat and cooling supply over four hours at gas prices of 25 and 90 currency units per MWh.",
-        "Electricity, heat and cooling schedules at two gas prices.",
+        "industrial_dispatch", 720, 670,
+        "Three rows compare four hours of electricity, heat and cooling supply at gas prices of 25 and 90 currency units per MWh.",
+        "Circles mark demand from users. The chillers consume the extra electricity and heat.",
         "Supply heat, power<br>and cooling together.",
         "Coordinate combined heat and power, a boiler and two kinds of chillers. Compare their operation as fuel prices change."
     ) }}
@@ -49,7 +49,7 @@
     {{ application(
         "Hedge Against Uncertainty", "parametric_hydrogen", "Multiparametric hydrogen production",
         "hydrogen_regions", 720, 400,
-        "Two feasible dispatch regions meet at 1.425 t of hydrogen. The marked requests are 0.75 t and 2 t.",
+        "Solar alone supplies the 0.75 t hydrogen request. Above 1.425 t, including the 2 t request, the plant also needs wind power.",
         "Each tonne of hydrogen needs 9 t of water. Requests above 1.425 t require wind generation.",
         "Return to hydrogen.<br>Let the request change.",
         "Now vary hydrogen demand and water availability. Find dispatch rules across both ranges, and identify requests the system cannot meet."

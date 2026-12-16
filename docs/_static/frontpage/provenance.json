@@ -8,7 +8,7 @@
     "highspy": "1.16.1",
     "matplotlib": "3.10.8"
   },
-  "export_policy": "Each figure uses the data from its recorded source revision. Outlined SVG, vector PDF and 600 dpi PNG preserve the physical layout.",
+  "export_policy": "Transparent SVG with outlined text, vector PDF and 600 dpi PNG. The renderer uses the saved values and region vertices from each figure’s source revision.",
   "figures": {
     "mobility_frontier": {
       "notebook": "docs/examples/case_studies/materials_mobility_nexus.ipynb",
@@ -26,20 +26,20 @@
       "files": [
         {
           "name": "mobility_frontier.svg",
-          "bytes": 40200,
-          "sha256": "8331ee5446fc91deb30cba81d84702546fb225acef75c4f0d4358ff5f03c46fa",
-          "source_export_sha256": "7d9b0619d832728e6b414cf8342a9ced8d096ba9dceebb0dd7b5253b288aaa73",
-          "source_export_bytes": 41045
+          "bytes": 39878,
+          "sha256": "430e100cb6be9edebc3efe189f41e8d20b53b8d08fed58ef20a123fdd1e996bb",
+          "source_export_sha256": "baf22947ee393af4d663da9038b72d56d1dc234ba39c5766e3773d12260bbb4e",
+          "source_export_bytes": 40718
         },
         {
           "name": "mobility_frontier.pdf",
-          "bytes": 16244,
-          "sha256": "02b15cb2bf56ec3597539d085ee72e4ed74170d4d87a7d986388576434577fe3"
+          "bytes": 16111,
+          "sha256": "13703bad654f2379acc7a3960e9e512a4449e6940da9625eed595111b1594155"
         },
         {
           "name": "mobility_frontier.png",
-          "bytes": 242713,
-          "sha256": "21e590d971dd63f50d98ce9c1df31eca822aa46777520df6e879aa4ecff95415",
+          "bytes": 226977,
+          "sha256": "c9119907e1a1ecc3721d25dac9b9e17ca42c06d727ec887923110620c5afbb6f",
           "pixels": [
             4320,
             2280
@@ -94,20 +94,20 @@
       "files": [
         {
           "name": "storage_inventory.svg",
-          "bytes": 38665,
-          "sha256": "dd37a8f27cf1fd1adca8a08f206dea8d5996c4918411234c94f072aa47b27e4a",
-          "source_export_sha256": "6c00f48be7c627b74e6a7523d6062cdb70a12f5b0547e84fc9d57d6dcc102ef0",
-          "source_export_bytes": 39542
+          "bytes": 38820,
+          "sha256": "c427c109b18f0457461211181beec9f207e4a1b0316837c5cf8612a7aac1d6ae",
+          "source_export_sha256": "cbce1b6464492d2840d749c271da8ec93629145bf4d5bb8a7057f1e23bca8c22",
+          "source_export_bytes": 39700
         },
         {
           "name": "storage_inventory.pdf",
-          "bytes": 16610,
-          "sha256": "13a3f78299a4bce540d13cd2a0190d607db4f0f256c3478d27dd5e1bc23713df"
+          "bytes": 16486,
+          "sha256": "887ac3fb94ba6196623c7771713e77672302f86e223995a5a4c2fb4cd11fa47f"
         },
         {
           "name": "storage_inventory.png",
-          "bytes": 205410,
-          "sha256": "77439da18f9e546b538d89757c3e728a61e76e3d622a0fd0c5b15c1305dcf98e",
+          "bytes": 197689,
+          "sha256": "0e616dad42f3eda2af7a53450dcd97cbade590f65f6314048340ba31bf1e091c",
           "pixels": [
             3840,
             2160
@@ -170,23 +170,23 @@
       "files": [
         {
           "name": "industrial_dispatch.svg",
-          "bytes": 376854,
-          "sha256": "a11797213ca5d06961185a3e78c7570461b04be3f4bedb18dd0ce69a76b353b1",
-          "source_export_sha256": "c1f2ce5cd5059765da4c06d4ac4f968533d4f99f0885b0e8998e26bf1bd019e9",
-          "source_export_bytes": 384404
+          "bytes": 340426,
+          "sha256": "7f49ab3408d4c351602edc1e339fb6b69930e2f20bfa9bc1db2738cbde3adb34",
+          "source_export_sha256": "0095dab3b478633920c09df4a61a4a198c927936568edf7b0e01efb863f1e055",
+          "source_export_bytes": 347822
         },
         {
           "name": "industrial_dispatch.pdf",
-          "bytes": 72318,
-          "sha256": "54ea3f1cf1eae29222d55b9befdbb5aa9059a5723f7095c854d9b2cd494b1018"
+          "bytes": 69338,
+          "sha256": "268dfb2246232a68a327f3a11a35bd23f8694e8ae13d917bf6ea2a21900c685c"
         },
         {
           "name": "industrial_dispatch.png",
-          "bytes": 559325,
-          "sha256": "888d0831da55af4dc30a4f6bac23ca7b79ac9c337354498427615787acf90aa9",
+          "bytes": 512117,
+          "sha256": "b6fd7f6b22d4a2f6640774c0e93dbbe86161784955ff085380ac455b080e7d68",
           "pixels": [
             4320,
-            4680
+            4020
           ]
         }
       ],
@@ -197,7 +197,7 @@
       "svg_contains_raster_images": false,
       "new_png_pixels": [
         4320,
-        4680
+        4020
       ],
       "png_dpi": [
         599.9988,
@@ -252,20 +252,20 @@
       "files": [
         {
           "name": "regional_shipments.svg",
-          "bytes": 317762,
-          "sha256": "4a3d9b52c987ff5e5590946cccfe20e70c57d1cab39b3304285c78c0599ee722",
-          "source_export_sha256": "b97b5f6e6e4b12bd3f7eec0e352880ee5eec22a1412fe7ae1cd8ca303e4fb3dd",
-          "source_export_bytes": 324705
+          "bytes": 303269,
+          "sha256": "25d84b5ea5bd100b2e963bfe444935015c7be0934c9147591b73e4538cb0f253",
+          "source_export_sha256": "ab28d54f2268ab02182367db2f34fce2b6bbf95f787cdddf688742ca9a76a428",
+          "source_export_bytes": 310013
         },
         {
           "name": "regional_shipments.pdf",
-          "bytes": 67455,
-          "sha256": "ec4a83e1740c11b77f466658c840a565bb3e36483d322e4f88530d01ac5e576a"
+          "bytes": 62801,
+          "sha256": "6f809769fa0b9f065a7a1faae277145aae4e31d1faed97e8ebbcc79c51ea577b"
         },
         {
           "name": "regional_shipments.png",
-          "bytes": 355067,
-          "sha256": "e79434ebbe3299a41cdc03a263beef663b17803494875a84dd526cca352cdd25",
+          "bytes": 293893,
+          "sha256": "e819eeb215508bdc5e49fa219159fc2827e2d88658871f2fbc1bddc6ed65e8b5",
           "pixels": [
             4320,
             2160
@@ -295,20 +295,24 @@
       "files": [
         {
           "name": "hydrogen_regions.svg",
-          "bytes": 35306,
-          "sha256": "984414224a2897a3f18dc12a8afc2ff4325b492368f4b697f1d33ce8afb412ab",
-          "source_export_sha256": "cdab7fa95594ff850959e6187b16af201e148321c862f2b4b539968b4c028450",
-          "source_export_bytes": 35974
+          "bytes": 37096,
+          "sha256": "0c6505fe245d93a6324d8b9ee3f0c429a2bf259e225cc066cfeb564590d9598a",
+          "source_export_sha256": "a77741bdfa390d709853e68ffba3de845e0ed47e8ce1f96b56aee419429c66dc",
+          "source_export_bytes": 37963
         },
         {
           "name": "hydrogen_regions.png",
-          "bytes": 261334,
-          "sha256": "6be31f08fd53767c997a12eec697a42b8e2661bd73dc774cb013fd609206a4e8"
+          "bytes": 218881,
+          "sha256": "dbb86d23f7e9d071640be6105d8a86498cf3152235b170c34a567415e648bf1f",
+          "pixels": [
+            4320,
+            2400
+          ]
         },
         {
           "name": "hydrogen_regions.pdf",
-          "bytes": 13705,
-          "sha256": "956f609b2e931d30a1344c2063074363986b18f046d55a7918fdba19d6753df0"
+          "bytes": 17987,
+          "sha256": "a9b0d8c116ffd07da06adaab38fd36c53488870712599bd30d68c0e58132ae4d"
         }
       ],
       "original_png_pixels": [
@@ -341,5 +345,13 @@
       "geometry_sha256": "9627d5b34a3d14a71fd4e23e98aa3636cd67dbbc907a7eea492fe041e35cd85e"
     }
   },
-  "website_integration": "SVG trailing whitespace normalized without changing parsed elements, attributes, paths, or text. The recorded source export hashes refer to the SVGs before whitespace normalization."
+  "website_integration": "SVG trailing whitespace normalized without changing parsed elements, attributes, paths, or text. The recorded source export hashes refer to the SVGs before whitespace normalization.",
+  "export_runtime": {
+    "script": "tools/frontpage_figures.py",
+    "python": "3.13.5",
+    "gana": "1.7.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "freetype": "2.14.3"
+  }
 }
