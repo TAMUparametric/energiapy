@@ -7,10 +7,8 @@ Common Issues
 Name exclusivity
 -----------------
 
-When defining components, ensure that each component has a unique name irrespective of component type. 
-For example, you cannot have a `Resource` and `Process` both named "solar". 
-
-The following will raise an error:
+Each component needs a unique name within a model. What happens
+if we use ``solar`` for both a resource and a process?
 
 .. code-block:: python
 
@@ -19,44 +17,47 @@ The following will raise an error:
     m = Model()
 
     m.solar = Resource()
-    m.solar = Process()  # This will raise an error
+    m.solar = Process()
 
 
 .. code-block:: console
 
     Traceback (most recent call last):
       ...
-    ValueError: solar already defined
+    AttributeError: solar already defined
+
+
+Give the two components distinct names, such as ``m.sun`` for the
+resource and ``m.solar_farm`` for the process.
 
 
 Wrong Python Version
 --------------------
 
-Energia 2.0.0+ requires Python 3.12 or higher. 
-If you are using an older version of Python, and older version of Energia (1.0.7) will be installed instead.
-The two are not backward compatible, and you will likely run into errors.
+Energia 2.x requires Python 3.12 or later. With an older interpreter,
+``pip`` may select an older compatible release or fail to find one.
+The 2.x examples use a different API from the 1.x releases.
 
-To check your Python version, run:
+Check the Python version in your active environment.
 
 .. code-block:: console
 
     $ python --version
-    Python 3.12.0
+    Python 3.13.5
 
-To check your Energia version, run:
+Check the Energia version in your script or notebook.
 
 .. code-block:: python
 
     import energia
     print(energia.__version__)
 
+Compare the output with the version used to build this documentation.
+
 .. parsed-literal::
 
     |release|
 
-Older versions use *energiapy* as the package name.
-
-
-
-
-  
+If the installed version differs, check which interpreter your notebook
+or editor uses. See the :doc:`installation guide <../getting_started/installation>`
+to create a new environment with a supported version of Python.

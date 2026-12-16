@@ -15,8 +15,7 @@ What you are going to need:
 Folder Structure
 ----------------
 
-An example structure of your project folder could look like this:
-
+We can keep scripts, input data and results in separate folders.
 
 .. code-block:: text
 
@@ -29,14 +28,13 @@ An example structure of your project folder could look like this:
     │   └── cost.xlsx
     └── results/
         └── base_case/
-            ├── run.enrg
+            ├── run.energia
             ├── emission.csv
             └── cost_breakdown.png
 
-The **projects/** folder contains your scripts and notebooks. 
-A virtual environment (**.venv/**) can be placed here. This will contain all the scripts necessary to run Energia and its dependencies.
-**lifecycle.py** and **technoeconomic.ipynb** are example scripts written in Python script and Jupyter Notebook, respectively.
-Your code in Energia will be written in these. It is good practice to have dedicated folders for your input **data** and output **results**.
+In this example, the Python script and Jupyter notebook share an
+environment in ``projects/.venv``. We keep the inputs in ``data`` and
+save the solution and plots for each case in a folder under ``results``.
 
 
 Getting Python
@@ -45,74 +43,87 @@ Getting Python
 Energia supports Python 3.12, 3.13 and 3.14. Python can be downloaded from the `official website <https://www.python.org/downloads/>`_.
 It is also available through the Microsoft Store on Windows, Homebrew on Mac, and various Linux package managers.
 
-On Intel Macs, use Python 3.12 or 3.13: the Numba dependency does not provide
-Python 3.14 binary wheels for that platform. The examples below use Python 3.13.
+Use Python 3.12 or 3.13 on Intel Macs. The examples below use Python 3.13.
 
 
 Setting up an Environment
 -------------------------
 
-Virtual environments can be installed using ``pip`` which comes pre-installed with Python.
-Conda environments can also be used. `Anaconda <https://anaconda.org/anaconda/conda>`_ is a popular choice for managing conda environments with a good GUI.
+Open a terminal in the folder that contains your scripts (``projects``
+in our example). Python's `venv module <https://docs.python.org/3.13/library/venv.html>`_
+creates the environment. We will use ``pip`` to install packages in it.
 
-This tutorial focuses on creating virtual environments through your terminal (Command Prompt, PowerShell, bash, etc.).
-To do so, navigate to your project folder and run the following command.
+On Windows, use the Python launcher in Command Prompt or PowerShell.
+
+.. code-block:: bat
+
+    py -3.13 -m venv .venv
+
+On macOS or Linux, use the Python interpreter directly.
 
 .. code-block:: bash
 
     python3.13 -m venv .venv
 
-.. tip:: For a conda environment:
+.. tip::
 
-    .. code-block:: bash
-
-        conda create --name env python=3.13
-
-Now that your environment is ready, you will need to activate it.
+    If you prefer conda, run ``conda create --name env python=3.13``
+    followed by ``conda activate env``. Then skip to **Installing Energia**.
 
 
 Activating an Environment
 -------------------------
 
-Make sure that your environment is activated before installing Energia or running any scripts.
-It will show up in your terminal prompt, e.g. **(.venv) path/to//projects>**.``
+Each time you open a new terminal, activate the environment for your
+project. Choose the command for your shell.
+
+**Windows Command Prompt**
 
 .. code-block:: bat
 
-    .venv\Scripts\activate
+    .venv\Scripts\activate.bat
 
-.. tip:: On Mac or Linux:
+**Windows PowerShell**
 
-    .. code-block:: bash
+.. code-block:: powershell
 
-        source .venv/bin/activate
+    .\.venv\Scripts\Activate.ps1
 
-.. tip:: For a conda environment:
+**Bash or Zsh on macOS and Linux**
 
-    .. code-block:: bash
+.. code-block:: bash
 
-        conda activate env
+    source .venv/bin/activate
 
 
 Installing Energia
 ------------------
 
-Energia supports the standard pip installation. 
-This will populate your activated environment with Energia and its dependencies:
+Install the published package ``energiapy``. To check which version Python
+loads, import ``energia`` in the same environment.
 
 .. code-block:: bash
 
-    pip install energiapy
+    python -m pip install energiapy
+    python -c "import energia; print(energia.__version__)"
 
-
-Once installed, you may need to restart your environment (or terminal). 
-
-
-To install the most updated, albeit sometimes unstable, version from git, use:
+The package includes the default HiGHS solver through Gana. To run
+the notebooks locally, install and start JupyterLab in this environment.
 
 .. code-block:: bash
 
-    pip install git+https://github.com/TAMUparametric/energiapy.git
+    python -m pip install jupyterlab
+    jupyter lab
+
+.. tip::
+
+    To use the development version, install Git and run the following
+    command in a fresh environment. To reproduce a specific revision,
+    replace ``main`` with its commit hash.
+
+    .. code-block:: bash
+
+        python -m pip install git+https://github.com/TAMUparametric/energiapy.git@main
 
 
 .. _ides:
@@ -120,12 +131,10 @@ To install the most updated, albeit sometimes unstable, version from git, use:
 Integrated Development Environments (IDEs)
 ------------------------------------------
 
-Creating environments, managing projects, and such can be simpler on IDEs. Here are some guides for configuring popular IDEs:
+If you use an IDE, select the same Python environment there.
 
 - **Visual Studio Code**: `Python environments in VS Code <https://code.visualstudio.com/docs/python/environments>`_
 
 - **PyCharm**: `Configuring Python interpreter <https://www.jetbrains.com/help/pycharm/configuring-python-interpreter.html>`_
 
-- **Google Colab**: `Using a local runtime <https://colab.research.google.com/notebooks/snippets/importing_libraries.ipynb>`_
-
-
+- **Google Colab**: :doc:`Try without installation <trying_energia>`
