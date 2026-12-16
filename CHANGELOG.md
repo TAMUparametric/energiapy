@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the requested order in results and plots.
 - Large models keep resource balances and bound information in Gana's compact
   representation. Scalar, time-varying and symbolic bounds retain their values.
+- The wheel installs Python modules only under `energia`, keeping the source
+  directory's `__init__.py` out of the root of `site-packages`.
 
 ### Changed
 - Energia uses `vaelchi>=0.3.0,<0.4` for normalization, DataFrame scaling and

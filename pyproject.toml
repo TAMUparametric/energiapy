@@ -51,3 +51,7 @@ docs = [
 Homepage = "https://github.com/TAMUparametric/energiapy"
 Issues = "https://github.com/TAMUparametric/energiapy/issues"
 Changelog = "https://github.com/TAMUparametric/energiapy/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["energia", "energia.*"]
