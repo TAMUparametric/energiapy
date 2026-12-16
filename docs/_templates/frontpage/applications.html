@@ -12,8 +12,11 @@
       <h4>{{ heading }}</h4>
       <p>{{ description }}</p>
       <a class="ep-case-link" href="{{ pathto(cases ~ doc) }}">
-        <small>Case study</small>
-        {{ model }}
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M12 6Q7 3 2 4.5V19Q7 17.5 12 20.5Q17 17.5 22 19V4.5Q17 3 12 6V20.5"/>
+        </svg>
+        <span>{{ model }}</span>
       </a>
     </div>
   </article>

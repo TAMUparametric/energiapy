@@ -177,13 +177,13 @@
         },
         {
           "name": "industrial_dispatch.pdf",
-          "bytes": 69338,
-          "sha256": "268dfb2246232a68a327f3a11a35bd23f8694e8ae13d917bf6ea2a21900c685c"
+          "bytes": 69304,
+          "sha256": "1c0ccc733c21ff1f0bf2e4a7ff57ddd20cfd7249a0b173323b46650426fbb814"
         },
         {
           "name": "industrial_dispatch.png",
-          "bytes": 512117,
-          "sha256": "b6fd7f6b22d4a2f6640774c0e93dbbe86161784955ff085380ac455b080e7d68",
+          "bytes": 499392,
+          "sha256": "f92a6fbf4d5a349350ad6fe76d46ae396d0a96386d1d31cd9a8bfb15f76c8030",
           "pixels": [
             4320,
             4020
@@ -259,13 +259,13 @@
         },
         {
           "name": "regional_shipments.pdf",
-          "bytes": 62801,
-          "sha256": "6f809769fa0b9f065a7a1faae277145aae4e31d1faed97e8ebbcc79c51ea577b"
+          "bytes": 62799,
+          "sha256": "cbcdd2f3051a79a0f0ec92124300e03dd8752b9a6d3d8b52a704aa458faf94f2"
         },
         {
           "name": "regional_shipments.png",
-          "bytes": 293893,
-          "sha256": "e819eeb215508bdc5e49fa219159fc2827e2d88658871f2fbc1bddc6ed65e8b5",
+          "bytes": 275851,
+          "sha256": "be5837b972826d822c2bc37258a962749a77963b611934dbd9c8a4ddb776115b",
           "pixels": [
             4320,
             2160

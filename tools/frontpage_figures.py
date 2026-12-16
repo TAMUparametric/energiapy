@@ -40,7 +40,7 @@ STYLE = {
     "savefig.transparent": True,
     "figure.facecolor": "none",
     "axes.facecolor": "none",
-    "figure.constrained_layout.use": True,
+    "figure.constrained_layout.use": False,
     "svg.hashsalt": "energia-homepage",
 }
 
@@ -53,7 +53,7 @@ def data(filename):
 def storage_inventory():
     """The two inventories coincide through hour five."""
     schedules = data("storage_inventory-data.json")
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
+    fig, ax = plt.subplots(figsize=(6.4, 3.6), layout="constrained")
     hours = [0, *schedules["empty"]["index"]]
     empty, reserve = (
         [0, *(row[case["columns"].index("Inventory")] for row in case["values"])]
@@ -211,7 +211,7 @@ def regional_shipments():
 def hydrogen_regions():
     """Label the two dispatch regions from the cheaper solar plant's output limit."""
     geometry = data("hydrogen_regions-geometry.json")
-    fig, ax = plt.subplots(figsize=(7.2, 4))
+    fig, ax = plt.subplots(figsize=(7.2, 4), layout="constrained")
     for region, label, color, line in zip(
         geometry["plotted_regions"],
         ("Solar only", "Solar + Wind"),
@@ -255,7 +255,7 @@ def hydrogen_regions():
 def mobility_frontier():
     """Annual system cost at each required reduction in global warming potential."""
     values = data("mobility_frontier-data.json")
-    fig, ax = plt.subplots(figsize=(7.2, 3.8))
+    fig, ax = plt.subplots(figsize=(7.2, 3.8), layout="constrained")
     ax.plot(
         values["plotted_x"],
         values["plotted_y"],
