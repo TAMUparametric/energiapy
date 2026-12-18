@@ -449,6 +449,11 @@ class Model(ModelPlots):
         return self.graphs[-1]
 
     @property
+    def solution(self):
+        """Read the latest result even if the model was inspected before solving."""
+        return self.program.solution
+
+    @property
     def program(self) -> Program:
         """The active program."""
         return self.programs[-1]
@@ -880,7 +885,7 @@ class Model(ModelPlots):
         """
         if variable is None or n_sol in self.program.sol_types["mp"]:
             return self.program.draw(n_sol=n_sol)
-        return self.line(variable, n_sol=n_sol).show()
+        return self.line(variable, n_sol=n_sol).display()
 
     # * III Solution
     def output(self, n_sol: int = 0, slack: bool = True, compare: bool = False):

@@ -5,7 +5,7 @@ import json
 import matplotlib as mpl
 import numpy as np
 import pytest
-from gana.plotting import Plot, column
+from gana.plotting import Plot, grid
 from matplotlib import pyplot as plt
 
 from energia import Location, Model, Periods, Process, Resource, Unit
@@ -102,7 +102,7 @@ def test_selected_flow_and_cost_keep_time_before_related_activity(solved):
     assert sum(cost.data[0].values) == 1_081_000
     with pytest.raises(ValueError, match='matching units|different or unknown units'):
         m.line(m.wf.operate(m.q), m.usd.spend(m.q, m.wf.operate))
-    column(flow, cost, sharex=True).render()
+    grid([flow], [cost], sharex=True).render()
 
 
 def test_ambiguous_unregistered_unsolved_and_reporting_selections_fail(solved):
@@ -179,7 +179,7 @@ def test_interval_bounds_use_selected_physical_records(solved):
 def test_legacy_positional_options_and_immediate_draw(solved, monkeypatch):
     m = solved
     shown = []
-    monkeypatch.setattr(plt, 'show', lambda: shown.append(True))
+    monkeypatch.setattr(plt.Figure, 'show', lambda _figure: shown.append(True))
     result = m.wf.operate(m.q).line(9, (3.5, 2.5)).render()
     np.testing.assert_equal(result.figure.get_size_inches(), [3.5, 2.5])
     assert m.draw(m.wf.operate(m.q)).data[0].values == (60, 70, 100, 30)
@@ -207,7 +207,7 @@ def test_storage_inventory_and_capacity_are_not_summed_over_time():
     capacity = m.lii.capacity(m.y).bar()
     assert inventory.data[0].values == tuple(m.lii.inventory(m.q).output(aslist=True))
     assert capacity.data[0].values == tuple(m.lii.capacity(m.y).output(aslist=True))
-    column(inventory, capacity).render()
+    grid([inventory], [capacity]).render()
 
 
 def test_modes_and_missing_columns_keep_distinct_records():

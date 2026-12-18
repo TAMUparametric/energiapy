@@ -17,7 +17,7 @@ default solver is HiGHS.
 
    from energia import Unit
    from energia.library.examples.energy import scheduling
-   from gana.plotting import column
+   from gana.plotting import grid
 
    m = scheduling()
    m.power.basis = Unit(label="MWh")
@@ -34,8 +34,8 @@ default solver is HiGHS.
    expenditure = cost.bar(
        xlabel="Quarter", ylabel="Operating cost (USD)", legend=False
    )
-   schedule = column(
-       electricity, expenditure, sharex=True,
+   schedule = grid(
+       [electricity], [expenditure], sharex=True,
        ticks=range(4), tick_labels=["Q1", "Q2", "Q3", "Q4"],
        fig_size=(6.4, 5.0),
    )
@@ -50,7 +50,7 @@ you need.
 
    * - Call
      - Result
-   * - ``view = schedule.show()``
+   * - ``view = schedule.display()``
      - Displays the figure and returns the rendered result.
    * - ``view = schedule.render()``
      - Creates the figure for inspection. Read ``view.figure``, ``view.axes``
@@ -58,7 +58,7 @@ you need.
        series.
    * - ``schedule.save("wind-schedule.pdf")``
      - Renders to a file, closes the figure it created and returns the path.
-       No prior call to ``show()`` or ``render()`` is necessary.
+       No prior call to ``display()`` or ``render()`` is necessary.
 
 A model can collect several samples in one call. For example,
 ``m.bar(wind, m.power.release(m.q))`` groups two bars at each quarter.
@@ -66,8 +66,8 @@ The same grouping results from ``wind.bar() + m.power.release(m.q).bar()``.
 Above, we use ``+`` to put a delivery marker on each operating bar.
 Both describe the same electricity, so stacking them would count it twice.
 
-Use ``column``, ``row`` or ``grid`` from ``gana.plotting`` to arrange separate
-panels. We share the quarter axis and give expenditure its own vertical
+Each argument to ``grid`` supplies a row. Use ``grid([a, b])`` to put two
+plots side by side and ``grid([a], [b])`` to put one above the other. We share the quarter axis and give expenditure its own vertical
 scale. A common unit alone does not justify a shared axis. For instance,
 an inventory in MWh is a stock, whereas the MWh generated during a quarter
 measure activity over that quarter.
@@ -112,9 +112,24 @@ Choosing a chart
 ----------------
 
 Samples, aspects and models offer the same seven plotting methods.
-A call such as ``wind.line()`` returns a description. To display a single
-profile immediately, use ``wind.line().show()`` or ``m.draw(wind)``.
-For a multiparametric solution, ``m.draw()`` retains Gana's region plot.
+In a notebook, end the cell with ``wind.line()`` to display the profile.
+Use ``schedule.display()`` for an explicit preview. Mathematical ``show()``
+continues to display the formulation.
+
+After a multiparametric solve, ``m.solution`` follows the active program.
+Use ``m.solution.at(*theta)`` to inspect a point without recording it.
+``m.eval(*theta)`` records rounded values. For the two parameters in
+:doc:`../../examples/case_studies/parametric_hydrogen`, mark the two
+dispatches directly on the patterned map.
+
+.. code-block:: python
+
+   fig = m.solution.plot(
+       points=[(0.75, 9), (2, 22)],
+       xlabel="Hydrogen requested (t)",
+       ylabel="Water available (t)",
+   )
+   fig.save("regions.pdf")
 
 .. list-table::
    :header-rows: 1

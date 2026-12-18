@@ -3,11 +3,22 @@
 All notable changes to this project will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+with major releases reserved for fundamental changes to the modeling approach.
 
 ## [Unreleased]
 
+### Breaking changes for 2.5.0
+- Require `gana[highs]>=1.9.0,<2`. Upgrade both packages together.
+  Environments retaining Energia 2.4.0 should keep `gana==1.8.0`.
+- Use `fig.display()` for a plot and `grid([a, b], [c, d])` for panels.
+  Pass one list per row. Mathematical `show()` is unchanged.
+
+### Added
+- Inspect Gana equations through `m.solution` and plot critical regions
+  directly from the hydrogen model.
+
 ### Fixed
+- Read the latest solution even when the model was inspected before solving.
 - Component profiles accept `_nom` as an alias for `_nominal`. For example,
   `demand_nom=180` scales the demand profile to a peak of 180. If both
   spellings are supplied, `_nominal` takes precedence.

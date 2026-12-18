@@ -73,7 +73,8 @@ def main():
                 dpi=300,
             )
     gallery = grid(
-        [[plots["dispatch"], plots["capacity"]], [plots["inventory"], plots["cost"]]],
+        [plots["dispatch"], plots["capacity"]],
+        [plots["inventory"], plots["cost"]],
     )
     for suffix in ("pdf", "svg", "png"):
         gallery.save(
