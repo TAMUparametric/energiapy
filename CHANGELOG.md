@@ -14,6 +14,8 @@ with major releases reserved for fundamental changes to the modeling approach.
   Pass one list per row. Mathematical `show()` is unchanged.
 
 ### Added
+- Support CPython 3.15 on Linux, Windows and Apple silicon. Intel Macs
+  still require Python 3.12 or 3.13.
 - Inspect Gana equations through `m.solution` and plot critical regions
   directly from the hydrogen model.
 
