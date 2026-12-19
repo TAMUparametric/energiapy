@@ -32,7 +32,8 @@ Energia brings resource flows, production, storage and transportation into one m
 
 ## Build with Energia
 
-Use Python 3.12 or newer and install the `energiapy` package.
+Use standard CPython 3.12 through 3.15 on Linux, Windows and Apple silicon.
+On Intel Macs, use Python 3.12 or 3.13.
 
 ```sh
 python -m pip install energiapy

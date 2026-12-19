@@ -3,6 +3,7 @@
 import ast
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 from radon.complexity import cc_visit_ast
@@ -12,6 +13,8 @@ from radon.complexity import cc_visit_ast
 MAX_COMPLEXITY = 10
 
 baseline = json.loads(Path("tools/complexity_baseline.json").read_text())
+# Preserve the Python 3.12 AST representation used for the baseline hashes.
+dump_options = {"show_empty": True} if sys.version_info >= (3, 13) else {}
 failures = []
 for root in (Path("src"), Path("tools")):
     for path in sorted(root.rglob("*.py")):
@@ -21,7 +24,7 @@ for root in (Path("src"), Path("tools")):
             score = cc_visit_ast(node)[0].complexity
             if score <= MAX_COMPLEXITY:
                 continue
-            digest = hashlib.sha256(ast.dump(node).encode()).hexdigest()
+            digest = hashlib.sha256(ast.dump(node, **dump_options).encode()).hexdigest()
             key = f"{path}:{node.name}"
             if digest != baseline.get(key):
                 failures.append(f"{path}:{node.lineno} {node.name} scores {score}")

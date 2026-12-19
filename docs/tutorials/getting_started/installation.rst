@@ -40,10 +40,14 @@ save the solution and plots for each case in a folder under ``results``.
 Getting Python
 ---------------
 
-Energia supports Python 3.12, 3.13 and 3.14. Python can be downloaded from the `official website <https://www.python.org/downloads/>`_.
+Energia supports standard CPython 3.12 through 3.15 on Linux, Windows and
+Apple silicon. On Intel Macs, use Python 3.12 or 3.13 because Numba has
+no Intel Mac wheels for Python 3.14 or 3.15.
+
+Python can be downloaded from the `official website <https://www.python.org/downloads/>`_.
 It is also available through the Microsoft Store on Windows, Homebrew on Mac, and various Linux package managers.
 
-Use Python 3.12 or 3.13 on Intel Macs. The examples below use Python 3.13.
+The examples below use Python 3.13.
 
 
 Setting up an Environment
@@ -107,8 +111,30 @@ loads, import ``energia`` in the same environment.
     python -m pip install energiapy
     python -c "import energia; print(energia.__version__)"
 
-The package includes the default HiGHS solver through Gana. To run
-the notebooks locally, install and start JupyterLab in this environment.
+The package includes the default HiGHS solver through Gana.
+
+Energia 2.4.0 requires Gana 1.9.0 or later in the 1.x series. To upgrade
+from Energia 2.3.0, run the following command.
+
+.. code-block:: bash
+
+    python -m pip install --upgrade energiapy
+
+If you stay on Energia 2.3.0, pin ``gana==1.8.0`` to keep the previous
+plotting API. See :ref:`new-features-updates` for the changes to plots
+and grids.
+
+Earlier development builds also used the version number 2.4.0. If you
+installed one from Git, use a fresh environment for the PyPI release.
+
+.. note::
+
+    For the solar and wind models, install ``energiapy[all]``. On Python 3.15,
+    pip may need to build ``h5py`` for ``pvlib``. Install the HDF5 development
+    files first (``libhdf5-dev`` on Ubuntu), or use Python 3.14 for prebuilt
+    wheels.
+
+To run the notebooks locally, install and start JupyterLab in this environment.
 
 .. code-block:: bash
 

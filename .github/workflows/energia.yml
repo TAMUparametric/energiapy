@@ -18,7 +18,7 @@ jobs:
     strategy: &python-versions
       fail-fast: false
       matrix:
-        python-version: ["3.12", "3.13", "3.14"]
+        python-version: ["3.12", "3.13", "3.14", "3.15"]
 
     steps:
       - name: Checkout repository
@@ -49,6 +49,13 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -e '.[test]' build
+
+      - name: Install optional weather models and HDF5 for h5py
+        if: matrix.python-version == '3.15'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libhdf5-dev
+          python -m pip install -e '.[all]'
 
       - name: Build wheel from source distribution
         run: python -m build
