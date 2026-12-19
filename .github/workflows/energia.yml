@@ -15,7 +15,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    strategy:
+    strategy: &python-versions
       fail-fast: false
       matrix:
         python-version: ["3.12", "3.13", "3.14"]
@@ -86,8 +86,8 @@ jobs:
           python -m pip install twine
           python -m twine check --strict dist/*.whl dist/*.tar.gz
 
-      - name: Preserve validated release distributions
-        if: github.event_name == 'release' && matrix.python-version == '3.12'
+      - name: Share validated distributions for installation and release
+        if: matrix.python-version == '3.12'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: energiapy-distributions
@@ -96,3 +96,40 @@ jobs:
             dist/*.tar.gz
           if-no-files-found: error
           overwrite: true
+
+  install-windows:
+    needs: build
+    runs-on: windows-2025
+    permissions:
+      contents: read
+    strategy: *python-versions
+    env:
+      WHEEL_PYTHON: wheel-env/Scripts/python.exe
+    steps: &install-wheel
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: energiapy-distributions
+          path: ${{ runner.temp }}/dist
+      - name: Install the wheel and solve a one-period model
+        working-directory: ${{ runner.temp }}
+        shell: bash
+        run: |
+          python -m venv wheel-env
+          "$WHEEL_PYTHON" -m pip install --upgrade pip
+          "$WHEEL_PYTHON" -m pip install dist/*.whl
+          "$WHEEL_PYTHON" -m pip check
+          "$WHEEL_PYTHON" -I -X utf8 "$GITHUB_WORKSPACE/tools/wheel_smoke.py"
+
+  install-macos:
+    needs: build
+    runs-on: macos-15
+    permissions:
+      contents: read
+    strategy: *python-versions
+    env:
+      WHEEL_PYTHON: wheel-env/bin/python
+    steps: *install-wheel
