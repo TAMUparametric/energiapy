@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 import os
 from collections import defaultdict
-from collections.abc import Callable
+from collections.abc import Callable, MutableMapping
 from dataclasses import dataclass
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -966,7 +966,7 @@ class Model(ModelPlots):
         *theta_vals: float,
         n_sol: int = 0,
         roundoff: int = 4,
-    ) -> dict[V, float]:
+    ) -> MutableMapping[V, float]:
         """
         Evaluate the model variables at given theta values.
 
@@ -977,8 +977,8 @@ class Model(ModelPlots):
         :param roundoff: number of decimal places to round off to, defaults to 4
         :type roundoff: int, optional
 
-        :return: evaluated values keyed by model variable
-        :rtype: dict[V, float]
+        :return: rounded values keyed by the original variables used in the solve
+        :rtype: MutableMapping[V, float]
         """
         return self.program.eval(*theta_vals, n_sol=n_sol, roundoff=roundoff)
 

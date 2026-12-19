@@ -113,6 +113,20 @@ loads, import ``energia`` in the same environment.
 
 The package includes the default HiGHS solver through Gana.
 
+Energia 2.4.0 requires Gana 1.9.0 or later in the 1.x series. To upgrade
+from Energia 2.3.0, run the following command.
+
+.. code-block:: bash
+
+    python -m pip install --upgrade energiapy
+
+If you stay on Energia 2.3.0, pin ``gana==1.8.0`` to keep the previous
+plotting API. See :ref:`new-features-updates` for the changes to plots
+and grids.
+
+Earlier development builds also used the version number 2.4.0. If you
+installed one from Git, use a fresh environment for the PyPI release.
+
 .. note::
 
     For the solar and wind models, install ``energiapy[all]``. On Python 3.15,

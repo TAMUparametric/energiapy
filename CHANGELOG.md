@@ -7,27 +7,31 @@ with major releases reserved for fundamental changes to the modeling approach.
 
 ## [Unreleased]
 
-### Breaking changes for 2.5.0
-- Require `gana[highs]>=1.9.0,<2`. Upgrade both packages together.
-  Environments retaining Energia 2.4.0 should keep `gana==1.8.0`.
-- Use `fig.display()` for a plot and `grid([a, b], [c, d])` for panels.
-  Pass one list per row. Mathematical `show()` is unchanged.
+## [2.4.0] - 2026-12-18
+
+### Breaking changes
+- Energia 2.4.0 requires `gana[highs]>=1.9.0,<2`. Upgrade with
+  `python -m pip install --upgrade energiapy`. If you keep Energia 2.3.0,
+  pin `gana==1.8.0`.
+- Replace `fig.show()` with `fig.display()` for plots and grids.
+  Mathematical `show()` is unchanged.
+- Replace `row(a, b)` with `grid([a, b])` and `column(a, b)` with
+  `grid([a], [b])`. For a list of rows, use `grid(*rows)`.
+- `m.eval(*theta)` returns a mutable mapping keyed by the variables used
+  in the solve. A same-named variable from another model raises `KeyError`.
 
 ### Added
 - Support CPython 3.15 on Linux, Windows and Apple silicon. Intel Macs
   still require Python 3.12 or 3.13.
-- Inspect Gana equations through `m.solution` and plot critical regions
-  directly from the hydrogen model.
+- Plot critical regions with `m.solution.plot()`. Use
+  `point = m.solution.at(*theta)` to evaluate a point without recording it
+  and inspect the equations in `point.region.equations`.
 
 ### Fixed
 - Read the latest solution even when the model was inspected before solving.
 - Component profiles accept `_nom` as an alias for `_nominal`. For example,
   `demand_nom=180` scales the demand profile to a peak of 180. If both
   spellings are supplied, `_nominal` takes precedence.
-
-## [2.4.0] - 2026-12-15
-
-### Fixed
 - Constraints on selected periods now bind the original operating and inventory
   variables. For example, `m.battery.inventory(m.hours[-1]) == 0` fixes only
   the final inventory. Slices across days use each day's capacity and preserve
