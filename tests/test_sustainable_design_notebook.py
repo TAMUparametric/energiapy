@@ -18,7 +18,7 @@ def test_sustainable_design_indicators_and_policy(tmp_path, monkeypatch):
             [land, jobs, carbon],
             [2 * solar + 0.5 * wind, 0.2 * solar + 0.5 * wind, 2 * solar + 5 * wind],
         )
-        objective = model.program.active_objective.X
+        objective = model.program.obj()
         assert isclose(objective, 100 * solar + 132 * wind, abs_tol=1e-6)
         assert isclose(
             model.budget.spend.output(aslist=True)[0], objective, abs_tol=1e-6
@@ -30,8 +30,8 @@ def test_sustainable_design_indicators_and_policy(tmp_path, monkeypatch):
     assert case["jobs"][1] >= 3 - 1e-7
     assert case["carbon"][1] <= 30 + 1e-7
     assert (
-        case["policy"].program.active_objective.X
-        > case["base"].program.active_objective.X
+        case["policy"].program.obj()
+        > case["base"].program.obj()
     )
     assert isclose(case["wind"][0], 0, abs_tol=1e-7)
     assert isclose(case["wind"][1], 10 / 3, abs_tol=1e-7)

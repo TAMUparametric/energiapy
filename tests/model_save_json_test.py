@@ -2,6 +2,7 @@
 
 import json
 
+import gana
 import pytest
 
 from energia import Model, Resource
@@ -21,17 +22,18 @@ def test_json_round_trip_for_selected_result(tmp_path, monkeypatch):
     original = spend_model("original", demand=2)
     original.program.opt()
     original.cash.spend.opt(maximize=True)
-    assert original.program.active_objective.X == -6.0
+    assert original.program.obj() == 6.0
+    assert original.program.formulation.getObjectiveValue() == -6.0
 
     path = tmp_path / "first.json"
     original.save(as_type="json", path=path, n_sol=0)
     record = json.loads(path.read_text(encoding="utf-8"))
-    assert record["format_version"] == 1
+    assert record["format_version"] == (1 if gana.__version__.startswith("1.") else 2)
     assert record["objective_value"] == 6.0
 
     rebuilt = spend_model("rebuilt", demand=2)
     rebuilt.program.import_solution(path)
-    assert rebuilt.program.active_objective.X == 6.0
+    assert rebuilt.program.obj() == 6.0
     assert rebuilt.program.solution.asdict() == original.program.solutions[0].asdict()
     assert rebuilt.program.solution.asdict()["spend"] == [6.0, 6.0]
     assert rebuilt.program.formulations == {}
@@ -51,4 +53,4 @@ def test_json_default_destination_and_changed_bound(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="fingerprint does not match"):
         changed.program.import_solution(path)
     assert changed.program.solutions == changed.program.X == {}
-    assert changed.program.active_objective.X is None
+    assert changed.program.obj() is None

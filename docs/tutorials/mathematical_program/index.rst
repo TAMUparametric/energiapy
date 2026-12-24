@@ -44,7 +44,7 @@ are two separate steps.
 
    model.cash.spend.obj()
    model.opt()
-   print(model.program.active_objective.X)
+   print(model.program.obj())
 
 The minimum expenditure is 6 USD. Energia uses HiGHS by default for
 linear and mixed-integer models. With a fresh model we could set the
@@ -52,12 +52,30 @@ objective and solve in one call with ``model.cash.spend.opt()``.
 Pass ``using="gurobi"`` to either form of ``opt()`` to use Gurobi.
 Use ``model.solve()`` for multiparametric problems.
 
-To keep the solution for later, save it in a directory where you can
-write files.
+Reading a result
+----------------
+
+The sample's ``obj()`` declares the objective. The program's ``obj()``
+returns the value of the last successful solve. We can change the
+objective and still read the first result by its solution number.
 
 .. code-block:: python
 
-   model.save(as_type="json", path="result.json")
+   (2 * model.cash.spend(model.horizon)).opt(maximize=True)
+   print(model.program.obj())         # 12
+   print(model.program.obj(n_sol=0))  # 6
+
+Check ``model.program.status`` to see whether the last attempt was
+optimal. A failed attempt leaves the previous solution available.
+Use ``model.cash.spend.bounds()`` to solve for both extremes. It raises
+``RuntimeError`` if either solve fails to prove an optimum.
+
+Save the first result to a writable directory. Rebuild the same model
+with the same objective and coordinate order before importing it.
+
+.. code-block:: python
+
+   model.save(as_type="json", path="result.json", n_sol=0)
 
 .. toctree::
    :maxdepth: 1

@@ -26,7 +26,7 @@ def m(request):
 @pytest.mark.parametrize("m", ["attrs", "plain", "wo_time"], indirect=True)
 def test_small_1L_1T_1O_LP(m, solution_record):
     assert solution_record(m.program)["status"] == "optimal"
-    assert m.program.active_objective.X == pytest.approx(1_081_000)
+    assert m.program.obj() == pytest.approx(1_081_000)
     assert len(m.periods) == 2
     assert m.locations == [m.network]
     assert m.resources == [m.wind, m.power]

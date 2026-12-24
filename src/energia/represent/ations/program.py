@@ -3,9 +3,15 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from operator import ior
 from typing import TYPE_CHECKING
 
-from gana import I, Prg
+import gana
+from gana import I, Prg, inf, sup
+from gurobipy import GRB
+from highspy import Highs
+
+_GANA_1 = gana.__version__.startswith("1.")
 
 if TYPE_CHECKING:
     from ..model import Model
@@ -71,6 +77,77 @@ class Program(Prg):
 
         # Component Index Sets
         self.name = f"Program({self.model})"
+
+        if _GANA_1:
+            self.status = None
+            self._objective_values: dict[int, float] = {}
+
+    def _extend_family(self, name, incoming):
+        """Add coordinates to the collection or variable owned by this program."""
+        existing = getattr(self, name, None)
+        if existing is not None and not _GANA_1:
+            incoming = ior(existing, incoming)
+        setattr(self, name, incoming)
+
+    def _update_constraint(self, name, constraint):
+        """Replace the complete equation after incorporating another term."""
+        if _GANA_1:
+            setattr(self, name, constraint)
+            return
+        previous = getattr(self, "overwrite", False)
+        try:
+            self.overwrite = True
+            setattr(self, name, constraint)
+        finally:
+            self.overwrite = previous
+
+    def _set_objective(self, name, expression, *, maximize):
+        """Preserve the sense before Gana 1 converts a maximum to a minimum."""
+        objective = sup(expression) if maximize else inf(expression)
+        if _GANA_1:
+            vars(objective)["sense"] = "max" if maximize else "min"
+        setattr(self, name, objective)
+
+    if _GANA_1:
+        # Gana 2 records declared values and the last attempt's status itself.
+        def _birth_solution(self, record=None):
+            """Keep solved and imported values, including positional JSON results."""
+            number = self.n_solutions
+            super()._birth_solution(record)
+            self.status = (
+                record["status"]
+                if isinstance(record, dict)
+                else getattr(record, "status", None)
+            )
+            objective = self.active_objective
+            value = getattr(objective, "X", None)
+            if value is not None:
+                maximize = getattr(objective, "sense", "min") == "max"
+                self._objective_values[number] = -value if maximize else value
+
+        def opt(self, using="highs", *, mps=True):
+            """Keep the last attempt separate from earlier successful results."""
+            del mps  # Gana 1 always retains the MPS file and solver column names.
+            self.status = "error"
+            result = super().opt(using=using)
+            if self.status == "error":
+                solver = self.formulation
+                if isinstance(solver, Highs):
+                    status = solver.getModelStatus()
+                    self.status = solver.modelStatusToString(status).lower()
+                elif using == "gurobi":
+                    self.status = {
+                        GRB.INFEASIBLE: "infeasible",
+                        GRB.UNBOUNDED: "unbounded",
+                        GRB.INF_OR_UNBD: "unbounded_or_infeasible",
+                    }.get(getattr(solver, "Status", -1), "no_solution")
+            return result
+
+        def obj(self, n_sol: int | None = None):
+            """Return the latest successful declared value or a selected result."""
+            if n_sol is None:
+                return next(reversed(self._objective_values.values()), None)
+            return self._objective_values.get(n_sol)
 
     def __getattr__(self, item):
         """Create a mutable index for a recognized model collection on first access."""

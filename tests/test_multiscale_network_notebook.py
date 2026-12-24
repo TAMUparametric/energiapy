@@ -39,4 +39,4 @@ def test_daily_budgets_and_both_ends_of_each_route(tmp_path, monkeypatch):
 
     np.testing.assert_allclose([sum(a), sum(b)], [10, 4], rtol=1e-7, atol=1e-6)
     np.testing.assert_allclose(case["bill"].loc["Total"], [220, 50], rtol=1e-7, atol=1e-6)
-    assert isclose(m.program.active_objective.X, 270, abs_tol=1e-6)
+    assert isclose(m.program.obj(), 270, abs_tol=1e-6)

@@ -99,7 +99,7 @@ def test_conversion_resource_order(basis, second, third, solution_record):
     m.usd.spend.opt()
 
     assert solution_record(m.program)["status"] == "optimal"
-    assert m.program.active_objective.X == pytest.approx(36)
+    assert m.program.obj() == pytest.approx(36)
     assert m.plant.operate(m.hour).output(aslist=True) == pytest.approx([2, 4])
     assert m.fuel.consume.output(aslist=True) == pytest.approx([12])
 
@@ -121,7 +121,7 @@ def test_lagged_output_preserves_input_time(solution_record):
 
     assert solution_record(m.program)["status"] == "optimal"
     assert m.fuel.consume(m.hour).output(aslist=True) == pytest.approx([2, 4])
-    assert m.program.active_objective.X == pytest.approx(14)
+    assert m.program.obj() == pytest.approx(14)
 
 
 def test_reusing_conversion_operands():
@@ -189,4 +189,4 @@ def test_repeated_fuel_terms_in_solved_model(
 
     assert solution_record(m.program)["status"] == "optimal"
     assert m.fuel.consume(m.hour).output(aslist=True) == pytest.approx(expected_fuel)
-    assert m.program.active_objective.X == pytest.approx(expected_cost)
+    assert m.program.obj() == pytest.approx(expected_cost)

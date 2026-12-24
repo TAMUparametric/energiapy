@@ -33,7 +33,7 @@ def main() -> None:
     (supplied,) = model.produce.output(aslist=True)
     if not isclose(supplied, demand):
         raise AssertionError(supplied)
-    objective = model.program.active_objective.X
+    objective = model.program.obj()
     if not isclose(objective, demand * unit_cost):
         raise AssertionError(objective)
 

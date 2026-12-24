@@ -29,7 +29,7 @@ def test_resource_balances_preserve_compact_rows(hours):
             assert "_legacy_cache" not in vars(constraint)
             assert len(constraint) == hours
     m.opt()
-    assert m.program.active_objective.X == pytest.approx(6 * hours)
+    assert m.program.obj() == pytest.approx(6 * hours)
     assert m.fuel.consume(m.hour).output(aslist=True) == pytest.approx([2] * hours)
 
 

@@ -561,11 +561,7 @@ class Model(ModelPlots):
             "locations",
             "linkages",
         ]:
-            setattr(
-                self.program,
-                collection,
-                getattr(self.program, collection) | value.I,
-            )
+            self.program._extend_family(collection, value.I)
 
         # # set aspect samples on the components
         # if aspects:

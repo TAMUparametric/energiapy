@@ -7,6 +7,20 @@ with major releases reserved for fundamental changes to the modeling approach.
 
 ## [Unreleased]
 
+## [2.4.1] - 2026-12-23
+
+### Changed
+- Support Gana 1.9 and 2.0. For objectives declared through Energia,
+  `model.program.obj()` returns the latest successful value in its declared
+  sense. Use `model.program.obj(n_sol=0)` to read the first result.
+- Gana 2.0 solution files preserve the declared objective and decision
+  coordinate order. Rebuild the original model in the same order when
+  importing a Gana 1.9 file.
+
+### Fixed
+- `Sample.bounds()` raises `RuntimeError` if either endpoint lacks a new
+  optimal solution. A failed attempt leaves earlier results available.
+
 ## [2.4.0] - 2026-12-18
 
 ### Breaking changes

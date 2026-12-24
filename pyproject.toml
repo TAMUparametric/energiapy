@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "energiapy"
-version = "2.4.0"
+version = "2.4.1"
 authors = [
   { name="Rahul Kakodkar", email="cacodcar@gmail.com" },
   {name = "Efstratios N. Pistikopoulos", email = "stratos@tamu.edu"}
@@ -26,7 +26,7 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 
-dependencies = ["gana[highs]>=1.9.0,<2", "ppopt", "dill", "IPython", "matplotlib", "scipy", "pandas", "numpy", "gurobipy", "scikit-learn", "vaelchi>=0.3.0,<0.4"]
+dependencies = ["gana[highs]>=1.9.0,<2.1", "ppopt", "dill", "IPython", "matplotlib", "scipy", "pandas", "numpy", "gurobipy", "scikit-learn", "vaelchi>=0.3.0,<0.4"]
 
 [project.optional-dependencies]
 highs = []

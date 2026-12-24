@@ -20,10 +20,12 @@ def test_default_model_and_expression_objectives():
     model.cash.spend.obj()
     model.opt()
     assert isinstance(model.program.formulation, Highs)
-    assert model.program.active_objective.X == 6
+    assert model.program.obj() == 6
     (2 * model.cash.spend(model.horizon)).opt(maximize=True)
     assert isinstance(model.program.formulation, Highs)
-    assert model.program.active_objective.X == -12
+    assert model.program.obj() == 12
+    assert model.program.obj(n_sol=0) == 6
+    assert model.program.formulation.getObjectiveValue() == -12
 
 
 @pytest.mark.parametrize(

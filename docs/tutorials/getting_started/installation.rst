@@ -113,8 +113,8 @@ loads, import ``energia`` in the same environment.
 
 The package includes the default HiGHS solver through Gana.
 
-Energia 2.4.0 requires Gana 1.9.0 or later in the 1.x series. To upgrade
-from Energia 2.3.0, run the following command.
+Energia 2.4.1 supports Gana 1.9 and 2.0 (``gana[highs]>=1.9.0,<2.1``).
+To upgrade from earlier releases, run the following command.
 
 .. code-block:: bash
 

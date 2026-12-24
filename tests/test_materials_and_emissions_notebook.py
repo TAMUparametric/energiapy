@@ -17,7 +17,7 @@ def test_material_designs_meet_demand_and_respect_the_budget(tmp_path, monkeypat
     ):
         served = model.power.release(model.block).output(aslist=True)
         assert isclose(sum(served), sum(case["demand"]), abs_tol=1e-6)
-        assert isclose(expected, model.program.active_objective.X, rel_tol=1e-6)
+        assert isclose(expected, model.program.obj(), rel_tol=1e-6)
 
     assert least_carbon["Embodied emissions"] < least_cost["Embodied emissions"]
     assert capped["Embodied emissions"] <= case["cap"] + 1e-6
