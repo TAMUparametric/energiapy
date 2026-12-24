@@ -32,8 +32,8 @@ def test_weighted_dispatch_matches_full_timeline(
 
     assert solution_record(full.program)["status"] == "optimal"
     assert solution_record(reduced.program)["status"] == "optimal"
-    assert full.program.active_objective.X == pytest.approx(50)
-    assert reduced.program.active_objective.X == pytest.approx(50)
+    assert full.program.obj() == pytest.approx(50)
+    assert reduced.program.obj() == pytest.approx(50)
     assert reduced_dispatch.output(aslist=True) == pytest.approx([10, 20])
     assert unweighted.output(aslist=True) == pytest.approx([30])
 

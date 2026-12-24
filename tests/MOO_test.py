@@ -26,7 +26,8 @@ def test_model_output(m):
 
 def test_supermarket(m):
     # obj 0
-    assert m.solutions[0]._['consume']['values'] == pytest.approx(
+    solution = m.solutions[0].asdict()
+    assert solution['consume'] == pytest.approx(
         [
             0.0,
             0.0,
@@ -35,7 +36,7 @@ def test_supermarket(m):
             0.0,
         ]
     )
-    assert m.solutions[0]._['spend']['values'] == pytest.approx(
+    assert solution['spend'] == pytest.approx(
         [
             0.0,
             0.0,
@@ -57,7 +58,7 @@ def test_supermarket(m):
             167714.31528571434,
         ]
     )
-    assert m.solutions[0]._['release']['values'] == pytest.approx(
+    assert solution['release'] == pytest.approx(
         [
             1799.9856001185253,
             2516.6666666717515,
@@ -65,7 +66,7 @@ def test_supermarket(m):
             100.00000000018477,
         ]
     )
-    assert m.solutions[0]._['capacity']['values'] == pytest.approx(
+    assert solution['capacity'] == pytest.approx(
         [
             0.0,
             800.0,
@@ -77,10 +78,10 @@ def test_supermarket(m):
             2500.0000000046193,
         ]
     )
-    assert m.solutions[0]._['x_capacity']['values'] == pytest.approx(
+    assert solution['x_capacity'] == pytest.approx(
         [0.0, 1.0, 0.0, 0.0]
     )
-    assert m.solutions[0]._['operate']['values'] == pytest.approx(
+    assert solution['operate'] == pytest.approx(
         [
             0.0,
             32.142600002116524,
@@ -92,7 +93,7 @@ def test_supermarket(m):
             0.0,
         ]
     )
-    assert m.solutions[0]._['expend']['values'] == pytest.approx(
+    assert solution['expend'] == pytest.approx(
         [
             0.0,
             32.142600002116524,
@@ -104,7 +105,7 @@ def test_supermarket(m):
             2500.0000000046193,
         ]
     )
-    assert m.solutions[0]._['produce']['values'] == pytest.approx(
+    assert solution['produce'] == pytest.approx(
         [
             0.0,
             0.0,
@@ -121,7 +122,8 @@ def test_supermarket(m):
         ]
     )
     # obj 1
-    assert m.solutions[1]._['consume']['values'] == pytest.approx(
+    solution = m.solutions[1].asdict()
+    assert solution['consume'] == pytest.approx(
         [
             0.0,
             0.0,
@@ -130,7 +132,7 @@ def test_supermarket(m):
             0.0,
         ]
     )
-    assert m.solutions[1]._['spend']['values'] == pytest.approx(
+    assert solution['spend'] == pytest.approx(
         [
             0.0,
             0.0,
@@ -152,7 +154,7 @@ def test_supermarket(m):
             25546380.981952146,
         ]
     )
-    assert m.solutions[1]._['release']['values'] == pytest.approx(
+    assert solution['release'] == pytest.approx(
         [
             1799.9856001151993,
             2516.6666666666665,
@@ -160,7 +162,7 @@ def test_supermarket(m):
             100.0,
         ]
     )
-    assert m.solutions[1]._['capacity']['values'] == pytest.approx(
+    assert solution['capacity'] == pytest.approx(
         [
             0.0,
             1000000.0,
@@ -172,10 +174,10 @@ def test_supermarket(m):
             2500.0,
         ]
     )
-    assert m.solutions[1]._['x_capacity']['values'] == pytest.approx(
+    assert solution['x_capacity'] == pytest.approx(
         [0.0, 1.0, 0.0, 0.0]
     )
-    assert m.solutions[1]._['operate']['values'] == pytest.approx(
+    assert solution['operate'] == pytest.approx(
         [
             0.0,
             32.14260000205713,
@@ -187,7 +189,7 @@ def test_supermarket(m):
             0.0,
         ]
     )
-    assert m.solutions[1]._['expend']['values'] == pytest.approx(
+    assert solution['expend'] == pytest.approx(
         [
             0.0,
             32.14260000205713,
@@ -199,7 +201,7 @@ def test_supermarket(m):
             2500.0,
         ]
     )
-    assert m.solutions[1]._['produce']['values'] == pytest.approx(
+    assert solution['produce'] == pytest.approx(
         [
             0.0,
             0.0,
@@ -216,7 +218,8 @@ def test_supermarket(m):
         ]
     )
     # obj 2
-    assert m.solutions[2]._['consume']['values'] == pytest.approx(
+    solution = m.solutions[2].asdict()
+    assert solution['consume'] == pytest.approx(
         [
             0.0,
             0.0,
@@ -225,7 +228,7 @@ def test_supermarket(m):
             0.0,
         ]
     )
-    assert m.solutions[2]._['spend']['values'] == pytest.approx(
+    assert solution['spend'] == pytest.approx(
         [
             0.0,
             0.0,
@@ -247,7 +250,7 @@ def test_supermarket(m):
             25546380.981952146,
         ]
     )
-    assert m.solutions[2]._['release']['values'] == pytest.approx(
+    assert solution['release'] == pytest.approx(
         [
             1799.9856001151993,
             2516.6666666666665,
@@ -255,7 +258,7 @@ def test_supermarket(m):
             100.0,
         ]
     )
-    assert m.solutions[2]._['capacity']['values'] == pytest.approx(
+    assert solution['capacity'] == pytest.approx(
         [
             0.0,
             1000000.0,
@@ -267,10 +270,10 @@ def test_supermarket(m):
             2500.0,
         ]
     )
-    assert m.solutions[2]._['x_capacity']['values'] == pytest.approx(
+    assert solution['x_capacity'] == pytest.approx(
         [0.0, 1.0, 0.0, 0.0]
     )
-    assert m.solutions[2]._['operate']['values'] == pytest.approx(
+    assert solution['operate'] == pytest.approx(
         [
             0.0,
             32.14260000205713,
@@ -282,7 +285,7 @@ def test_supermarket(m):
             0.0,
         ]
     )
-    assert m.solutions[2]._['expend']['values'] == pytest.approx(
+    assert solution['expend'] == pytest.approx(
         [
             0.0,
             32.14260000205713,
@@ -294,7 +297,7 @@ def test_supermarket(m):
             2500.0,
         ]
     )
-    assert m.solutions[2]._['produce']['values'] == pytest.approx(
+    assert solution['produce'] == pytest.approx(
         [
             0.0,
             0.0,

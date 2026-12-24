@@ -28,8 +28,10 @@ def test_highs_sample_and_combined_objective():
     model.labor = Resource(take=True, price=3)
     model.labor.release == 2
     model.cash.spend.opt(using="highs")
-    assert model.program.active_objective.X == 6
+    assert model.program.obj() == 6
     spend = model.cash.spend(model.horizon)
     (2 * spend).opt(maximize=True, using="highs")
-    assert model.program.active_objective.X == -12
+    assert model.program.obj() == 12
+    assert model.program.obj(n_sol=0) == 6
+    assert model.program.formulation.getObjectiveValue() == -12
     assert model.program.n_solutions == 2

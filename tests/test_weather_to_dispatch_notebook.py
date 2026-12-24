@@ -26,7 +26,7 @@ def test_dispatch_from_controlled_device_outputs(tmp_path, monkeypatch):
     purchases[12] = 0
     purchases[15] = 1.2
     assert np.allclose(case["grid"].output(aslist=True), purchases)
-    assert isclose(case["m"].program.active_objective.X, 4960, abs_tol=1e-6)
+    assert isclose(case["m"].program.obj(), 4960, abs_tol=1e-6)
 
 
 @pytest.mark.skipif(
@@ -49,7 +49,7 @@ def test_weather_adapters_and_hourly_balance(tmp_path, monkeypatch):
     bought = case["grid"].output(aslist=True)
     assert np.allclose(bought, expected_grid)
     assert isclose(
-        case["m"].program.active_objective.X, 100 * expected_grid.sum(), abs_tol=1e-6
+        case["m"].program.obj(), 100 * expected_grid.sum(), abs_tol=1e-6
     )
     solar = np.array(case["solar"].output(aslist=True))
     turbines = np.array(case["wind"].output(aslist=True))

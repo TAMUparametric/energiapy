@@ -11,7 +11,7 @@ from numbers import Real
 from typing import TYPE_CHECKING, Literal, Self
 
 from gana import I as Idx
-from gana import P, V, inf, sigma, sup
+from gana import P, V, sigma
 
 from ..._core._hash import _Hash
 from ..._core._periods import declared_scale, period_blocks, selected_positions
@@ -354,8 +354,7 @@ class Sample(_Hash, QuantityPlots):
             # if a variable has not been created for the self.I
             # create a variable
             # all energia variables are mutable by default
-            setattr(
-                self.program,
+            self.program.extend_family(
                 self.aspect.name,
                 V(*self.I, mutable=True, ltx=self.aspect.latex),
             )
@@ -405,8 +404,7 @@ class Sample(_Hash, QuantityPlots):
         )
 
         # create an incidental variable (continuous)
-        setattr(
-            self.program,
+        self.program.extend_family(
             f"{self.aspect.name}_incidental",
             V(*self.I, mutable=True, ltx=ltx),
         )
@@ -506,8 +504,7 @@ class Sample(_Hash, QuantityPlots):
         else:
             ltx = r"{\breve{" + self.aspect.name + r"}}"
         # create a binary variable
-        setattr(
-            self.program,
+        self.program.extend_family(
             f"x_{self.aspect.name}",
             V(
                 *self.I,
@@ -582,7 +579,7 @@ class Sample(_Hash, QuantityPlots):
                 dispatch == [10, 20]
                 model.program.total = inf(dispatch.weighted_sum([3, 1]))
                 model.program.opt()
-                assert model.program.active_objective.X == 50
+                assert model.program.obj() == 50
         """
         if self.domain.lag is not None:
             message = "Occurrence weights apply to a period selection without a lag"
@@ -652,10 +649,8 @@ class Sample(_Hash, QuantityPlots):
             else:
                 _obj += sigma(v_inc)
 
-        if maximize:
-            setattr(self.program, f"max{self.aspect.name})", sup(_obj))
-        else:
-            setattr(self.program, f"min({self.aspect.name})", inf(_obj))
+        name = f"max{self.aspect.name})" if maximize else f"min({self.aspect.name})"
+        self.program.set_objective(name, _obj, maximize=maximize)
 
         self.program.renumber()
 
@@ -670,13 +665,22 @@ class Sample(_Hash, QuantityPlots):
         self.program.opt(using=using)
 
     def bounds(self):
-        """Finds the bounds of the variable."""
-        # TODO
-        self.opt()
-        bmin = self.program.obj()
-        self.opt(maximize=True)
-        bmax = -self.program.obj()
-        return (bmin, bmax)
+        """
+        Return the minimum and maximum of the selected sum.
+
+        :raises RuntimeError: If either solve fails to prove a fresh optimum.
+        """
+        program = self.program
+
+        def endpoint(*, maximize):
+            number = program.n_solutions
+            self.opt(maximize=maximize)
+            if program.status != "optimal" or program.n_solutions != number + 1:
+                message = f"Cannot certify bound ({program.status})"
+                raise RuntimeError(message)
+            return program.obj(n_sol=number)
+
+        return endpoint(maximize=False), endpoint(maximize=True)
 
     def eval(self, *values: float):
         """
@@ -918,8 +922,6 @@ class FuncOfSamples:
         using: Literal["highs", "gurobi"] = "highs",
     ) -> None:
         """Optimize the combined expression with HiGHS by default."""
-        if maximize:
-            setattr(self.program, f"max_{self.F.name}", sup(self.F))
-        else:
-            setattr(self.program, f"min_{self.F.name}", inf(self.F))
+        name = f"max_{self.F.name}" if maximize else f"min_{self.F.name}"
+        self.program.set_objective(name, self.F, maximize=maximize)
         self.program.opt(using=using)

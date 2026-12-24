@@ -13,6 +13,30 @@ on:
   workflow_call:
 
 jobs:
+  gana-1-9:
+    name: Gana 1.9 compatibility
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Energia with Gana 1.9
+        run: |
+          python -m pip install -e '.[test]' 'gana==1.9.0'
+          python -m pip check
+      - name: Run tests and enforce coverage floors
+        run: |
+          python -m pytest --cov=energia --cov-branch --cov-report=json --cov-report=xml --cov-report=term-missing tests/
+          python tools/check_coverage.py
+      - name: Upload Gana 1.9 coverage
+        uses: codecov/codecov-action@v5
+        with:
+          files: coverage.xml
+          token: ${{ secrets.CODECOV_TOKEN }}
+
   build:
     runs-on: ubuntu-latest
     strategy: &python-versions

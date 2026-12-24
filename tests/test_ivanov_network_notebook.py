@@ -12,7 +12,7 @@ def test_network_disruption(tmp_path, monkeypatch):
     for label, m in case["cases"].items():
         delivered = m.finished.release(m.node_5, m.interval)
         assert isclose(sum(delivered.output(aslist=True)), sum(demand))
-        assert m.program.active_objective.X > 0
+        assert m.program.obj() > 0
         for actual, required in zip(delivered.output(aslist=True), demand, strict=True):
             assert isclose(actual, required)
 

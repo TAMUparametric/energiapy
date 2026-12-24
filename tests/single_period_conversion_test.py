@@ -26,7 +26,7 @@ def test_one_period_fuel_conversion(
 
     assert solution_record(model.program)["status"] == "optimal"
     assert model.fuel.consume.output(aslist=True) == pytest.approx([5])
-    assert model.program.active_objective.X == pytest.approx(15)
+    assert model.program.obj() == pytest.approx(15)
 
 
 def test_singleton_with_a_longer_series():
