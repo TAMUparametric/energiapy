@@ -109,7 +109,7 @@ class Map:
         self.cons_name = self._give_cname(self.var, from_domain, to_domain, tsum, msum)
         if sources and not tsum and not msum:
             cons_existing: C = getattr(self.program, self.cons_name)
-            self.program._update_constraint(
+            self.program.update_constraint(
                 self.cons_name,
                 cons_existing - self.rhs(from_domain, tsum, msum),
             )

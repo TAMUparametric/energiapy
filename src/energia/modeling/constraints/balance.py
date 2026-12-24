@@ -162,7 +162,7 @@ class Balance(_Hash):
         """
         cons_grb: C = getattr(self.program, self.cons_name)
 
-        self.program._update_constraint(
+        self.program.update_constraint(
             self.cons_name,
             (
                 cons_grb + self.updated_part

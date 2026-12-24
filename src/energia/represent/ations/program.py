@@ -82,14 +82,14 @@ class Program(Prg):
             self.status = None
             self._objective_values: dict[int, float] = {}
 
-    def _extend_family(self, name, incoming):
+    def extend_family(self, name, incoming):
         """Add coordinates to the collection or variable owned by this program."""
         existing = getattr(self, name, None)
         if existing is not None and not _GANA_1:
             incoming = ior(existing, incoming)
         setattr(self, name, incoming)
 
-    def _update_constraint(self, name, constraint):
+    def update_constraint(self, name, constraint):
         """Replace the complete equation after incorporating another term."""
         if _GANA_1:
             setattr(self, name, constraint)
@@ -101,7 +101,7 @@ class Program(Prg):
         finally:
             self.overwrite = previous
 
-    def _set_objective(self, name, expression, *, maximize):
+    def set_objective(self, name, expression, *, maximize):
         """Preserve the sense before Gana 1 converts a maximum to a minimum."""
         objective = sup(expression) if maximize else inf(expression)
         if _GANA_1:

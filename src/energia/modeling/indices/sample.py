@@ -354,7 +354,7 @@ class Sample(_Hash, QuantityPlots):
             # if a variable has not been created for the self.I
             # create a variable
             # all energia variables are mutable by default
-            self.program._extend_family(
+            self.program.extend_family(
                 self.aspect.name,
                 V(*self.I, mutable=True, ltx=self.aspect.latex),
             )
@@ -404,7 +404,7 @@ class Sample(_Hash, QuantityPlots):
         )
 
         # create an incidental variable (continuous)
-        self.program._extend_family(
+        self.program.extend_family(
             f"{self.aspect.name}_incidental",
             V(*self.I, mutable=True, ltx=ltx),
         )
@@ -504,7 +504,7 @@ class Sample(_Hash, QuantityPlots):
         else:
             ltx = r"{\breve{" + self.aspect.name + r"}}"
         # create a binary variable
-        self.program._extend_family(
+        self.program.extend_family(
             f"x_{self.aspect.name}",
             V(
                 *self.I,
@@ -650,7 +650,7 @@ class Sample(_Hash, QuantityPlots):
                 _obj += sigma(v_inc)
 
         name = f"max{self.aspect.name})" if maximize else f"min({self.aspect.name})"
-        self.program._set_objective(name, _obj, maximize=maximize)
+        self.program.set_objective(name, _obj, maximize=maximize)
 
         self.program.renumber()
 
@@ -665,7 +665,8 @@ class Sample(_Hash, QuantityPlots):
         self.program.opt(using=using)
 
     def bounds(self):
-        """Return the minimum and maximum of the selected sum.
+        """
+        Return the minimum and maximum of the selected sum.
 
         :raises RuntimeError: If either solve fails to prove a fresh optimum.
         """
@@ -922,5 +923,5 @@ class FuncOfSamples:
     ) -> None:
         """Optimize the combined expression with HiGHS by default."""
         name = f"max_{self.F.name}" if maximize else f"min_{self.F.name}"
-        self.program._set_objective(name, self.F, maximize=maximize)
+        self.program.set_objective(name, self.F, maximize=maximize)
         self.program.opt(using=using)
