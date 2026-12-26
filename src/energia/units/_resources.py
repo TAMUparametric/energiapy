@@ -35,7 +35,8 @@ def validate_resource_basis(
     *,
     conversion: Conversion | None = None,
 ) -> None:
-    """Require the same registered resource or an explicit directed conversion.
+    """
+    Require the same registered resource or an explicit directed conversion.
 
     This check does not apply process yields. Use the conversion's coefficients
     separately, after choosing the relevant period and physical units.

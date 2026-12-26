@@ -7,18 +7,26 @@ from ._registry import (
     K,
     L,
     MWh,
-    degC,
-    delta_degC,
     g,
     h,
     kg,
-    kW,
-    kWh,
     m,
     m3,
     s,
     short_ton,
     tonne,
+)
+from ._registry import (
+    degree_celsius as degC,
+)
+from ._registry import (
+    delta_degree_celsius as delta_degC,
+)
+from ._registry import (
+    kilowatt as kW,
+)
+from ._registry import (
+    kilowatt_hour as kWh,
 )
 from ._resources import validate_resource_basis
 

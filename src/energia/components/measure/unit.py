@@ -46,16 +46,20 @@ class Unit(_Name):
             if not isinstance(basis, Unit):
                 message = "The basis must be a Unit"
                 raise TypeError(message)
-            self.basis = basis._root
+            self.basis = basis.root
             self.times = _positive(basis.times * scale)
 
     @property
-    def _root(self) -> Unit:
+    def root(self) -> Unit:
+        """Return the original model unit that anchors this scale."""
         return self if self.basis is None else self.basis
 
     def howmany(self, basis: Unit) -> float:
         """Return the number of target units equivalent to one source unit."""
-        if self._root is not basis._root:
+        if not isinstance(basis, Unit):
+            message = "The target must be a model unit"
+            raise TypeError(message)
+        if self.root is not basis.root:
             message = f"{self} and {basis} do not have a common basis for comparison"
             raise ValueError(message)
         return _positive(self.times / basis.times)

@@ -49,7 +49,8 @@ def _ordered_keys(keys: Sequence[_Key]) -> tuple[_Key, ...]:
 
 @dataclass(frozen=True, slots=True, init=False, eq=False)
 class ExchangeRates:
-    """A complete table of reference units per unit of each quoted currency.
+    """
+    A complete table of reference units per unit of each quoted currency.
 
     Each quote is a tuple of date, scenario, non-reference currency and rate.
     Only explicitly supplied date and scenario pairs are available. This table

@@ -1070,7 +1070,8 @@ class Model(ModelPlots):
         return self.l0
 
     def set_default_currency(self, currency: Currency) -> None:
-        """Choose the currency for subsequent monetary attributes.
+        """
+        Choose the currency for subsequent monetary attributes.
 
         Select a registered currency, for example
         ``model.set_default_currency(model.usd)``. Existing charges and

@@ -67,11 +67,6 @@ class Currency(Commodity):
         self.locs = list(locs)
         Commodity.__init__(self, label=label, citations=citations, **kwargs)
 
-        # Members share a reference unit. A tuple avoids hashing partially
-        # restored components while loading a serialized model.
-        self._group: tuple[Currency, ...] = (self,)
-        self._scale = 1.0
-
         if self.locs:
             for loc in self.locs:
                 loc.currency = self
@@ -81,16 +76,18 @@ class Currency(Commodity):
     @property
     def exchange(self) -> Mapping[Currency, float]:
         """Return read-only rates to the other currencies in this group."""
-        return MappingProxyType(
-            {other: self.howmany(other) for other in self._group if other is not self},
-        )
+        if self.model is None:
+            return MappingProxyType({})
+        return self.model.system.currency_rates.exchange(self)
 
     def howmany(self, cash: Currency) -> float:
         """Return target units bought by one unit of this currency."""
-        if not isinstance(cash, Currency) or cash._group is not self._group:
-            message = f"No exchange rate from {self} to {cash}"
+        if self is cash:
+            return 1.0
+        if self.model is None:
+            message = "Register the currency before looking up a rate"
             raise ValueError(message)
-        return self._scale / cash._scale
+        return self.model.system.currency_rates.factor(self, cash)
 
     def set_rate(self, target: Currency, factor: float) -> None:
         """
@@ -100,29 +97,10 @@ class Currency(Commodity):
         ``model.eur == 0.8 * model.usd``. Use a factor of one for parity.
         Consistent declarations leave existing rates unchanged.
         """
-        rate = _positive_rate(factor)
-        if not isinstance(target, Currency):
-            message = "Expected a single target currency"
-            raise TypeError(message)
-        if self.model is None or self.model is not target.model:
-            message = "Currencies must belong to the same model"
+        if self.model is None:
+            message = "Register the currency before declaring a rate"
             raise ValueError(message)
-        if self._group is target._group:
-            if not isclose(self.howmany(target), rate, rel_tol=1e-12, abs_tol=0):
-                message = f"Conflicting rate from {self} to {target}"
-                raise ValueError(message)
-            return
-
-        # Express the source group in the target reference. Check every
-        # resulting ratio for representability before joining either group.
-        multiplier = rate * target._scale / self._scale
-        scales = [_positive_rate(c._scale * multiplier) for c in self._group]
-        scales.extend(c._scale for c in target._group)
-        _positive_rate(max(scales) / min(scales))
-        group = self._group + target._group
-        for currency, scale in zip(group, scales, strict=True):
-            currency._scale = scale
-            currency._group = group
+        self.model.system.currency_rates.set_rate(self, target, factor)
 
     def __truediv__(self, other: int | float) -> Conversion:
         """Validate the quote divisor before it becomes a reciprocal rate."""
@@ -138,3 +116,62 @@ class Currency(Commodity):
             self.set_rate(target, factor)
             return True
         return self is other
+
+
+class _StaticRates:
+    """Keep connected currencies on one reference scale per model system."""
+
+    def __init__(self, currencies: list[Currency]) -> None:
+        """Track registrations by identity and index groups by unique model name."""
+        self._currencies = currencies
+        self._groups: dict[str, dict[str, float]] = {}
+
+    def _group(self, currency: Currency) -> dict[str, float]:
+        if not isinstance(currency, Currency):
+            message = "Expected a single currency"
+            raise TypeError(message)
+        if not any(item is currency for item in self._currencies):
+            message = "Currencies must be registered on the same model"
+            raise ValueError(message)
+        return self._groups.get(currency.name, {currency.name: 1.0})
+
+    def exchange(self, source: Currency) -> Mapping[Currency, float]:
+        """Compute a read-only snapshot excluding the identity quote."""
+        group = self._group(source)
+        return MappingProxyType(
+            {
+                other: group[source.name] / group[other.name]
+                for other in self._currencies
+                if other is not source and other.name in group
+            },
+        )
+
+    def factor(self, source: Currency, target: Currency) -> float:
+        """Resolve a quote only when both currencies share a reference."""
+        group = self._group(source)
+        self._group(target)
+        if target.name not in group:
+            message = f"No exchange rate from {source} to {target}"
+            raise ValueError(message)
+        return group[source.name] / group[target.name]
+
+    def set_rate(self, source: Currency, target: Currency, factor: float) -> None:
+        """Join two groups only after checking all resulting scales."""
+        rate = _positive_rate(factor)
+        left, right = self._group(source), self._group(target)
+        if target.name in left:
+            current = left[source.name] / left[target.name]
+            if not isclose(current, rate, rel_tol=1e-12, abs_tol=0):
+                message = f"Conflicting rate from {source} to {target}"
+                raise ValueError(message)
+            return
+
+        # Express the source group in the target reference. Validate the
+        # extreme ratio before making the new group visible to any member.
+        multiplier = rate * right[target.name] / left[source.name]
+        group = {
+            name: _positive_rate(scale * multiplier) for name, scale in left.items()
+        }
+        group.update(right)
+        _positive_rate(max(group.values()) / min(group.values()))
+        self._groups.update(dict.fromkeys(group, group))

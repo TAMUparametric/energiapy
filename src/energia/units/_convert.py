@@ -38,8 +38,10 @@ def factor(source: pint.Unit | Unit, target: pint.Unit | Unit) -> float:
     if isinstance(source, Unit) and isinstance(target, Unit):
         return source.howmany(target)
     _check_units(source, target)
-    if not all(
-        registry.Quantity(1, unit)._is_multiplicative for unit in (source, target)
+    # Offset and logarithmic units do not map zero to the base-unit origin.
+    if any(
+        registry.Quantity(0.0, unit).to_base_units().magnitude != 0
+        for unit in (source, target)
     ):
         message = "Absolute offset units require convert() with a value"
         raise ValueError(message)
@@ -72,7 +74,8 @@ def convert(
     source: pint.Unit | Unit,
     target: pint.Unit | Unit,
 ) -> float | np.ndarray | xr.DataArray:
-    """Convert finite magnitudes and retain coordinates on labeled arrays.
+    """
+    Convert finite magnitudes and retain coordinates on labeled arrays.
 
     Supply bare magnitudes. Align distinct series with an exact join before
     arithmetic. Offsets are applied to absolute temperatures only.
