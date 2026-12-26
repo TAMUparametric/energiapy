@@ -8,6 +8,8 @@ with major releases reserved for fundamental changes to the modeling approach.
 ## [Unreleased]
 
 ### Added
+- `ExchangeRates` resolves complete sets of quotes by date and scenario.
+  Static rates stay independent of the supplied observations.
 - Check resource identity and conversion direction with
   `energia.units.validate_resource_basis`. The `labeled` extra adds xarray
   and pint-xarray for profiles with named coordinates.
@@ -16,9 +18,17 @@ with major releases reserved for fundamental changes to the modeling approach.
   explicitly. Model declarations now include `kWh`, `MWh` and `mile`.
 
 ### Changed
+- With multiple currencies, call `model.set_default_currency(model.usd)`
+  before using implicit costs, or bind spend to a currency explicitly.
+  This applies to `price`, `capex`, `opex`, `invcapex` and `inventory_cost`.
+  Rebuild and solve models that relied on currency declaration order.
 - Support Gana 2.1 alongside 1.9 and 2.0, with HiGHS still included.
 
 ### Fixed
+- Currency comparisons no longer declare parity. Call
+  `model.eur.set_rate(model.usd, 1.0)` for equal values. The `exchange`
+  mapping is read-only. Recalculate reports that used cross rates or
+  currency comparisons, which could previously change a rate.
 - Deriving a model unit leaves its parent intact. A root has no basis and
   has scale one. Recheck conversions that relied on reversed mass ratios.
   One gram is 0.000001 metric tonnes.

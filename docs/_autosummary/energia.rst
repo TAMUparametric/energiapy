@@ -17,4 +17,5 @@
    plotting
    represent
    surrogate
+   units
    utils

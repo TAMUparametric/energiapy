@@ -11,4 +11,5 @@ measure
    :toctree:
    :recursive:
 
+   exchange
    unit
