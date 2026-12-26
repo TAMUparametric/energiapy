@@ -124,6 +124,10 @@ class Currency(Commodity):
             currency._scale = scale
             currency._group = group
 
+    def __truediv__(self, other: int | float) -> Conversion:
+        """Validate the quote divisor before it becomes a reciprocal rate."""
+        return super().__truediv__(_positive_rate(other))
+
     def __eq__(self, other: object) -> bool:
         """Compare by identity, or declare a rate from a single currency term."""
         if isinstance(other, Conversion):

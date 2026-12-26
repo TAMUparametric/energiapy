@@ -60,7 +60,11 @@ def per_unit_factor(
     ):
         message = "A numerator factor must be a finite real number"
         raise ValueError(message)
-    return float(numerator) / factor(source, target)
+    result = float(numerator) / factor(source, target)
+    if not isfinite(result) or (result == 0 and numerator != 0):
+        message = "The requested rate factor is outside the representable range"
+        raise ValueError(message)
+    return result
 
 
 def convert(
@@ -90,21 +94,31 @@ def _convert(
     target: pint.Unit | Unit,
 ) -> float | np.ndarray:
     """Convert a finite magnitude or array, including absolute temperatures."""
+    magnitude = _magnitude(value)
+    if isinstance(source, Unit) and isinstance(target, Unit):
+        result = magnitude * factor(source, target)
+    else:
+        _check_units(source, target)
+        result = _physical(magnitude, source, target)
+    if not np.isfinite(result).all():
+        message = "Conversion produced a nonfinite value"
+        raise ValueError(message)
+    return np.asarray(result) if isinstance(value, np.ndarray) else float(result)
+
+
+def _magnitude(value: float | np.ndarray) -> np.ndarray:
+    """Reject missing values and avoid rounding to zero at input precision."""
     if (
         not isinstance(value, (Real, np.ndarray))
         or np.asarray(value).dtype.kind not in "iuf"
     ):
         message = "Expected a real magnitude or a numeric array without units"
         raise TypeError(message)
+    if np.ma.is_masked(value):
+        message = "Resolve masked observations before converting"
+        raise ValueError(message)
     if not np.isfinite(value).all():
         message = "All input values must be finite"
         raise ValueError(message)
-    if isinstance(source, Unit) and isinstance(target, Unit):
-        result = value * factor(source, target)
-    else:
-        _check_units(source, target)
-        result = _physical(value, source, target)
-    if not np.isfinite(result).all():
-        message = "Conversion produced a nonfinite value"
-        raise ValueError(message)
-    return np.asarray(result) if isinstance(value, np.ndarray) else float(result)
+    data = np.asarray(value)
+    return data.astype(np.promote_types(data.dtype, np.float64), copy=False)

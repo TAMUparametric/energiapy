@@ -530,6 +530,9 @@ class Model(ModelPlots):
         :type aspects: list[str], optional
         """
         del aspects  # Retained for callers of the original signature.
+        if isinstance(value, Currency) and value.model is not None:
+            message = f"Currency {value.name} is already registered"
+            raise ValueError(message)
         self._check_cost_currency(value)
         value.name = name
         # every component is handed the model

@@ -72,7 +72,7 @@ def _validate_balance(source, target, conversion):
             consumed = max(values) < 0
         if resource is target:
             produced = min(values) > 0
-    if not (consumed and produced) or len(lengths) > 1:
+    if not (consumed and produced) or len(lengths - {1}) > 1:
         message = (
             "Conversion must consume the source and produce the target in every period"
         )

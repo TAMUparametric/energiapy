@@ -11,13 +11,13 @@ from energia.units import L, MW, MWh, convert, factor, g, h, kg, kW, kWh, m3, s,
 def test_derivation_order_and_direct_construction():
     gram = Unit(label="g")
     assert gram.howmany(gram) == 1
-    for kg in (1000 * gram, Unit(basis=gram, times=1000)):
-        tonne = Unit(basis=kg, times=1000)
+    for kilogram in (1000 * gram, Unit(basis=gram, times=1000)):
+        tonne = Unit(basis=kilogram, times=1000)
         assert tonne.basis is gram
         assert gram / tonne == pytest.approx(1e-6)
         assert tonne / gram == pytest.approx(1e6)
-        assert (kg / 2).howmany(gram) == pytest.approx(500)
-        assert (kg / 2) / tonne == pytest.approx(0.0005)
+        assert (kilogram / 2).howmany(gram) == pytest.approx(500)
+        assert (kilogram / 2) / tonne == pytest.approx(0.0005)
     assert gram.basis is None
     assert gram.times == 1
 
@@ -79,3 +79,18 @@ def test_temperatures_are_not_all_scales():
     for src, dst in [(degC, K), (K, degC)]:
         with pytest.raises(ValueError):
             factor(src, dst)
+
+
+def test_reject_unrepresentable_scales_and_rates():
+    from energia.units import per_unit_factor
+
+    root = Unit()
+    small, large = 1e-200 * root, 1e200 * root
+    for source, target in ((small, large), (large, small)):
+        with pytest.raises(ValueError):
+            factor(source, target)
+    with pytest.raises(ValueError):
+        per_unit_factor(small, root, numerator=1e200)
+    with pytest.raises(ValueError):
+        per_unit_factor(large, root, numerator=1e-200)
+    assert per_unit_factor(root, large, numerator=0) == 0

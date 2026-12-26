@@ -62,3 +62,14 @@ def test_resource_and_conversion_belong_to_one_model(model):
     ]:
         with pytest.raises(ValueError):
             validate_resource_basis(model.water, target, conversion=recipe)
+
+
+def test_singleton_yield_matches_conversion_broadcasting(model):
+    recipe = Conversion.from_balance({model.water: [-9, -10], model.hydrogen: [1]})
+    validate_resource_basis(model.water, model.hydrogen, conversion=recipe)
+    assert recipe[model.hydrogen] == [1]
+    mismatched = Conversion.from_balance(
+        {model.water: [-9, -10], model.hydrogen: [1, 2, 3]}
+    )
+    with pytest.raises(ValueError):
+        validate_resource_basis(model.water, model.hydrogen, conversion=mismatched)

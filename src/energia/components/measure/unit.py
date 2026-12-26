@@ -58,7 +58,7 @@ class Unit(_Name):
         if self._root is not basis._root:
             message = f"{self} and {basis} do not have a common basis for comparison"
             raise ValueError(message)
-        return self.times / basis.times
+        return _positive(self.times / basis.times)
 
     def __truediv__(self, other: int | float | Unit) -> Unit | float:
         """Compare related units or derive a smaller one using a scalar divisor."""

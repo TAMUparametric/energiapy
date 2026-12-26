@@ -115,3 +115,26 @@ def test_saved_model_keeps_rate_lookups(model):
     assert restored.eur.howmany(restored.inr) == pytest.approx(64)
     restored.gbp.set_rate(restored.inr, 100)
     assert not model.gbp.exchange
+
+
+@pytest.mark.parametrize("divisor", [True, False, 0, -1, math.inf, math.nan])
+def test_invalid_divisor_cannot_declare_parity(model, divisor):
+    before = snapshot(model)
+    with pytest.raises((TypeError, ValueError)):
+        _ = model.usd == model.eur / divisor
+    assert snapshot(model) == before
+
+
+def test_cannot_transfer_registered_currency_to_another_model(model):
+    model.eur.set_rate(model.usd, 0.8)
+    other = Model()
+    other.gbp = Currency()
+    before = snapshot(model)
+    with pytest.raises(ValueError, match="registered"):
+        other.reassigned = model.eur
+    assert model.eur.model is model and model.eur.name == "eur"
+    assert other.currencies == [other.gbp]
+    assert "reassigned" not in other.added
+    with pytest.raises(ValueError):
+        model.eur.set_rate(other.gbp, 2)
+    assert snapshot(model) == before

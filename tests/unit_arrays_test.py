@@ -48,3 +48,25 @@ def test_labeled_energy_cost_requires_exact_hours_and_duration():
         convert(power.assign_coords(hour=[1, 1]), kW, MW)
     with pytest.raises(TypeError):
         convert(power.pint.quantify(kW), kW, MW)
+
+
+def test_masked_data_cannot_become_unscaled_observations():
+    from energia.units import g, tonne
+
+    values = np.ma.array([1, 17], mask=[False, True])
+    with pytest.raises(ValueError, match="masked"):
+        convert(values, g, tonne)
+
+
+@pytest.mark.parametrize("dtype", [np.float16, np.float32])
+def test_small_physical_and_model_values_retain_precision(dtype):
+    from energia import Unit
+    from energia.units import g, tonne
+
+    values = np.array([0.001], dtype=dtype)
+    root = Unit(label="g")
+    expected = values.astype(np.float64) * 1e-6
+    for source, target in ((g, tonne), (root, 1_000_000 * root)):
+        np.testing.assert_allclose(
+            convert(values, source, target), expected, rtol=1e-12, atol=0
+        )
