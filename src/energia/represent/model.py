@@ -166,6 +166,7 @@ class Model(ModelPlots):
 
         # what components have been added to the model
         self.added: list[str] = []
+        self._default_currency: Currency | None = None
         # map of what representation and collection within that representation
         # an object of a particular type belongs to
 
@@ -529,6 +530,7 @@ class Model(ModelPlots):
         :type aspects: list[str], optional
         """
         del aspects  # Retained for callers of the original signature.
+        self._check_cost_currency(value)
         value.name = name
         # every component is handed the model
         value.model = self
@@ -1063,9 +1065,43 @@ class Model(ModelPlots):
         self.l0 = Location(label="l")
         return self.l0
 
-    def _cash(self) -> Currency:
-        """Return a default currency."""
+    def set_default_currency(self, currency: Currency) -> None:
+        """Choose the currency for subsequent monetary attributes.
+
+        Select a registered currency, for example
+        ``model.set_default_currency(model.usd)``. Existing charges and
+        explicit ``model.eur.spend(...)`` bindings retain their currencies.
+        """
+        if not any(item is currency for item in self.currencies):
+            message = "Select a currency registered on this model"
+            raise ValueError(message)
+        # Bypass component registration. This is a reference, not a new index.
+        object.__setattr__(self, "_default_currency", currency)
+
+    def _check_cost_currency(self, value: _X) -> None:
+        """Reject ambiguous costs before registering variables or storage children."""
+        if self._default_currency is not None or len(self.system.currencies) <= 1:
+            return
+        for attribute in vars(value).get("parameters", {}):
+            name = attribute
+            if isinstance(value, Storage):
+                name = name.removeprefix("charge_").removeprefix("discharge_")
+            instruction = self.manual.get(name)
+            if instruction is not None and instruction.default == "money":
+                self._cash(attribute)
+
+    def _cash(self, attribute: str = "money") -> Currency:
+        """Resolve a cost currency or create cash on the first implicit use."""
+        if self._default_currency is not None:
+            return self._default_currency
         currencies = self.currencies
+        if len(currencies) > 1:
+            message = (
+                f"Ambiguous currency for {attribute}. "
+                f"Call model.set_default_currency(model.{currencies[0].name}) "
+                "or bind spend explicitly."
+            )
+            raise ValueError(message)
         if currencies:
             return currencies[0]
         self.cash = Currency(label="$")
