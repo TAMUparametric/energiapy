@@ -1114,7 +1114,9 @@ class Model(ModelPlots):
 
     def __getattr__(self, name):
         """Resolve default components, model collections, and attributes of the underlying program."""
-        # Only called when attribute does not exist
+        # A deserializer probes for special methods before restoring attributes.
+        if name.startswith("__"):
+            raise AttributeError(name)
 
         # if something like t, t0 is called
         # just return a default component

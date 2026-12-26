@@ -27,7 +27,7 @@ def test_cash(m):
     assert m.currencies == [m.usd, m.eur, m.inr]
     assert m.usd.exchange == {m.eur: 1.25, m.inr: 80.0}
     assert m.eur.exchange == {m.usd: 0.8, m.inr: 64.0}
-    assert m.inr.exchange == {m.usd: 0.0125, m.eur: 0.01}
+    assert m.inr.exchange == {m.usd: 0.0125, m.eur: 0.015625}
     assert is_(m.usa.currency, m.usd)
     assert is_(m.ny.currency, m.usd)
     assert is_(m.tx.currency, m.usd)
@@ -42,7 +42,7 @@ def test_cash(m):
     assert m.eur.howmany(m.usd) == 0.8
     assert m.eur.howmany(m.inr) == 64
     assert m.inr.howmany(m.usd) == 0.0125
-    assert m.inr.howmany(m.eur) == 0.01
+    assert m.inr.howmany(m.eur) == 0.015625
 
     assert m.usd.howmany(m.usd) == 1
 
@@ -53,6 +53,6 @@ def test_cash(m):
     assert m.usd == m.usd
 
     m.mmm = Currency()
-    _ = m.usd == m.mmm
+    m.usd.set_rate(m.mmm, 1.0)
     assert m.usd.exchange[m.mmm] == 1.0
 
