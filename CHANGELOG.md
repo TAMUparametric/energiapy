@@ -7,10 +7,18 @@ with major releases reserved for fundamental changes to the modeling approach.
 
 ## [Unreleased]
 
+### Added
+- Use `energia.units` for physical conversions, including arrays, compound
+  units, absolute temperatures and rates. Choose `tonne` or `short_ton`
+  explicitly. Model declarations now include `kWh`, `MWh` and `mile`.
+
 ### Changed
 - Support Gana 2.1 alongside 1.9 and 2.0, with HiGHS still included.
 
 ### Fixed
+- Deriving a model unit leaves its parent intact. A root has no basis and
+  has scale one. Recheck conversions that relied on reversed mass ratios.
+  One gram is 0.000001 metric tonnes.
 - Addition and multiplication with numeric scalars work on either side of
   samples and combined expressions. Nonzero starts in `sum` are respected.
   Zero products preserve indexed constraint rows.
