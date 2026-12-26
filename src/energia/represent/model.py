@@ -7,6 +7,7 @@ import os
 from collections import defaultdict
 from collections.abc import Callable, MutableMapping
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import TYPE_CHECKING, Any, Literal
@@ -369,7 +370,7 @@ class Model(ModelPlots):
 
         # * General Resource Balances
         self.balances: BalanceType = defaultdict(
-            lambda: defaultdict(lambda: defaultdict(list)),
+            partial(defaultdict, partial(defaultdict, list)),
         )
         # Dictionary which tells you what aspects of what component
         # have been bound at what location and time
