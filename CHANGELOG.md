@@ -7,6 +7,9 @@ with major releases reserved for fundamental changes to the modeling approach.
 
 ## [Unreleased]
 
+### Changed
+- Support Gana 2.1 alongside 1.9 and 2.0, with HiGHS still included.
+
 ### Fixed
 - Addition and multiplication with numeric scalars work on either side of
   samples and combined expressions. Nonzero starts in `sum` are respected.
