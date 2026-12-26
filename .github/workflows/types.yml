@@ -1,5 +1,13 @@
 name: Model type checks
-on: [pull_request, push]
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: energia-types-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 

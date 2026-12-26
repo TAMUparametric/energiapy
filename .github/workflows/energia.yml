@@ -12,6 +12,10 @@ on:
     branches: [ "main"]
   workflow_call:
 
+concurrency:
+  group: energia-package-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   gana-1-9:
     name: Gana 1.9 compatibility
