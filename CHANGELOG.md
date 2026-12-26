@@ -7,6 +7,15 @@ with major releases reserved for fundamental changes to the modeling approach.
 
 ## [Unreleased]
 
+### Fixed
+- Addition and multiplication with numeric scalars work on either side of
+  samples and combined expressions. Nonzero starts in `sum` are respected.
+  Zero products preserve indexed constraint rows.
+- Comparisons on expressions at different locations retain each constraint,
+  even if the expressions have the same display name. Rebuild and solve
+  affected models again. Earlier versions could silently omit equalities
+  such as `5 + capacity == 8` or overwrite a previous constraint.
+
 ## [2.4.1] - 2026-12-23
 
 ### Changed
