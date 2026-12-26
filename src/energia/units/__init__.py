@@ -20,6 +20,7 @@ from ._registry import (
     short_ton,
     tonne,
 )
+from ._resources import validate_resource_basis
 
 __all__ = [
     "MW",
@@ -42,4 +43,5 @@ __all__ = [
     "s",
     "short_ton",
     "tonne",
+    "validate_resource_basis",
 ]

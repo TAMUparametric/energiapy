@@ -30,6 +30,7 @@ dependencies = ["gana[highs]>=1.9.0,<2.2", "pint>=0.26.2,<0.27", "ppopt", "dill"
 
 [project.optional-dependencies]
 highs = []
+labeled = ["xarray", "pint-xarray>=0.6.1,<0.7"]
 all = [
     "pvlib; python_version < '3.15'",
     "pvlib>=0.16.1; python_version >= '3.15'",

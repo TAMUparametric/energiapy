@@ -8,6 +8,9 @@ with major releases reserved for fundamental changes to the modeling approach.
 ## [Unreleased]
 
 ### Added
+- Check resource identity and conversion direction with
+  `energia.units.validate_resource_basis`. The `labeled` extra adds xarray
+  and pint-xarray for profiles with named coordinates.
 - Use `energia.units` for physical conversions, including arrays, compound
   units, absolute temperatures and rates. Choose `tonne` or `short_ton`
   explicitly. Model declarations now include `kWh`, `MWh` and `mile`.

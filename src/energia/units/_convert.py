@@ -11,6 +11,11 @@ import pint
 from ..components.measure.unit import Unit
 from ._registry import registry
 
+try:
+    import xarray as xr
+except ModuleNotFoundError:
+    xr = None
+
 
 def _check_units(source, target) -> None:
     if not all(isinstance(unit, registry.Unit) for unit in (source, target)):
@@ -59,6 +64,27 @@ def per_unit_factor(
 
 
 def convert(
+    value: float | np.ndarray | xr.DataArray,
+    source: pint.Unit | Unit,
+    target: pint.Unit | Unit,
+) -> float | np.ndarray | xr.DataArray:
+    """Convert finite magnitudes and retain coordinates on labeled arrays.
+
+    Supply bare magnitudes. Align distinct series with an exact join before
+    arithmetic. Offsets are applied to absolute temperatures only.
+    """
+    if xr is not None and isinstance(value, xr.DataArray):
+        if any(not index.is_unique for index in value.indexes.values()):
+            message = "Labeled conversions require unique coordinates"
+            raise ValueError(message)
+        if "units" in value.attrs:
+            message = "Supply bare magnitudes without conflicting units metadata"
+            raise ValueError(message)
+        return value.copy(data=_convert(value.data, source, target))
+    return _convert(value, source, target)
+
+
+def _convert(
     value: float | np.ndarray,
     source: pint.Unit | Unit,
     target: pint.Unit | Unit,
