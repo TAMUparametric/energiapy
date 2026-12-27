@@ -16,9 +16,15 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - name: Check the changelog against the package version
+        run: |
+          git show HEAD^1:pyproject.toml > "$RUNNER_TEMP/base.toml"
+          python tools/release_notes.py --base-project "$RUNNER_TEMP/base.toml"
       - run: python docs/_shared/check.py
       - run: python -m pip install -c docs/_shared/constraints.txt -e '.[docs]'
       - run: python -m sphinx -W --keep-going -b html docs "$RUNNER_TEMP/html"
