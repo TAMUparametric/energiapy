@@ -1,6 +1,24 @@
 """The physical vocabulary is shared. No model-specific state belongs here."""
 
 from pint import UnitRegistry
+from pint.compat import upcast_type_map
+
+from ..components.commodities import Currency, Emission, Land, Material, Resource
+from ..modeling.indices.sample import FuncOfSamples, Sample
+from ..modeling.parameters.conversion import Conversion
+
+# Let Energia reject a left-hand unit before Pint can wrap a symbolic expression.
+for _cls in (
+    Sample,
+    FuncOfSamples,
+    Conversion,
+    Currency,
+    Emission,
+    Land,
+    Material,
+    Resource,
+):
+    upcast_type_map[f"{_cls.__module__}.{_cls.__qualname__}"] = _cls
 
 registry = UnitRegistry(force_ndarray_like=True)
 

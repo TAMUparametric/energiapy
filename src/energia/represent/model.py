@@ -55,6 +55,7 @@ from ..library.recipes import (
     trade,
     usage,
 )
+from ..modeling.parameters._coefficients import reject_units
 from ..modeling.parameters.instruction import Instruction
 from ..modeling.variables.control import Control
 from ..modeling.variables.recipe import Recipe
@@ -534,6 +535,7 @@ class Model(ModelPlots):
         if isinstance(value, Currency) and value.model is not None:
             message = f"Currency {value.name} is already registered"
             raise ValueError(message)
+        reject_units(vars(value).get("parameters"))
         self._check_cost_currency(value)
         value.name = name
         # every component is handed the model

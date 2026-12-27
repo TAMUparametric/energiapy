@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Self
 from ..._core._hash import _Hash
 from ...components.temporal.lag import Lag
 from ...components.temporal.modes import Modes
+from ._coefficients import reject_units
 
 if TYPE_CHECKING:
     from gana import Prg
@@ -104,10 +105,8 @@ class Conversion(Mapping, _Hash):
         self.add = add
         self.sub = sub
 
-        if balance:
-            self.balance = balance
-        else:
-            self.balance = {}
+        reject_units(balance)
+        self.balance = balance if balance else {}
 
         # value to hold, will be applied later
         # occurs when Conversion/Commodity == parameter is used
@@ -160,9 +159,7 @@ class Conversion(Mapping, _Hash):
                 assert (3 * mix)[m.heat] == 6
                 assert mix[m.heat] == 2
         """
-        conv = cls()
-        # set first resource as the basis
-        conv.balance = balance
+        conv = cls(balance=balance)
         conv.operation = operation
         conv.aspect = by
         conv.add = add
@@ -313,6 +310,7 @@ class Conversion(Mapping, _Hash):
 
     def __setitem__(self, key: Commodity, value: float | list[float]):
         """Assign a scalar or series of coefficients to a commodity in the balance."""
+        reject_units(value)
         self.balance[key] = value
 
     def __call__(self, basis: Commodity | Conversion, lag: Lag | None = None) -> Self:
@@ -429,6 +427,7 @@ class Conversion(Mapping, _Hash):
 
     def __mul__(self, times: _Coefficient) -> Self:
         """Scale every coefficient by a scalar or per-period multiplier."""
+        reject_units(times)
         return self._with_balance(
             {
                 res: _apply_coefficients(par, times, operator.mul)
