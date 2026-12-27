@@ -70,6 +70,96 @@ Inspect the formulation and results
       Select and plot model results. For worked figures and export
       examples, see the :doc:`plotting guide <tutorials/plotting/index>`.
 
+Physical units and prices
+-------------------------
+
+Use ``energia.units`` for physical conversions. Convert a magnitude with
+``convert`` or resolve a numeric multiplier with ``factor`` before building a
+solver expression. An absolute Celsius temperature needs an offset.
+A difference uses ``delta_degC``.
+
+.. code-block:: python
+
+   from energia.units import K, MW, convert, degC, delta_degC, factor, kW
+
+   assert convert(25, degC, K) == 298.15
+   assert factor(delta_degC, K) == 1
+   minimum_kw = 0.2 * factor(MW, kW)
+   assert minimum_kw == 200
+
+Give solver expressions, bounds and prices bare numbers in the chosen
+units. For a capacity expressed in MW, write ``factor(MW, kW) * capacity``.
+Multiplying the sample by a unit or quantity raises ``TypeError``.
+Convert absolute temperatures before building the expression.
+
+Use ``tonne`` for 1,000 kg and ``short_ton`` for 907.18474 kg.
+For model-local units, ``source.howmany(target)`` and ``source / target``
+both count target units per source. Creating a derived unit leaves its
+parent unchanged. The existing ``model.ton`` still means a metric tonne.
+Units with separate roots remain unrelated even if the labels match.
+
+Call ``validate_resource_basis(source, target, conversion=recipe)`` before
+applying factors to resource data. A kilogram of water cannot stand in for
+a kilogram of hydrogen. A change of resource requires a directed conversion
+on the same model and separate application of its yield. Supply density
+and interval duration explicitly where required. For labeled arrays install
+``energiapy[labeled]``, use unique coordinates, and align series with
+``xarray.align(..., join="exact")`` before arithmetic.
+
+Choosing the cost currency
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+One unit of the source buys the stated number of target units. The example
+uses synthetic quotes. Currency equality tests identity. To declare parity
+on an unquoted pair, pass ``1.0`` to ``set_rate``.
+
+.. code-block:: python
+
+   from energia import Currency, Model, Resource
+
+   model = Model()
+   model.eur, model.usd = Currency(), Currency()
+   model.eur.set_rate(model.usd, 0.8)
+   assert model.usd.howmany(model.eur) == 1.25
+   model.set_default_currency(model.usd)
+   model.power = Resource(take=True, price=0.05)
+
+With no currency, an implicit cost creates ``cash``. A single currency
+is selected automatically. With several, select a default before defining
+``price``, ``capex``, ``opex``, ``invcapex`` or ``inventory_cost``. A new
+selection affects future bindings only. You can also bind a charge directly
+with ``model.usd.spend(model.power.consume) == price``. Use one binding per
+charge. Selecting a currency does not convert a price.
+
+For dated prices, specify reference units per currency for each observed
+pair of date and scenario. Divide by the energy conversion factor when
+converting a rate per MWh to a rate per kWh.
+
+.. code-block:: python
+
+   from datetime import date
+   from energia import ExchangeRates
+   from energia.units import MWh, kWh, per_unit_factor
+
+   day = date(2026, 1, 1)
+   rates = ExchangeRates(
+       model.usd, [model.eur], [(day, "base"), (day, "high")],
+       [(day, "base", model.eur, 0.8), (day, "high", model.eur, 0.9)],
+   )
+   fx = rates.factor(model.eur, model.usd, on=day, scenario="high")
+   usd_per_kwh = 50 * per_unit_factor(MWh, kWh, numerator=fx)
+   assert usd_per_kwh == 0.045
+
+The high scenario gives 0.045 USD/kWh. A missing observation raises an
+error. Static rates and the model scenario remain unchanged.
+
+When migrating, rebuild and solve models that depended on currency order,
+scalar expressions on the left of an equality, or repeated constraints at
+different locations. Recalculate reports that used the old mass ratios,
+implicit parity or indirect exchange rates. See the
+:doc:`measurement tutorial <tutorials/defining_components/measurement>`
+for a worked electricity bill.
+
 Full module reference
 ----------------------
 

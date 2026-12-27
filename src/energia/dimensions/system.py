@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from .._core._dimension import _Dimension
+from ..components.commodities.currency import _StaticRates
 
 if TYPE_CHECKING:
     from ..components.commodities.currency import Currency
@@ -56,6 +57,7 @@ class System(_Dimension):
         self.lands: list[Land] = []
         self.materials: list[Material] = []
         self.currencies: list[Currency] = []
+        self.currency_rates = _StaticRates(self.currencies)
         self.emissions: list[Emission] = []
 
         # -------Operations/Tasks ----------

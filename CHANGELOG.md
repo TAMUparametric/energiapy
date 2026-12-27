@@ -7,6 +7,57 @@ with major releases reserved for fundamental changes to the modeling approach.
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-27
+
+### Migration
+- Rebuild and solve affected models, then recalculate reports. Check the
+  currency of each charge, the direction of conversions and the number of
+  constraints at each location. See the [measurement tutorial](https://energiapy.readthedocs.io/en/latest/tutorials/defining_components/measurement.html)
+  for examples.
+
+### Added
+- `ExchangeRates` resolves complete sets of quotes by date and scenario.
+  Static rates stay independent of the supplied observations.
+- Check resource identity and conversion direction with
+  `energia.units.validate_resource_basis`. The `labeled` extra adds xarray
+  and pint-xarray for profiles with named coordinates.
+- Use `energia.units` for physical conversions, including arrays, compound
+  units, absolute temperatures and rates. Choose `tonne` or `short_ton`
+  explicitly. Model declarations now include `kWh`, `MWh` and `mile`.
+
+### Changed
+- Resolve physical units before binding prices or bounds and before
+  scaling solver variables. Use `factor(MW, kW) * capacity` for a scale
+  and `convert(value, degC, K)` for an absolute temperature. Energia
+  rejects unit-bearing coefficients before registering a constraint.
+- With multiple currencies, call `model.set_default_currency(model.usd)`
+  before using implicit costs, or bind spend to a currency explicitly.
+  This applies to `price`, `capex`, `opex`, `invcapex` and `inventory_cost`.
+  Rebuild and solve models that relied on currency declaration order.
+- Support Gana 2.1 alongside 1.9 and 2.0, with HiGHS still included.
+
+### Fixed
+- Commodity keys retain their identity in a balance. Resources from two
+  models could previously combine into one coefficient when their names
+  matched. Rebuild any affected recipes with resources from one model.
+- A rejected duplicate currency stays unregistered. Dated quotes require
+  registered currencies and rates that remain positive and finite as floats.
+  Physical conversions reject nonfinite scalar results.
+- Currency comparisons no longer declare parity. Call
+  `model.eur.set_rate(model.usd, 1.0)` for equal values. The `exchange`
+  mapping is read-only. Recalculate reports that used cross rates or
+  currency comparisons, which could previously change a rate.
+- Deriving a model unit leaves its parent intact. A root has no basis and
+  has scale one. Recheck conversions that relied on reversed mass ratios.
+  One gram is 0.000001 metric tonnes.
+- Addition and multiplication with numeric scalars work on either side of
+  samples and combined expressions. Nonzero starts in `sum` are respected.
+  Zero products preserve indexed constraint rows.
+- Comparisons on expressions at different locations retain each constraint,
+  even if the expressions have the same display name. Rebuild and solve
+  affected models again. Earlier versions could silently omit equalities
+  such as `5 + capacity == 8` or overwrite a previous constraint.
+
 ## [2.4.1] - 2026-12-23
 
 ### Changed

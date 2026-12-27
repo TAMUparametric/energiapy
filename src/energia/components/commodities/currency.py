@@ -2,14 +2,33 @@
 
 from __future__ import annotations
 
-from operator import is_
-from typing import TYPE_CHECKING, Self
+from collections.abc import Mapping
+from math import isclose, isfinite
+from numbers import Real
+from types import MappingProxyType
+from typing import TYPE_CHECKING
 
 from ...modeling.parameters.conversion import Conversion
 from .commodity import Commodity
 
 if TYPE_CHECKING:
     from ...components.spatial.location import Location
+
+
+def _positive_rate(value: float) -> float:
+    """Validate a scalar quote before changing any currency state."""
+    if isinstance(value, bool) or not isinstance(value, Real):
+        message = "A currency quote must be a real number"
+        raise TypeError(message)
+    try:
+        rate = float(value)
+    except OverflowError as error:
+        message = "The currency quote is outside the representable range"
+        raise ValueError(message) from error
+    if rate <= 0 or not isfinite(rate):
+        message = "A currency quote must be positive and finite"
+        raise ValueError(message)
+    return rate
 
 
 class Currency(Commodity):
@@ -53,84 +72,111 @@ class Currency(Commodity):
         self.locs = list(locs)
         Commodity.__init__(self, label=label, citations=citations, **kwargs)
 
-        # dictionary of exchange rates
-        self.exchange: dict[Self, float] = {}
-
         if self.locs:
             for loc in self.locs:
                 loc.currency = self
                 for child in loc.alsohas:
                     child.currency = self
 
-    def howmany(self, cash: Self):
+    @property
+    def exchange(self) -> Mapping[Currency, float]:
+        """Return read-only rates to the other currencies in this group."""
+        if self.model is None:
+            return MappingProxyType({})
+        return self.model.system.currency_rates.exchange(self)
+
+    def howmany(self, cash: Currency) -> float:
+        """Return target units bought by one unit of this currency."""
+        if self is cash:
+            return 1.0
+        if self.model is None:
+            message = "Register the currency before looking up a rate"
+            raise ValueError(message)
+        return self.model.system.currency_rates.factor(self, cash)
+
+    def set_rate(self, target: Currency, factor: float) -> None:
         """
-        Return the stored exchange rate relative to the supplied currency.
+        Declare that one unit of this currency buys ``factor`` target units.
 
-        .. admonition:: Example
-
-            .. code-block:: python
-
-                from energia import Currency, Model
-
-                m = Model()
-                m.usd, m.credit = Currency(), Currency()
-                m.credit == 2 * m.usd
-                assert m.credit.howmany(m.usd) == 2
-                assert m.usd.howmany(m.credit) == 0.5
+        For example, ``model.eur.set_rate(model.usd, 0.8)`` is equivalent to
+        ``model.eur == 0.8 * model.usd``. Use a factor of one for parity.
+        Consistent declarations leave existing rates unchanged.
         """
-        if is_(cash, self):
-            return 1
-        if cash in self.exchange:
-            return self.exchange[cash]
+        if self.model is None:
+            message = "Register the currency before declaring a rate"
+            raise ValueError(message)
+        self.model.system.currency_rates.set_rate(self, target, factor)
 
-        # # find a common currency
-        # if list(self.conversion)[0] == list(cash.conversion)[0]:
-        #     return (
-        #         self.conversion[list(self.conversion)[0]]
-        #         / cash.conversion[list(cash.conversion)[0]]
-        #     )
-        message = f"{cash} does not have an exchange rate set {self.name}"
-        raise ValueError(message)
+    def __truediv__(self, other: int | float) -> Conversion:
+        """Validate the quote divisor before it becomes a reciprocal rate."""
+        return super().__truediv__(_positive_rate(other))
 
-    def _compare_currency(self, other: Self) -> bool:
-        """Compare two currencies for equality."""
-        if is_(self, other):
+    def __eq__(self, other: object) -> bool:
+        """Compare by identity, or declare a rate from a single currency term."""
+        if isinstance(other, Conversion):
+            if len(other.balance) != 1:
+                message = "A rate declaration requires exactly one currency term"
+                raise ValueError(message)
+            target, factor = next(iter(other.balance.items()))
+            self.set_rate(target, factor)
             return True
+        return self is other
 
-        self.exchange[other] = 1.0
-        return False
 
-    def _set_exchange(self, other: Conversion) -> bool:
-        """Set exchange rates between two currencies."""
-        if not other.balance:
-            message = "list index out of range"
-            raise IndexError(message)
-        currency: Self = next(iter(other.balance))
-        rate: float = other.balance[currency]
+class _StaticRates:
+    """Keep connected currencies on one reference scale per model system."""
 
-        # set the exchange rate of self against other
-        self.exchange[currency] = rate
+    def __init__(self, currencies: list[Currency]) -> None:
+        """Track registrations by identity and index groups by unique model name."""
+        self._currencies = currencies
+        self._groups: dict[str, dict[str, float]] = {}
 
-        for ex in currency.exchange:
-            if ex not in self.exchange:
-                self.exchange[ex] = rate / currency.exchange[ex]
+    def _group(self, currency: Currency) -> dict[str, float]:
+        if not isinstance(currency, Currency):
+            message = "Expected a single currency"
+            raise TypeError(message)
+        if not any(item is currency for item in self._currencies):
+            message = "Currencies must be registered on the same model"
+            raise ValueError(message)
+        return self._groups.get(currency.name, {currency.name: 1.0})
 
-                if self not in ex.exchange:
-                    ex.exchange[self] = ex.exchange[currency] / rate
+    def exchange(self, source: Currency) -> Mapping[Currency, float]:
+        """Compute a read-only snapshot excluding the identity quote."""
+        group = self._group(source)
+        return MappingProxyType(
+            {
+                other: group[source.name] / group[other.name]
+                for other in self._currencies
+                if other is not source and other.name in group
+            },
+        )
 
-                # if self not in ex.exchange:
-                #     ex.exchange[self] = currency.exchange[ex] / rate
+    def factor(self, source: Currency, target: Currency) -> float:
+        """Resolve a quote only when both currencies share a reference."""
+        group = self._group(source)
+        self._group(target)
+        if target.name not in group:
+            message = f"No exchange rate from {source} to {target}"
+            raise ValueError(message)
+        return group[source.name] / group[target.name]
 
-        # set the exchange rate of other against self
-        currency.exchange[self] = 1 / rate
-        return True
+    def set_rate(self, source: Currency, target: Currency, factor: float) -> None:
+        """Join two groups only after checking all resulting scales."""
+        rate = _positive_rate(factor)
+        left, right = self._group(source), self._group(target)
+        if target.name in left:
+            current = left[source.name] / left[target.name]
+            if not isclose(current, rate, rel_tol=1e-12, abs_tol=0):
+                message = f"Conflicting rate from {source} to {target}"
+                raise ValueError(message)
+            return
 
-    def __eq__(self, other):
-        """Set reciprocal rates from a conversion, or record a unit rate for a distinct currency."""
-        if isinstance(other, Currency):
-            return self._compare_currency(other)
-
-        elif isinstance(other, Conversion):
-            return self._set_exchange(other)
-
-        return False
+        # Express the source group in the target reference. Validate the
+        # extreme ratio before making the new group visible to any member.
+        multiplier = rate * right[target.name] / left[source.name]
+        group = {
+            name: _positive_rate(scale * multiplier) for name, scale in left.items()
+        }
+        group.update(right)
+        _positive_rate(max(group.values()) / min(group.values()))
+        self._groups.update(dict.fromkeys(group, group))

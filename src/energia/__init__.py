@@ -7,6 +7,7 @@ from .components.commodities.material import Material
 from .components.commodities.resource import Resource
 from .components.game.player import Player
 from .components.impact.categories import Economic, Environ, Social
+from .components.measure.exchange import ExchangeRates
 from .components.measure.unit import Unit
 from .components.operations.process import Process
 from .components.operations.storage import Storage
@@ -29,6 +30,7 @@ __all__ = [
     "Economic",
     "Emission",
     "Environ",
+    "ExchangeRates",
     "Land",
     "Linkage",
     "Location",
@@ -49,4 +51,4 @@ __all__ = [
     "si_units",
     "time_units",
 ]
-__version__ = "2.4.1"
+__version__ = "2.5.0"

@@ -47,6 +47,8 @@ def si_units(model: Model):
     model.J = Unit(label="J")  # joule
     model.kJ = 1000 * model.J  # kilojoule
     model.MJ = 1000 * model.kJ  # megajoule
+    model.kWh = Unit(model.J, 3_600_000, label="kWh")
+    model.MWh = Unit(model.kWh, 1000, label="MWh")
 
     model.siunits_set = True
 
@@ -61,7 +63,7 @@ def misc_units(model: Model):
     model.barrel = 158.987 * model.L  # barrel
     model.mmbtu = 1.055e9 * model.J  # million british thermal unit
     model.ton = 1000 * model.kg  # tonne
-    model.mile = 1.60934 * Unit(label="mile")  # miles
+    model.mile = Unit(model.km, 1.609344, label="mile")
     model.PJ = 1e15 * model.J  # petajoule
     model.GJ = 1e9 * model.J  # gigajoule
 

@@ -171,8 +171,8 @@ class _Component(_X):
                     raise AttributeError(message)  # noqa: TRY004, RUF100 -- invalid component attribute
 
     def __getattr__(self, name):
-
-        if self.model:
+        # A deserializer can query __setstate__ before restoring the model.
+        if vars(self).get("model") is not None:
             # no need to run a hasattr check
             # let it raise an attribute error if not found
             aspect = getattr(self.model, name)

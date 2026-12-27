@@ -18,6 +18,7 @@ from ..._core._periods import declared_scale, period_blocks, selected_positions
 from ...plotting import QuantityPlots
 from ...utils.dictionary import merge_trees
 from ..constraints.bind import Bind
+from ..parameters._coefficients import reject_units
 
 logger = logging.getLogger("energia")
 
@@ -260,6 +261,7 @@ class Sample(_Hash, QuantityPlots):
         :param norm: If the input argument (bounds) are normalized, defaults to True
         :type norm: bool, optional
         """
+        reject_units(nominal)
         self.nominal = nominal
         self.norm = norm
         return self
@@ -755,10 +757,12 @@ class Sample(_Hash, QuantityPlots):
                 m.boiler.operate(m.site, m.hour) <= 12
                 assert m.scenario[m.operate][m.boiler][m.site][m.hour]["ub"] == 12
         """
+        reject_units(other)
         Bind(sample=self, parameter=other, leq=True, forall=self._forall)
 
     def __ge__(self, other):
         """Bind a lower limit, declaring the variable for a nonnegative sample bounded at zero."""
+        reject_units(other)
         if self.aspect.nn and isinstance(other, (int, float)) and other == 0:
             # if a zero lower bound is given
             # just declare the variable
@@ -774,6 +778,7 @@ class Sample(_Hash, QuantityPlots):
 
     def __eq__(self, other):
         """Compare sample selections, declare a variable with True, or bind an equality."""
+        reject_units(other)
         if other is True:
             # if a truth value is give
             # just declare the variable
@@ -824,35 +829,52 @@ class Sample(_Hash, QuantityPlots):
             return f
         return calculate(self(), *self.domain.index_spatiotemporal)
 
-    def __add__(self, other: Self | FuncOfSamples):
+    def __add__(self, other: Self | FuncOfSamples | int | float) -> FuncOfSamples:
         """Build the sum of the modeled expression and a number or another expression."""
         if isinstance(other, (int, float)):
             return FuncOfSamples(F=self.F + other, program=self.program)
+        reject_units(other)
         return FuncOfSamples(F=self.F + other.F, program=self.program)
 
-    def __radd__(self, other):
-        """Return this expression for the zero starting value used by Python's sum."""
-        if not other:
-            return self
-        return None
+    def __radd__(self, other: object):
+        """Add a scalar, preserving the original expression for sum's zero start."""
+        if not isinstance(other, (int, float)):
+            reject_units(other)
+            return NotImplemented
+        return self if other == 0 else self + other
 
     def __sub__(self, other: Self | FuncOfSamples):
         """Subtract a number or another modeled expression."""
         if isinstance(other, (int, float)):
             return FuncOfSamples(F=self.F - other, program=self.program)
+        reject_units(other)
         return FuncOfSamples(F=self.F - other.F, program=self.program)
 
     def __rsub__(self, other: int | float):
         """Subtract the modeled expression from a numeric left operand."""
+        reject_units(other)
         return FuncOfSamples(F=other - self.F, program=self.program)
 
-    def __mul__(self, other: Self | FuncOfSamples):
-        """Multiply the underlying functions of two modeled expressions."""
+    def __mul__(self, other: Self | FuncOfSamples | int | float) -> FuncOfSamples:
+        """Scale by a number or multiply the two modeled functions."""
+        if isinstance(other, (int, float)):
+            return _scale(self, other)
+        reject_units(other)
         return FuncOfSamples(F=self.F * other.F, program=self.program)
 
-    def __rmul__(self, other: int | float):
+    def __rmul__(self, other: int | float) -> FuncOfSamples:
         """Scale the modeled expression by a numeric left operand."""
-        return FuncOfSamples(F=other * self.F, program=self.program)
+        return _scale(self, other)
+
+
+def _scale(expression: Sample | FuncOfSamples, scalar: int | float) -> FuncOfSamples:
+    """Preserve indexed rows even when Gana 1.9 collapses a zero product."""
+    reject_units(scalar)
+    f = expression.F
+    product = scalar * f
+    if scalar == 0 and isinstance(product, (int, float)):
+        product = f - f
+    return FuncOfSamples(F=product, program=expression.program)
 
 
 class FuncOfSamples:
@@ -867,53 +889,68 @@ class FuncOfSamples:
         self.program = program
         self.F = F
 
-    def __add__(self, other: Self | Sample):
+    def __add__(self, other: Self | Sample | int | float) -> FuncOfSamples:
         """Build the sum of the modeled expression and a number or another expression."""
         if isinstance(other, (int, float)):
             return FuncOfSamples(F=self.F + other, program=self.program)
+        reject_units(other)
         return FuncOfSamples(F=self.F + other.F, program=self.program)
 
-    def __radd__(self, other):
-        """Return this expression for the zero starting value used by Python's sum."""
-        if not other:
-            return self
-        return None
+    def __radd__(self, other: object):
+        """Add a scalar, preserving the original expression for sum's zero start."""
+        if not isinstance(other, (int, float)):
+            reject_units(other)
+            return NotImplemented
+        return self if other == 0 else self + other
 
     def __sub__(self, other: Self | Sample):
         """Subtract a number or another modeled expression."""
         if isinstance(other, (int, float)):
             return FuncOfSamples(F=self.F - other, program=self.program)
+        reject_units(other)
         return FuncOfSamples(F=self.F - other.F, program=self.program)
 
     def __rsub__(self, other: int | float):
         """Subtract the modeled expression from a numeric left operand."""
+        reject_units(other)
         return FuncOfSamples(F=other - self.F, program=self.program)
 
-    def __mul__(self, other: Self | Sample):
-        """Multiply the underlying functions of two modeled expressions."""
+    def __mul__(self, other: Self | Sample | int | float) -> FuncOfSamples:
+        """Scale by a number or multiply the two modeled functions."""
+        if isinstance(other, (int, float)):
+            return _scale(self, other)
+        reject_units(other)
         return FuncOfSamples(F=self.F * other.F, program=self.program)
 
-    def __rmul__(self, other: int | float):
+    def __rmul__(self, other: int | float) -> FuncOfSamples:
         """Scale the modeled expression by a numeric left operand."""
-        return FuncOfSamples(F=other * self.F, program=self.program)
+        return _scale(self, other)
+
+    def _register(self, relation: str, constraint: C) -> C:
+        """Keep distinct declarations when Gana omits coordinates from a name."""
+        base = f"{relation}_{self.F.name}"
+        name = base
+        number = len(self.program.constraint_sets)
+        while name in vars(self.program):
+            number += 1
+            name = f"{base}_{number}"
+        setattr(self.program, name, constraint)
+        return constraint
 
     def __eq__(self, other):
         """Register and return an equality constraint on the combined expression."""
-        func = self.F == other
-        setattr(self.program, f"eq_{self.F.name}", func)
-        return func
+        reject_units(other)
+        return self._register("eq", self.F == other)
 
     def __le__(self, other):
         """Register and return an upper-bound constraint on the combined expression."""
-        func = self.F <= other
-        setattr(self.program, f"le_{self.F.name}", func)
-        return func
+        reject_units(other)
+        return self._register("le", self.F <= other)
 
     def __ge__(self, other):
         """Register and return a lower-bound constraint on the combined expression."""
-        func = self.F >= other
-        setattr(self.program, f"ge_{self.F.name}", func)
-        return func
+        reject_units(other)
+        return self._register("ge", self.F >= other)
 
     def opt(
         self,

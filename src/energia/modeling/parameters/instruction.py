@@ -57,7 +57,10 @@ class Instruction(_Name):
         if isinstance(component, self.kind):
             self.model = component.model
 
-            default_comp = self.model.default_components[self.default]()
+            if self.default == "money":
+                default_comp = self.model._cash(self.name)
+            else:
+                default_comp = self.model.default_components[self.default]()
 
             depending = getattr(default_comp, self.depending)
             deciding = getattr(component, self.deciding)
