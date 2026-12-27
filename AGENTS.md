@@ -129,6 +129,12 @@ it does not itself configure GitHub protections.
 - Test declared Gana and Vaelchi dependencies and any proposed minimum-version
   changes. Do not change solver defaults as a side effect of adding an adapter.
 - Preserve the `v1.0.7` historical branch and its deletion protection.
+- Keep an Unreleased section only while it contains pending changes. When
+  bumping the version, move all changes under the dated version heading and
+  remove the pending heading. Do not recreate it until the next change.
+  Before tagging, run `python tools/release_notes.py > release-notes.md` in
+  the verified release checkout. Use that output as the GitHub release body
+  with `--notes-file`. Keep the title and notes free of pending sections.
   Publishing a GitHub release triggers `.github/workflows/release.yml`.
   Follow its tag/version convention; verify PyPI, release assets, changelog,
   and documentation before calling the release complete.

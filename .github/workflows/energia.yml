@@ -73,6 +73,10 @@ jobs:
               raise SystemExit(f"Release tag {tag!r} must match package version {version!r}.")
           PY
 
+      - name: Check GitHub release notes against the tagged changelog
+        if: github.event_name == 'release'
+        run: python tools/release_notes.py --release-event "$GITHUB_EVENT_PATH"
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip

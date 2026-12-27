@@ -5,8 +5,6 @@ All notable changes to this project will be documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 with major releases reserved for fundamental changes to the modeling approach.
 
-## [Unreleased]
-
 ## [2.5.0] - 2026-12-27
 
 ### Migration
@@ -22,8 +20,10 @@ with major releases reserved for fundamental changes to the modeling approach.
   `energia.units.validate_resource_basis`. The `labeled` extra adds xarray
   and pint-xarray for profiles with named coordinates.
 - Use `energia.units` for physical conversions, including arrays, compound
-  units, absolute temperatures and rates. Choose `tonne` or `short_ton`
-  explicitly. Model declarations now include `kWh`, `MWh` and `mile`.
+  units, absolute temperatures and rates. Use `per_unit_factor(MWh, kWh)`
+  to convert a price per MWh to a price per kWh.
+- Choose `tonne` or `short_ton` explicitly. The existing `model.ton` stays
+  metric. Model declarations now include `kWh`, `MWh` and `mile`.
 
 ### Changed
 - Resolve physical units before binding prices or bounds and before
@@ -49,7 +49,10 @@ with major releases reserved for fundamental changes to the modeling approach.
   currency comparisons, which could previously change a rate.
 - Deriving a model unit leaves its parent intact. A root has no basis and
   has scale one. Recheck conversions that relied on reversed mass ratios.
+  `source.howmany(target)` counts target units per source unit.
   One gram is 0.000001 metric tonnes.
+- Model balances can be saved and restored on Python 3.15 without
+  serializing Python bytecode.
 - Addition and multiplication with numeric scalars work on either side of
   samples and combined expressions. Nonzero starts in `sum` are respected.
   Zero products preserve indexed constraint rows.
