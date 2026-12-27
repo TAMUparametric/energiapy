@@ -22,13 +22,22 @@ def _check_key(on: date, scenario: str) -> None:
         raise ValueError(message)
 
 
+def _registered(currency: Currency) -> bool:
+    """A model pointer alone does not establish registration."""
+    return (
+        isinstance(currency, Currency)
+        and currency.model is not None
+        and any(item is currency for item in currency.model.currencies)
+    )
+
+
 def _check_currencies(reference: Currency, currencies: tuple[Currency, ...]) -> None:
-    if not isinstance(reference, Currency) or reference.model is None:
+    if not _registered(reference):
         message = "Select a reference currency registered on a model"
         raise ValueError(message)
     seen = {reference}
     for currency in currencies:
-        if not isinstance(currency, Currency) or currency.model is not reference.model:
+        if not _registered(currency) or currency.model is not reference.model:
             message = "All currencies must belong to the reference model"
             raise ValueError(message)
         if currency in seen:

@@ -56,7 +56,22 @@ def validate_resource_basis(
     if not isinstance(conversion, Conversion):
         message = "Expected an Energia Conversion"
         raise TypeError(message)
+    _validate_owner(model, conversion)
     _validate_balance(source, target, conversion)
+
+
+def _validate_owner(model, conversion):
+    """Check any declared basis and operation in addition to the balance terms."""
+    if conversion.resource is not None and not _registered(conversion.resource, model):
+        message = "The conversion basis must belong to the same model"
+        raise ValueError(message)
+    operation = conversion.operation
+    if operation is not None and (
+        operation.model is not model
+        or not any(item is operation for item in model.operations)
+    ):
+        message = "The conversion operation must belong to the same model"
+        raise ValueError(message)
 
 
 def _validate_balance(source, target, conversion):

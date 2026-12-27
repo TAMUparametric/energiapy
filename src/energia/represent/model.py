@@ -535,18 +535,13 @@ class Model(ModelPlots):
         if isinstance(value, Currency) and value.model is not None:
             message = f"Currency {value.name} is already registered"
             raise ValueError(message)
+        if name in self.added:
+            message = f"{name} already defined"
+            raise AttributeError(message)
         reject_units(vars(value).get("parameters"))
         self._check_cost_currency(value)
         value.name = name
-        # every component is handed the model
         value.model = self
-
-        if name in self.added:
-            # do not allow overriding of components
-            # throw error if name already exists
-            message = f"{name} already defined"
-            raise AttributeError(message)
-            # added is the list of all components that have been added to the model
         self.added.append(name)
 
         # if not subset:

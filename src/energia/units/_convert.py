@@ -103,10 +103,11 @@ def _convert(
     else:
         _check_units(source, target)
         result = _physical(magnitude, source, target)
-    if not np.isfinite(result).all():
+    output = np.asarray(result) if isinstance(value, np.ndarray) else float(result)
+    if not np.isfinite(output).all():
         message = "Conversion produced a nonfinite value"
         raise ValueError(message)
-    return np.asarray(result) if isinstance(value, np.ndarray) else float(result)
+    return output
 
 
 def _magnitude(value: float | np.ndarray) -> np.ndarray:

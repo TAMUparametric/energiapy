@@ -37,6 +37,12 @@ with major releases reserved for fundamental changes to the modeling approach.
 - Support Gana 2.1 alongside 1.9 and 2.0, with HiGHS still included.
 
 ### Fixed
+- Commodity keys retain their identity in a balance. Resources from two
+  models could previously combine into one coefficient when their names
+  matched. Rebuild any affected recipes with resources from one model.
+- A rejected duplicate currency stays unregistered. Dated quotes require
+  registered currencies and rates that remain positive and finite as floats.
+  Physical conversions reject nonfinite scalar results.
 - Currency comparisons no longer declare parity. Call
   `model.eur.set_rate(model.usd, 1.0)` for equal values. The `exchange`
   mapping is read-only. Recalculate reports that used cross rates or

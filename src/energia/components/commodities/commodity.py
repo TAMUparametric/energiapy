@@ -119,7 +119,10 @@ class Commodity(_Component, Mapping):
         return self * (1 / other)
 
     def __eq__(self, other: Conversion | Self):
-        """Use the commodity as the basis of a conversion or attach a numeric coefficient."""
+        """Compare commodity identities or declare a conversion or numeric coefficient."""
+        if isinstance(other, Commodity):
+            # Balance keys must stay distinct even when two models reuse a name.
+            return self is other
         if isinstance(other, Conversion):
             conv = Conversion.from_balance({self: 1, **other})
             # set itself as base

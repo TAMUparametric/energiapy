@@ -20,10 +20,15 @@ def _positive_rate(value: float) -> float:
     if isinstance(value, bool) or not isinstance(value, Real):
         message = "A currency quote must be a real number"
         raise TypeError(message)
-    if value <= 0 or not isfinite(value):
+    try:
+        rate = float(value)
+    except OverflowError as error:
+        message = "The currency quote is outside the representable range"
+        raise ValueError(message) from error
+    if rate <= 0 or not isfinite(rate):
         message = "A currency quote must be positive and finite"
         raise ValueError(message)
-    return float(value)
+    return rate
 
 
 class Currency(Commodity):
