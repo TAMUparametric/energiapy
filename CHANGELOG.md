@@ -12,7 +12,7 @@ with major releases reserved for fundamental changes to the modeling approach.
 ### Migration
 - Rebuild and solve affected models, then recalculate reports. Check the
   currency of each charge, the direction of conversions and the number of
-  constraints at each location. See the [measurement tutorial](docs/tutorials/defining_components/measurement.ipynb)
+  constraints at each location. See the [measurement tutorial](https://energiapy.readthedocs.io/en/latest/tutorials/defining_components/measurement.html)
   for examples.
 
 ### Added
