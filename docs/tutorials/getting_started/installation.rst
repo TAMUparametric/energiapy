@@ -113,7 +113,14 @@ loads, import ``energia`` in the same environment.
 
 The package includes the default HiGHS solver through Gana.
 
-Energia 2.4.1 supports Gana 1.9 and 2.0 (``gana[highs]>=1.9.0,<2.1``).
+Energia 2.5.0 supports Gana 1.9, 2.0 and 2.1 (``gana[highs]>=1.9.0,<2.2``).
+The base installation includes Pint for physical units. For profiles with
+named coordinates, install the optional xarray support.
+
+.. code-block:: bash
+
+    python -m pip install "energiapy[labeled]"
+
 To upgrade from earlier releases, run the following command.
 
 .. code-block:: bash

@@ -85,6 +85,12 @@ A difference uses ``delta_degC``.
    assert convert(25, degC, K) == 298.15
    assert factor(delta_degC, K) == 1
    minimum_kw = 0.2 * factor(MW, kW)
+   assert minimum_kw == 200
+
+Give solver expressions, bounds and prices bare numbers in the chosen
+units. For a capacity expressed in MW, write ``factor(MW, kW) * capacity``.
+Multiplying the sample by a unit or quantity raises ``TypeError``.
+Convert absolute temperatures before building the expression.
 
 Use ``tonne`` for 1,000 kg and ``short_ton`` for 907.18474 kg.
 For model-local units, ``source.howmany(target)`` and ``source / target``
@@ -142,13 +148,17 @@ converting a rate per MWh to a rate per kWh.
    )
    fx = rates.factor(model.eur, model.usd, on=day, scenario="high")
    usd_per_kwh = 50 * per_unit_factor(MWh, kWh, numerator=fx)
+   assert usd_per_kwh == 0.045
 
 The high scenario gives 0.045 USD/kWh. A missing observation raises an
 error. Static rates and the model scenario remain unchanged.
 
-When migrating, rebuild and solve models that depended on currency order
-or used scalar expressions on the left of an equality. Recalculate reports
-that used the old mass ratios or indirect exchange rates.
+When migrating, rebuild and solve models that depended on currency order,
+scalar expressions on the left of an equality, or repeated constraints at
+different locations. Recalculate reports that used the old mass ratios,
+implicit parity or indirect exchange rates. See the
+:doc:`measurement tutorial <tutorials/defining_components/measurement>`
+for a worked electricity bill.
 
 Full module reference
 ----------------------

@@ -7,6 +7,14 @@ with major releases reserved for fundamental changes to the modeling approach.
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-27
+
+### Migration
+- Rebuild and solve affected models, then recalculate reports. Check the
+  currency of each charge, the direction of conversions and the number of
+  constraints at each location. See the [measurement tutorial](docs/tutorials/defining_components/measurement.ipynb)
+  for examples.
+
 ### Added
 - `ExchangeRates` resolves complete sets of quotes by date and scenario.
   Static rates stay independent of the supplied observations.
@@ -18,6 +26,10 @@ with major releases reserved for fundamental changes to the modeling approach.
   explicitly. Model declarations now include `kWh`, `MWh` and `mile`.
 
 ### Changed
+- Resolve physical units before binding prices or bounds and before
+  scaling solver variables. Use `factor(MW, kW) * capacity` for a scale
+  and `convert(value, degC, K)` for an absolute temperature. Energia
+  rejects unit-bearing coefficients before registering a constraint.
 - With multiple currencies, call `model.set_default_currency(model.usd)`
   before using implicit costs, or bind spend to a currency explicitly.
   This applies to `price`, `capex`, `opex`, `invcapex` and `inventory_cost`.
