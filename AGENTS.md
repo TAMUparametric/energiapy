@@ -138,3 +138,10 @@ it does not itself configure GitHub protections.
   Publishing a GitHub release triggers `.github/workflows/release.yml`.
   Follow its tag/version convention; verify PyPI, release assets, changelog,
   and documentation before calling the release complete.
+- After PyPI publication, `release-assets.yml` attaches the validated wheel
+  and source archive to the same GitHub release. To retry while the original
+  workflow artifact is available, run `gh workflow run release-assets.yml
+  --ref main -f run_id=RUN_ID` with the successful Publish to PyPI run ID.
+  The job checks the tag, PyPI hashes and GitHub downloads. It leaves matching
+  files intact and stops on a mismatch. Never republish to PyPI to retry an
+  attachment.
