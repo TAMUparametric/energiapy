@@ -5,6 +5,13 @@ All notable changes to this project will be documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 with major releases reserved for fundamental changes to the modeling approach.
 
+## [Unreleased]
+
+### Added
+- Compare the industrial energy hub at two natural gas prices with
+  `tools/industrial_dispatch.py` when Gana provides interactive HTML export.
+- Support Gana 2.2 while retaining the existing minimum for static plots.
+
 ## [2.5.0] - 2026-12-27
 
 ### Migration
