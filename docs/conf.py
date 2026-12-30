@@ -172,6 +172,7 @@ autosummary_context = {
 
 exclude_patterns = [
     '_build',
+    '_static/frontpage/README.md',  # Asset provenance, including for non-HTML builds.
     'validation/ahc/README.md',
     'plotting-release.md',
     'examples/case_studies/validation.rst',

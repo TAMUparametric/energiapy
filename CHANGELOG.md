@@ -10,6 +10,8 @@ with major releases reserved for fundamental changes to the modeling approach.
 ### Added
 - Compare the industrial energy hub at two natural gas prices with
   `tools/industrial_dispatch.py` when Gana provides interactive HTML export.
+  Explore the saved comparison in the plotting tutorial or run the
+  industrial notebook to compare your own schedules.
 - Support Gana 2.2 while retaining the existing minimum for static plots.
 
 ## [2.5.0] - 2026-12-27
