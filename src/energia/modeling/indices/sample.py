@@ -158,6 +158,29 @@ class Sample(_Hash, QuantityPlots):
         """Negative Control Response."""
         return self.aspect.sub(*self.index)
 
+    def __gana__(self) -> V:
+        """Select an existing family without resolving defaults or creating rows."""
+        name = ("x_" if self.report else "") + self.aspect.name
+        family = vars(self.program).get(name)
+        error = "Supply an already bound sample with explicit location and periods."
+        domain = self.domain
+        periods = domain.periods
+        if (
+            not isinstance(family, V)
+            or periods is None
+            or domain.location is None
+            or domain.lag
+            or domain.samples
+        ):
+            raise ValueError(error)
+        if periods.parent is not None:
+            selected_positions(periods)
+            domain = domain.edit({"periods": declared_scale(periods)})
+        selection = family(*domain.I, make_new=True)
+        if not len(selection) or any(member is None for member in selection):
+            raise ValueError(error)
+        return self._project(selection) if periods.parent is not None else selection
+
     @property
     def F(self):
         """Function."""
@@ -888,6 +911,10 @@ class FuncOfSamples:
         """Associate the combined Gana function with the program that owns its constraints."""
         self.program = program
         self.F = F
+
+    def __gana__(self) -> F:
+        """Expose the existing expression without registering a comparison."""
+        return self.F
 
     def __add__(self, other: Self | Sample | int | float) -> FuncOfSamples:
         """Build the sum of the modeled expression and a number or another expression."""
