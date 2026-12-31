@@ -212,46 +212,53 @@ def regional_shipments():
 
 
 def hydrogen_regions():
-    """Label the two dispatch regions from the cheaper solar plant's output limit."""
+    """Hatch the two distinct PPOPT regions as in the hydrogen notebook."""
     geometry = data("hydrogen_regions-geometry.json")
-    fig, ax = plt.subplots(figsize=(7.2, 4), layout="constrained")
-    for region, label, color, line in zip(
+    fig, ax = plt.subplots(figsize=(7.2, 4.5), layout="constrained")
+    keys = []
+    for region, color, hatch in zip(
         geometry["plotted_regions"],
-        ("Solar only", "Solar + Wind"),
         (BLUE, GREEN),
-        ("-", "--"),
+        ("////", "...."),
         strict=True,
     ):
         vertices = np.array(region["vertices"])
-        ax.plot(*np.vstack((vertices, vertices[0])).T, color=color, linestyle=line)
-        left, right = vertices[:, 0].min(), vertices[:, 0].max()
-        ax.text(
-            (left + right) / 2,
-            23.86,
-            label,
-            ha="center",
-            va="center",
-            weight="bold",
-            fontsize=17,
-        )
-    ax.plot(
+        pattern = {
+            "facecolor": "none",
+            "edgecolor": color,
+            "hatch": hatch,
+            "linewidth": 0,
+        }
+        edge = {"facecolor": "none", "edgecolor": INK, "linewidth": 1}
+        ax.fill(*vertices.T, **pattern)
+        ax.fill(*vertices.T, **edge)
+        keys.append((Patch(**pattern), Patch(**edge)))
+    (points,) = ax.plot(
         *np.asarray(geometry["evaluated_parameter_points"]).T,
         "o",
         color=RED,
-        markerfacecolor="none",
+        markerfacecolor="white",
         markeredgewidth=2,
         markersize=8,
-        label="Evaluated",
     )
     ax.set(
-        xlabel="Hydrogen requested (t)",
-        ylabel="Water available (t)",
-        xlim=(0.43, 2.57),
+        xlabel=geometry["axes"][0],
+        ylabel=geometry["axes"][1],
+        xlim=(0.5, 2.5),
         xticks=[0.5, 1, 1.425, 2, 2.5],
         xticklabels=["0.5", "1", "1.425", "2", "2.5"],
-        ylim=(5, 29),
+        ylim=(6, 28),
+        yticks=[6, 10, 15, 20, 25, 28],
     )
-    ax.legend(loc="lower right", bbox_to_anchor=(0.97, 0.07))
+    ax.text(2.04, 10.6, "Insufficient water", ha="center", va="center", fontsize=15)
+    ax.legend(
+        [*keys, points],
+        ["Solar only", "Solar + wind", "Evaluated"],
+        ncols=3,
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.055),
+        handler_map={tuple: HandlerTuple(ndivide=1, pad=0)},
+    )
     return fig
 
 
@@ -272,6 +279,28 @@ def mobility_frontier():
     return fig
 
 
+def svg_axes(fig):
+    """Map the data limits onto the actual SVG, including constrained layout."""
+    width, height = fig.get_size_inches() * 72
+    panels = []
+    for ax in fig.axes:
+        box = ax.get_position()
+        bounds = (
+            box.x0 * width,
+            (1 - box.y1) * height,
+            box.width * width,
+            box.height * height,
+        )
+        panels.append(
+            {
+                "bounds": [round(float(value), 6) for value in bounds],
+                "x": list(ax.get_xlim()),
+                "y": list(ax.get_ylim()),
+            },
+        )
+    return {"viewBox": [0, 0, round(width, 6), round(height, 6)], "panels": panels}
+
+
 def export(fig, path):
     """Keep the background transparent across vector and raster formats."""
     for ax in fig.axes:
@@ -283,10 +312,12 @@ def export(fig, path):
         text.set_fontproperties(style)
     svg = path.with_suffix(".svg")
     fig.savefig(svg, metadata={"Date": None})
+    axes = svg_axes(fig)
     lines = svg.read_text(encoding="utf-8").splitlines()
     svg.write_text("\n".join(line.rstrip() for line in lines) + "\n", encoding="utf-8")
     fig.savefig(path.with_suffix(".pdf"), metadata={"CreationDate": None})
     fig.savefig(path.with_suffix(".png"), dpi=600)
+    return axes
 
 
 def main():
@@ -295,6 +326,7 @@ def main():
     parser.add_argument("output", type=Path)
     output = parser.parse_args().output
     output.mkdir(parents=True, exist_ok=True)
+    axes = {}
     with style_context(overrides=STYLE):
         for draw in (
             storage_inventory,
@@ -305,9 +337,13 @@ def main():
         ):
             fig = draw()
             try:
-                export(fig, output / draw.__name__)
+                axes[draw.__name__] = export(fig, output / draw.__name__)
             finally:
                 plt.close(fig)
+    (output / "plot_axes.json").write_text(
+        json.dumps(axes, indent=2) + "\n",
+        encoding="utf-8",
+    )
 
 
 if __name__ == "__main__":

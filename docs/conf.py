@@ -3,6 +3,7 @@
 # For the full list of built-in configuration values, see the documentation:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
+import json
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -360,6 +361,23 @@ def build_navigation(app, env):
     env.energia_resources = resources
 
 
+def homepage_plots():
+    """Embed saved values and axes once so the homepage also works offline."""
+    folder = Path(__file__).resolve().parent / "_static" / "frontpage"
+
+    def load(name):
+        return json.loads((folder / name).read_text(encoding="utf-8"))
+
+    plots = load("plot_axes.json")
+    for name, plot in plots.items():
+        if name == "hydrogen_regions":
+            geometry = load("hydrogen_regions-geometry.json")
+            plot["points"] = geometry["evaluated_parameter_points"]
+        else:
+            plot["data"] = load(f"{name}-data.json")
+    return plots
+
+
 def page_navigation(app, pagename, templatename, context, doctree):
     """Apply the shared header and the current section's navigation."""
     context["energia_navigation"] = _navigation
@@ -382,7 +400,9 @@ def page_navigation(app, pagename, templatename, context, doctree):
         else f'{section["title"]} navigation' if section else "More resources"
     )
     if pagename == app.config.root_doc:
+        context["plots"] = homepage_plots()
         app.add_css_file("frontpage/home.css")
+        app.add_js_file("frontpage/plots.js", loading_method="defer")
         app.add_js_file("frontpage/home.js", loading_method="defer")
     elif pagename == "tutorials/index":
         app.add_css_file("tutorials/landing.css", priority=900)

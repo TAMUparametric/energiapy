@@ -295,24 +295,24 @@
       "files": [
         {
           "name": "hydrogen_regions.svg",
-          "bytes": 37096,
-          "sha256": "0c6505fe245d93a6324d8b9ee3f0c429a2bf259e225cc066cfeb564590d9598a",
-          "source_export_sha256": "a77741bdfa390d709853e68ffba3de845e0ed47e8ce1f96b56aee419429c66dc",
-          "source_export_bytes": 37963
+          "bytes": 291437,
+          "sha256": "bc821f97ae57b79a4f262bbc03a68e533b33fd5840bbb96baf54238ffe93f653",
+          "source_export_sha256": "a2263f4be27249c6415f46d7a82bd06c4c05b1ac61578e083016cbb63a3e19f3",
+          "source_export_bytes": 297879
         },
         {
           "name": "hydrogen_regions.png",
-          "bytes": 218881,
-          "sha256": "dbb86d23f7e9d071640be6105d8a86498cf3152235b170c34a567415e648bf1f",
+          "bytes": 359638,
+          "sha256": "d08b44adc27177b654fdeb1a3d779b227deab3c47928d8a8910b048b3f6051f0",
           "pixels": [
             4320,
-            2400
+            2700
           ]
         },
         {
           "name": "hydrogen_regions.pdf",
-          "bytes": 17987,
-          "sha256": "a9b0d8c116ffd07da06adaab38fd36c53488870712599bd30d68c0e58132ae4d"
+          "bytes": 59426,
+          "sha256": "c0756acfd1d93682a20c0946c12a7463086100eb0f4b170b8bb2604c55a24b54"
         }
       ],
       "original_png_pixels": [
@@ -322,7 +322,7 @@
       "svg_contains_raster_images": false,
       "new_png_pixels": [
         4320,
-        2400
+        2700
       ],
       "png_dpi": [
         599.9988,
@@ -342,7 +342,15 @@
         "matplotlib": "3.11.2"
       },
       "evidence_sha256": "6ba81902a51faa94b111ebe048eec4679446f9afa2977be7d1a98312e31e4d5a",
-      "geometry_sha256": "9627d5b34a3d14a71fd4e23e98aa3636cd67dbbc907a7eea492fe041e35cd85e"
+      "geometry_sha256": "9627d5b34a3d14a71fd4e23e98aa3636cd67dbbc907a7eea492fe041e35cd85e",
+      "export_runtime": {
+        "script": "tools/frontpage_figures.py",
+        "python": "3.12.16",
+        "gana": "2.2.0",
+        "matplotlib": "3.11.2",
+        "numpy": "2.5.5",
+        "freetype": "2.14.3"
+      }
     }
   },
   "website_integration": "SVG trailing whitespace normalized without changing parsed elements, attributes, paths, or text. The recorded source export hashes refer to the SVGs before whitespace normalization.",
