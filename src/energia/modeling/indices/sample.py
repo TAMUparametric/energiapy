@@ -181,7 +181,7 @@ class Sample(_Hash, QuantityPlots):
             selected_positions(periods)
             domain = domain.edit({"periods": declared_scale(periods)})
         selection = family(*domain.I, make_new=True)
-        if not len(selection) or any(member is None for member in selection):
+        if len(selection) == 0 or any(member is None for member in selection):
             raise ValueError(error)
         return self._project(selection) if periods.parent is not None else selection
 
