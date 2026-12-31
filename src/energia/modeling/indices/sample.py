@@ -158,6 +158,16 @@ class Sample(_Hash, QuantityPlots):
         """Negative Control Response."""
         return self.aspect.sub(*self.index)
 
+    def _explicit_domain(self) -> bool:
+        """A passive selection cannot fill defaults or bind dependent samples."""
+        domain = self.domain
+        return (
+            domain.periods is not None
+            and domain.location is not None
+            and not domain.lag
+            and not domain.samples
+        )
+
     def __gana__(self) -> V:
         """Select an existing family without resolving defaults or creating rows."""
         name = ("x_" if self.report else "") + self.aspect.name
@@ -165,13 +175,7 @@ class Sample(_Hash, QuantityPlots):
         error = "Supply an already bound sample with explicit location and periods."
         domain = self.domain
         periods = domain.periods
-        if (
-            not isinstance(family, V)
-            or periods is None
-            or domain.location is None
-            or domain.lag
-            or domain.samples
-        ):
+        if not isinstance(family, V) or not self._explicit_domain():
             raise ValueError(error)
         if periods.parent is not None:
             selected_positions(periods)

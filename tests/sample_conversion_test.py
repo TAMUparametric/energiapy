@@ -54,3 +54,15 @@ def test_projection():
         assert len(selected) == 2
         assert selected[0] is model.program.capacity[offset + 1]
         assert selected[1] is model.program.capacity[offset + 3]
+
+
+def test_unknown_site_in_bound_family():
+    model = Model()
+    model.north, model.south = Location(), Location()
+    model.hour, model.plant = Periods(), Process()
+    model.plant.capacity(model.north, model.hour) <= 5
+    missing = model.plant.capacity(model.south, model.hour)
+    before = state(missing)
+    with pytest.raises(ValueError, match="bound"):
+        missing.__gana__()
+    assert state(missing) == before
