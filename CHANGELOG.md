@@ -14,6 +14,11 @@ with major releases reserved for fundamental changes to the modeling approach.
   industrial notebook to compare your own schedules.
 - Support Gana 2.2 while retaining the existing minimum for static plots.
 
+### Fixed
+- Size unpriced plants from peak hourly activity in the mobility notebook's
+  proposed design. Recheck the electricity and construction balances when
+  importing the annual solution with Gana 2.1.1 and later.
+
 ## [2.5.0] - 2026-12-27
 
 ### Migration
