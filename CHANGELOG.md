@@ -8,6 +8,10 @@ with major releases reserved for fundamental changes to the modeling approach.
 ## [Unreleased]
 
 ### Added
+- Explore all five homepage graphs in place. Compare schedules and shipments,
+  inspect the cost of reducing emissions and vary hydrogen demand and water
+  availability on the patterned dispatch map. Open each notebook’s native
+  Gana plot in the same example to inspect the underlying values.
 - Compare the industrial energy hub at two natural gas prices with
   `tools/industrial_dispatch.py` when Gana provides interactive HTML export.
   Explore the saved comparison in the plotting tutorial or run the

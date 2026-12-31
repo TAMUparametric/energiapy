@@ -283,30 +283,24 @@ html[data-theme="dark"] .ep-step span { opacity: .7; }
 .ep-app-list { margin-top: 32px; border-top: 1px solid var(--ep-rule); }
 .ep-app {
   display: grid;
-  grid-template-columns: 46% 1fr;
+  grid-template-columns: 49% minmax(0, 1fr);
   gap: 18px 46px;
   align-items: center;
   padding: 38px 0;
   border-bottom: 1px solid var(--ep-rule);
 }
-.ep-app:nth-child(even) { grid-template-columns: 1fr 46%; }
+.ep-app:nth-child(even) { grid-template-columns: minmax(0, 1fr) 49%; }
 .ep-app:nth-child(even) figure { order: 2; }
 #energia-page .ep-depth { grid-column: 1 / -1; font-size: 20px; line-height: 1.3; letter-spacing: .015em; color: var(--ep-blue); }
 .ep-app figure { min-width: 0; padding: 0; }
-#energia-page a.ep-figure-button {
-  display: block;
-  background: transparent;
-  text-decoration: none;
-  cursor: zoom-in;
-}
-#energia-page :is(.ep-result-figure, #ep-full-figure) {
+#energia-page .ep-result-figure {
   display: block;
   width: 100%;
   height: auto;
   background: transparent;
   filter: var(--ep-plot-filter, none);
 }
-.ep-app figcaption { font-family: var(--main-font); font-size: 13px; line-height: 1.45; color: var(--ep-muted); margin-top: 10px; padding: 0; }
+.ep-app figcaption { font-family: var(--main-font); font-size: 15px; line-height: 1.45; color: var(--ep-muted); margin-top: 10px; padding: 0; }
 #energia-page .ep-app-copy h4 { font-size: 31px; line-height: 1.12; letter-spacing: -.5px; margin-bottom: 12px; }
 #energia-page .ep-app-copy p { font-size: 17px; line-height: 1.5; margin-bottom: 14px; }
 .ep-case-link {
@@ -320,33 +314,144 @@ html[data-theme="dark"] .ep-step span { opacity: .7; }
 }
 .ep-case-link svg { flex: none; width: 1.15em; height: 1.4em; }
 
-/* Vector figures stay sharp at a readable width, including on narrow screens. */
-#ep-figure-dialog {
-  color: var(--ep-ink);
-  background: var(--ep-paper);
-  border: 1px solid var(--ep-rule);
-  max-width: calc(100vw - 30px);
-  width: min(1120px, calc(100vw - 30px));
-  max-height: 92dvh;
-  padding: 22px;
-  box-shadow: 0 12px 55px #0004;
+/* The complete Gana export opens within the same example. */
+.ep-app > iframe { grid-column: 1 / -1; width: 100%; height: min(86vh, 780px); border: 1px solid var(--ep-rule); }
+#energia-page .ep-inspect {
+  grid-area: 1 / 1 / 2 / -1;
+  justify-self: end;
+  color: var(--ep-blue);
+  background: none;
+  border: 0;
+  padding: 5px 0;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-#ep-figure-dialog::backdrop { background: #0e152bb5; }
-#ep-figure-dialog form {
-  display: flex;
+#energia-page .ep-app .ep-depth { grid-row: 1; padding-right: 140px; }
+@media screen {
+  .ep-app:has(iframe:not([hidden])) :is(figure, .ep-app-copy) { display: none; }
+}
+@container (max-width: 475px) {
+  #energia-page .ep-app .ep-depth { padding-right: 0; padding-bottom: 0; }
+  #energia-page .ep-inspect { grid-area: 2 / 1; justify-self: start; margin-bottom: 8px; }
+}
+@media print {
+  .ep-app > iframe, .ep-inspect { display: none !important; }
+}
+
+/* Inline graph controls */
+.ep-plot { position: relative; touch-action: pan-y pinch-zoom; }
+.ep-app:has(.ep-plot-controls:not([hidden])) .ep-plot { cursor: crosshair; }
+.ep-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.ep-overlay path { stroke: var(--ep-blue); stroke-width: 1.1; stroke-dasharray: 4 3; fill: none; }
+.ep-overlay .ep-point { stroke: var(--ep-paper); stroke-width: 1.7; fill: var(--ep-ink); }
+.ep-overlay .ep-miss { fill: var(--ep-red); }
+.ep-overlay .ep-selection {
+  fill: var(--ep-blue);
+  fill-opacity: 0.085;
+  stroke: var(--ep-blue);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 2;
+}
+.ep-plot-controls { container-type: inline-size; margin-top: 15px; font-size: 16px; }
+.ep-plot-controls button {
+  font: inherit;
+  line-height: 1.2;
+  min-height: 32px;
+  min-width: 33px;
+  padding: 5px 8px;
+  color: var(--ep-blue);
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+}
+.ep-plot-controls button[aria-pressed="true"] {
+  background: var(--ep-blue);
+  color: var(--ep-paper);
+  font-weight: 700;
+}
+.ep-plot-controls button:hover { border-color: var(--ep-blue); }
+.ep-choices, .ep-picks, .ep-presets { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.ep-choices { justify-content: center; gap: 6px 15px; }
+.ep-picks, .ep-presets { justify-content: center; }
+.ep-picks { border-bottom: 1px solid var(--ep-rule); padding-bottom: 3px; }
+.ep-choices b { font-size: 16px; }
+.ep-presets { border-top: 1px solid var(--ep-rule); margin-top: 12px; padding-top: 10px; gap: 6px; }
+.ep-presets button { font-size: 15px; }
+.ep-parameter {
+  display: grid;
   align-items: center;
-  gap: 20px;
-  justify-content: space-between;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--ep-rule);
-  margin-bottom: 16px;
+  grid-template-columns: 106px 1fr 80px;
+  gap: 12px;
+  margin-bottom: 8px;
 }
-#energia-page #ep-figure-dialog-title { font-size: 25px; letter-spacing: 0; }
-#ep-figure-dialog button { color: inherit; background: transparent; border: 1px solid var(--ep-muted); white-space: nowrap; padding: 6px 10px; font-size: 15px; }
-.ep-figure-scroll { max-height: calc(86dvh - 135px); overflow: auto; overscroll-behavior: contain; }
-#ep-full-figure { min-width: 640px; max-width: none; margin: auto; }
-.ep-figure-scroll:focus-visible { outline: 2px solid var(--ep-blue); outline-offset: 3px; }
-#energia-page #ep-full-caption { font-size: 16px; line-height: 1.4; margin-top: 16px; }
+.ep-parameter input {
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+  appearance: auto;
+  accent-color: var(--ep-blue);
+  color: var(--ep-ink);
+  cursor: pointer;
+}
+.ep-parameter input[type="number"] {
+  border: 1px solid var(--ep-rule);
+  background: transparent;
+  border-radius: 4px;
+  padding: 5px 2px 4px 4px;
+  text-align: right;
+  cursor: text;
+}
+.ep-parameter input:focus-visible { outline: 2px solid var(--ep-blue); outline-offset: 2px; }
+.ep-readout {
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 18px 0 15px;
+  padding: 12px 0 10px;
+  border-block: 1px solid var(--ep-rule);
+  font-variant-numeric: tabular-nums;
+}
+.ep-readout strong { font-size: 18px; color: var(--ep-blue); display: block; margin-bottom: 5px; }
+.ep-readout .ep-shortage { color: var(--ep-red); }
+.ep-readout table { width: 100%; border-spacing: 0; line-height: 1.45; }
+.ep-readout :is(td, th) { font-weight: 400; text-align: right; vertical-align: baseline; padding: 2px 0; }
+.ep-readout th:first-child { text-align: left; }
+.ep-readout thead th { color: var(--ep-muted); font-size: 15px; }
+.ep-readout td { padding-left: 10px; }
+.ep-readout .ep-service th { border-top: 1px solid var(--ep-rule); padding-top: 5px; font-weight: 700; }
+.ep-readout small { display: block; margin-top: 5px; color: var(--ep-body); font-size: 15px; }
+
+@container (max-width: 730px) {
+  .ep-app, .ep-app:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 28px 0; }
+  .ep-app-copy, .ep-app figure { display: contents; }
+  .ep-app h3 { order: 0; padding-bottom: 10px; }
+  .ep-app-copy h4 { order: 1; }
+  .ep-app-copy p { order: 2; }
+  .ep-plot { order: 3; margin-top: 4px; }
+  .ep-plot-controls { order: 4; margin-top: 12px; }
+  .ep-readout { order: 5; margin: 10px 0 8px; padding: 8px 0; }
+  .ep-app figcaption { order: 6; margin: 4px 0 14px; }
+  .ep-app .ep-case-link { order: 7; }
+}
+@container (max-width: 440px) {
+  .ep-picks, .ep-presets { gap: 2px; }
+  .ep-plot-controls button { font-size: 15px; padding: 4px 5px; min-width: 29px; }
+  .ep-presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ep-parameter { grid-template-columns: 98px minmax(0, 1fr) 80px; gap: 6px; }
+  .ep-choices { gap: 6px; }
+}
+@media print {
+  .ep-plot-controls, .ep-readout, .ep-overlay, .ep-section-head .pst-js-only { display: none !important; }
+  .ep-app { break-inside: avoid; }
+  #energia-page .ep-result-figure { filter: none; }
+}
 
 /* Closing links and package family */
 .ep-close { padding: 70px 20px 66px; text-align: center; }
@@ -517,17 +622,10 @@ html[data-theme="dark"] .ep-step span { opacity: .7; }
   .ep-types { font-size: 10px; }
   .ep-questions h3 { font-size: 23px; }
   .ep-questions { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
-  .ep-app, .ep-app:nth-child(even) { grid-template-columns: 1fr; padding: 29px 0 33px; }
-  .ep-app:nth-child(even) figure { order: 0; }
   .ep-close { padding-top: 42px; padding-bottom: 37px; }
   #energia-page .ep-close h2 { max-width: 300px; }
   #energia-page .ep-close .ep-button { padding-inline: 29px; }
   .ep-learning { margin-top: 32px; }
-  #ep-figure-dialog { padding: 13px; max-width: calc(100vw - 20px); max-height: 95dvh; }
-  #energia-page #ep-figure-dialog-title { font-size: 21px; }
-  #ep-figure-dialog form { gap: 13px; }
-  .ep-figure-scroll { max-height: max(140px, calc(83dvh - 140px)); }
-  #energia-page #ep-full-caption { font-size: 14px; }
   .ep-partners { grid-template-columns: 1fr; gap: 28px; padding: 33px 0; }
   #energia-page .ep-partners a { gap: 10px; font-size: 22px; }
   .ep-partners a + a { border: 0; }

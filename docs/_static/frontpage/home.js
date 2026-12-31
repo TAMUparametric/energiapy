@@ -177,30 +177,4 @@
 
   select(0, false);
   new ResizeObserver(drawNetwork).observe(network);
-
-  // Figure links open the vector export when a dialog isn't available.
-  const dialog = document.getElementById("ep-figure-dialog");
-  if (dialog.showModal) {
-    const full = document.getElementById("ep-full-figure");
-    document.querySelectorAll(".ep-figure-button").forEach(link => {
-      link.setAttribute("aria-haspopup", "dialog");
-      link.addEventListener("click", event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        const article = link.closest("article");
-        const image = article.querySelector("img");
-        full.src = image.src;
-        full.alt = image.alt;
-        full.width = Number(image.getAttribute("width"));
-        full.height = Number(image.getAttribute("height"));
-        document.getElementById("ep-figure-dialog-title").textContent = article.querySelector("h3").textContent;
-        document.getElementById("ep-full-caption").textContent = article.querySelector("figcaption").textContent;
-        dialog.showModal();
-        full.parentElement.scrollTo(0, 0);
-      });
-    });
-    dialog.addEventListener("click", event => {
-      if (event.target === dialog) dialog.close();
-    });
-  }
 })();
