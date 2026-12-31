@@ -172,3 +172,13 @@ documented modules, classes, and functions.
    :nosignatures:
 
    energia
+
+Converting bound samples
+------------------------
+
+``sample.__gana__()`` selects existing variables for an explicit site or link
+and time domain. It leaves the original domain unchanged. Bind the family
+first. Unresolved, lagged and nested
+selections raise an error. A sample expression returns its existing
+algebra. Conversion does not register comparisons. Building the original
+expression through sample arithmetic can declare variables.
