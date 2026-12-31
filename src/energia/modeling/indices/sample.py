@@ -163,7 +163,7 @@ class Sample(_Hash, QuantityPlots):
         domain = self.domain
         return (
             domain.periods is not None
-            and domain.location is not None
+            and domain.space is not None
             and not domain.lag
             and not domain.samples
         )
@@ -172,14 +172,15 @@ class Sample(_Hash, QuantityPlots):
         """Select an existing family without resolving defaults or creating rows."""
         name = ("x_" if self.report else "") + self.aspect.name
         family = vars(self.program).get(name)
-        error = "Supply an already bound sample with explicit location and periods."
+        error = "Supply an already bound sample with explicit site or link and periods."
         domain = self.domain
         periods = domain.periods
         if not isinstance(family, V) or not self._explicit_domain():
             raise ValueError(error)
         if periods.parent is not None:
             selected_positions(periods)
-            domain = domain.edit({"periods": declared_scale(periods)})
+        # Domain.I is cached. Resolve it on a temporary domain even on failure.
+        domain = domain.edit({"periods": declared_scale(periods)})
         selection = family(*domain.I, make_new=True)
         if len(selection) == 0 or any(member is None for member in selection):
             raise ValueError(error)
