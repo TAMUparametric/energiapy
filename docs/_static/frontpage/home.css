@@ -314,6 +314,31 @@ html[data-theme="dark"] .ep-step span { opacity: .7; }
 }
 .ep-case-link svg { flex: none; width: 1.15em; height: 1.4em; }
 
+/* The complete Gana export opens within the same example. */
+.ep-app > iframe { grid-column: 1 / -1; width: 100%; height: min(86vh, 780px); border: 1px solid var(--ep-rule); }
+#energia-page .ep-inspect {
+  grid-area: 1 / 1 / 2 / -1;
+  justify-self: end;
+  color: var(--ep-blue);
+  background: none;
+  border: 0;
+  padding: 5px 0;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#energia-page .ep-app .ep-depth { grid-row: 1; padding-right: 140px; }
+@media screen {
+  .ep-app:has(iframe:not([hidden])) :is(figure, .ep-app-copy) { display: none; }
+}
+@container (max-width: 475px) {
+  #energia-page .ep-app .ep-depth { padding-right: 0; padding-bottom: 0; }
+  #energia-page .ep-inspect { grid-area: 2 / 1; justify-self: start; margin-bottom: 8px; }
+}
+@media print {
+  .ep-app > iframe, .ep-inspect { display: none !important; }
+}
+
 /* Inline graph controls */
 .ep-plot { position: relative; touch-action: pan-y pinch-zoom; }
 .ep-app:has(.ep-plot-controls:not([hidden])) .ep-plot { cursor: crosshair; }

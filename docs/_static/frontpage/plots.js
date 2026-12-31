@@ -40,19 +40,26 @@
     };
   }
 
-  // All five figures have linear axes. SVG y increases down the page.
-  function scale({ bounds, x, y }) {
-    const [left, top, width, height] = bounds;
-    const bottom = top + height;
-    const dx = width / (x[1] - x[0]);
-    const dy = height / (y[1] - y[0]);
+  // Gana records panel bounds and observation positions as fractions of its SVG.
+  function scale(panel, {width, height}) {
+    const [u, v, w, h] = panel.bounds;
+    const left = u * width, top = v * height, bottom = (v + h) * height;
+    const axis = {
+      left, top, bottom, height: h * height,
+      contains: (x, y) => x >= left && x <= left + w * width && y >= top && y <= bottom,
+    };
+    if (panel.positions) {
+      const positions = panel.positions.map(p => p * width);
+      return {...axis, positions, nearest: x => nearest(positions, x)};
+    }
+    const [[xmin, xmax], [ymin, ymax]] = panel.limits;
+    const dx = w * width / (xmax - xmin), dy = h * height / (ymax - ymin);
     return {
-      left, top, height, bottom, dx,
-      contains: (u, v) => u >= left && u <= left + width && v >= top && v <= bottom,
-      px: value => left + (value - x[0]) * dx,
-      py: value => bottom - (value - y[0]) * dy,
-      x: u => x[0] + (u - left) / dx,
-      y: v => y[0] + (bottom - v) / dy,
+      ...axis, points: panel.points,
+      px: x => left + (x - xmin) * dx,
+      py: y => bottom - (y - ymin) * dy,
+      x: x => xmin + (x - left) / dx,
+      y: y => ymin + (bottom - y) / dy,
     };
   }
 
@@ -63,9 +70,13 @@
     svg.append(node);
   }
 
-  function bar(svg, axis, x, fraction) {
-    const width = fraction * axis.dx;
-    marker(svg, "rect", { x: axis.px(x) - width / 2, y: axis.top, width, height: axis.height }, "ep-selection");
+  function bar(svg, axis, index) {
+    const width = .8 * (axis.positions[1] - axis.positions[0]);
+    marker(svg, "rect", { x: axis.positions[index] - width / 2, y: axis.top, width, height: axis.height }, "ep-selection");
+  }
+
+  function cursor(svg, axis, index) {
+    marker(svg, "path", {d: `M${axis.positions[index]} ${axis.top}V${axis.bottom}`});
   }
 
   function track({ surface, svg, axes }, inspect) {
@@ -129,17 +140,14 @@
     }
     const select = choices(plot, "Hour ending", hours, hours.length - 1, i => {
       title.textContent = i ? "End of hour " + hours[i] : "Initial inventory";
-      const x = axis.px(hours[i]);
+      cursor(svg, axis, i);
       const cases = [data.empty, data.reserve];
-      const levels = new Set(cases.map(c => axis.py(value(c, i, "Inventory"))));
-      marker(svg, "path", {d: `M${x} ${Math.min(...levels)}V${axis.bottom}`});
-      for (const cy of levels) marker(svg, "circle", { cx: x, cy, r: 3 }, "ep-point");
       fields.forEach((field, j) => {
         const values = cases.map(c => value(c, i, field));
         rows[j](...values.map(v => v === null ? "—" : fmt(v)));
       });
     });
-    track(plot, (panel, u) => select(nearest(hours, panel.x(u))));
+    track(plot, (panel, u) => select(panel.nearest(u)));
   }
 
   function dispatch(plot) {
@@ -156,18 +164,13 @@
       rows.push([results.row("User demand"), data.loads[service], data.loads[service]]);
     }
     add(readout, "small", `Four-hour costs are ${currency.format(data.low.cost)} and ${currency.format(data.high.cost)} CU, respectively.`);
-    // The two prices share hours 1–4, with one empty position between them.
     const hours = data.hours;
-    const shifted = hours.map(hour => hour + hours.length + 1);
     const select = choices(plot, "Hour", hours, 1, i => {
       title.textContent = "Hour " + hours[i] + " · Energy in MWh";
-      for (const panel of axes) {
-        bar(svg, panel, hours[i], .82);
-        bar(svg, panel, shifted[i], .82);
-      }
+      for (const panel of axes) bar(svg, panel, i);
       for (const [set, low, high] of rows) set(fmt(low[i]), fmt(high[i]));
     });
-    track(plot, (panel, u) => select(nearest([...hours, ...shifted], panel.x(u)) % hours.length));
+    track(plot, (panel, u) => select(panel.nearest(u)));
   }
 
   function shipments(plot) {
@@ -179,7 +182,7 @@
     const routes = ["Rail only", "Rail + grid"];
     const select = choices(plot, "Route", routes, 1, i => {
       title.textContent = routes[i];
-      for (const panel of axes) bar(svg, panel, i, .76);
+      for (const panel of axes) bar(svg, panel, i);
       const get = name => scenarios.values[i][scenarios.columns.indexOf(name)];
       houston(fmt(get("houston rail")), fmt(get("houston grid")));
       sanDiego(fmt(get("san_diego rail")), fmt(get("san_diego grid")));
@@ -187,7 +190,7 @@
       loss(fmt(get("Hydrogen lost (tonnes)")), fmt(get("Grid losses (MWh)")));
       cost.textContent = "Daily cost of the system is " + currency.format(get("Daily cost")) + " CU.";
     });
-    track(plot, (panel, u) => select(nearest([0, 1], panel.x(u))));
+    track(plot, (panel, u) => select(panel.nearest(u)));
   }
 
   function mobility(plot) {
@@ -198,18 +201,16 @@
     const labels = data.plotted_x.map(x => Number(x.toFixed(2)) + "%");
     const select = choices(plot, "GWP reduction", labels, 5, i => {
       title.textContent = i ? labels[i] + " reduction in GWP" : "Least-cost design";
-      const cx = axis.px(data.plotted_x[i]), cy = axis.py(data.plotted_y[i]);
-      marker(svg, "path", {d: `M${cx} ${cy}V${axis.bottom}`});
-      marker(svg, "circle", {cx, cy, r: 5}, "ep-point");
+      cursor(svg, axis, i);
       cost(fmt(data.plotted_y[i]) + " billion USD");
       delta(fmt(data.plotted_y[i] - data.plotted_y[0]) + " billion USD");
       emissions(fmt(data.table.values[i][1]) + " Mt CO₂e");
     });
-    track(plot, (panel, u) => select(nearest(data.plotted_x, panel.x(u))));
+    track(plot, (panel, u) => select(panel.nearest(u)));
   }
 
   function hydrogen(plot) {
-    const { title, readout, controls, axes: [axis], svg, points } = plot;
+    const { title, readout, controls, axes: [axis], svg } = plot;
     const results = table(readout);
     const required = results.row("Water required"), balance = results.row("Water surplus (+) or deficit (−)");
     const solar = results.row("Solar generation"), wind = results.row("Wind generation");
@@ -262,9 +263,9 @@
       input.addEventListener("blur", () => { input.value = slider.value; });
     }
     for (const b of presets) b.addEventListener("click", () => update(Number(b.dataset.demand), Number(b.dataset.water)));
-    const targets = [...points, [1.425, 12.825]];
+    const targets = [...axis.points, [1.425, 12.825]];
     track(plot, (panel, u, v) => {
-      const hit = targets.find(([h, w]) => Math.hypot(panel.px(h) - u, panel.py(w) - v) < 6);
+      const hit = targets.find(([h, w]) => Math.hypot(panel.px(h) - u, panel.py(w) - v) < 11);
       if (hit) update(...hit);
       else update(panel.x(u), panel.y(v));
     });
@@ -276,9 +277,18 @@
   for (const article of document.querySelectorAll("#ep-applications [data-plot]")) {
     const name = article.dataset.plot;
     const controls = article.querySelector(".ep-plot-controls"), readout = article.querySelector(".ep-readout");
+    const svg = article.querySelector(".ep-overlay");
+    const button = article.querySelector(".ep-inspect"), frame = article.querySelector("iframe");
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      if (!frame.src) frame.src = frame.dataset.src;
+      frame.hidden = !frame.hidden;
+      button.setAttribute("aria-expanded", String(!frame.hidden));
+      button.textContent = frame.hidden ? "Inspect plot data" : "Back to example";
+    });
     inspectors[name]({
-      ...plots[name], axes: plots[name].panels.map(scale),
-      surface: article.querySelector(".ep-plot"), svg: article.querySelector(".ep-overlay"),
+      ...plots[name], axes: plots[name].panels.map(panel => scale(panel, svg.viewBox.baseVal)),
+      surface: article.querySelector(".ep-plot"), svg,
       controls, readout, title: add(readout, "strong"),
     });
     controls.hidden = readout.hidden = false;
