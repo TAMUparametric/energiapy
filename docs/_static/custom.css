@@ -202,3 +202,23 @@ code, pre { font-family: var(--mono-font); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Use the static comparison in print and in browsers without scripting. */
+.plot-example { container-type: inline-size; }
+.plot-example iframe { display: none; }
+@media screen and (scripting: enabled) {
+  .plot-example .plot-still { display: none; }
+  .plot-example iframe {
+    display: block;
+    width: 100%;
+    height: calc(75cqw + 690px);
+    border: 0;
+  }
+  /* The viewer puts its table beside the charts at 960px. */
+  @container (min-width: 960px) {
+    .plot-example iframe { height: 690px; }
+  }
+  @container (max-width: 320px) {
+    .plot-example iframe { height: 1060px; }
+  }
+}
