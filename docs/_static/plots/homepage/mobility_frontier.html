@@ -228,9 +228,10 @@ aside {position:fixed; background:white; border:1px solid #bbcbd5; max-width:94v
 
   // Work in fractions of the displayed axes, independent of physical units.
   function fraction(map, point) {
-    return map.limits.map(([a, b], j) => (point[j] - a) / (b - a));
+    return map.limits.map(([a, b], j) => (point.at(j) - a) / (b - a));
   }
 
+  const edgeTolerance = 1 / (10 ** 10);
   function covers(vertices, [x, y]) {
     let inside = false;
     let [a, b] = vertices.at(-1);
@@ -239,7 +240,7 @@ aside {position:fixed; background:white; border:1px solid #bbcbd5; max-width:94v
       const length = dx*dx + dy*dy;
       const t = length ? Math.min(1, Math.max(0, ((x-a)*dx + (y-b)*dy) / length)) : 0;
       // Include closed edges, clipped segments and single-point contacts.
-      if (Math.hypot(x-a-t*dx, y-b-t*dy) <= 1e-10) return true;
+      if (Math.hypot(x-a-t*dx, y-b-t*dy) <= edgeTolerance) return true;
       if ((b > y) !== (v > y) && x < a + (y-b)*dx/dy) inside = !inside;
       a = u;
       b = v;
@@ -259,7 +260,7 @@ aside {position:fixed; background:white; border:1px solid #bbcbd5; max-width:94v
     const heading = [cases.length > 1 ? cases.at(map.case).name : "", map.panel].filter(Boolean);
     if (heading.length) add(panel, "b", heading.join(" · "));
     const inputs = map.limits.map(([a, b], j) => {
-      const input = add(add(panel, "label", map.labels[j]), "input");
+      const input = add(add(panel, "label", map.labels.at(j)), "input");
       input.type = "number";
       input.step = "any";
       input.min = Math.min(a, b);
@@ -268,7 +269,7 @@ aside {position:fixed; background:white; border:1px solid #bbcbd5; max-width:94v
       input.oninput = () => {
         if (inputs.every(el => el.validity.valid)) map.move(inputs.map(el => el.valueAsNumber), input);
       };
-      input.onblur = () => { input.value = map.point[j]; };
+      input.onblur = () => { input.value = map.point.at(j); };
       return input;
     });
     const graph = figures.at(map.case).querySelector(".graph");
@@ -284,7 +285,7 @@ aside {position:fixed; background:white; border:1px solid #bbcbd5; max-width:94v
     result.setAttribute("aria-live", "polite");
     map.move = (point, editing) => {
       map.point = point;
-      inputs.forEach((el, j) => { if (el !== editing) el.value = point[j]; });
+      inputs.forEach((el, j) => { if (el !== editing) el.value = point.at(j); });
       const [x, y] = fraction(map, point);
       marker.style.left = (100 * (left + x*width)) + "%";
       marker.style.top = (100 * (top + (1-y)*height)) + "%";
@@ -305,13 +306,13 @@ aside {position:fixed; background:white; border:1px solid #bbcbd5; max-width:94v
         hit = point;
       }
     }
-    return hit ?? map.limits.map(([a, b], j) => a + [x, y][j]*(b-a));
+    return hit ?? map.limits.map(([a, b], j) => a + [x, y].at(j)*(b-a));
   }
 
   function describe(row, i, rows) {
     if (row.regions) {
       add(tip, "b", membership(row, i));
-      row.labels.forEach((name, j) => add(tip, "div", name + " " + format(i[j])));
+      row.labels.forEach((name, j) => add(tip, "div", name + " " + format(i.at(j))));
       return;
     }
     add(tip, "b", row.xlabel + " " + row.x.at(i));
