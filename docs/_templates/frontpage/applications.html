@@ -1,16 +1,38 @@
 {% macro application(title, doc, model, image, width, height, alt, caption, heading, description) %}
-  {% set src = assets ~ image ~ '.svg' %}
-  <article class="ep-app" aria-labelledby="ep-{{ image }}">
+  {% set src = pathto('_static/plots/homepage/' ~ image, 1) %}
+  <article class="ep-app" data-plot="{{ image }}" aria-labelledby="ep-{{ image }}">
     <h3 class="ep-depth" id="ep-{{ image }}">{{ title }}</h3>
+    <button type="button" class="ep-inspect" hidden aria-expanded="false" aria-controls="ep-view-{{ image }}">Inspect plot data</button>
+    <iframe id="ep-view-{{ image }}" hidden title="{{ model }} — interactive plot" sandbox="allow-scripts" data-src="{{ src }}.html"></iframe>
     <figure>
-      <a class="ep-figure-button" href="{{ src }}" aria-label="Open full-size figure. {{ alt }}">
-        <img class="ep-result-figure" loading="lazy" alt="{{ alt }}" src="{{ src }}" width="{{ width }}" height="{{ height }}">
-      </a>
+      <div class="ep-plot">
+        <img class="ep-result-figure" loading="lazy" alt="{{ alt }}" src="{{ src }}.svg" width="{{ width }}" height="{{ height }}">
+        <svg class="ep-overlay" aria-hidden="true" viewBox="0 0 {{ width }} {{ height }}"></svg>
+      </div>
+      <div class="ep-plot-controls" hidden>
+        {% if image == 'hydrogen_regions' %}
+          {% for key, label, lower, upper, initial in [('demand', 'Hydrogen (t)', 0.5, 2.5, 2), ('water', 'Water (t)', 6, 28, 22)] %}
+            <div class="ep-parameter">
+              <label for="ep-{{ key }}">{{ label }}</label>
+              {% for kind in ['range', 'number'] %}
+                <input id="ep-{{ key }}{{ '-slider' if kind == 'range' else '' }}" type="{{ kind }}"
+                       aria-label="{{ label }}" min="{{ lower }}" max="{{ upper }}" step="0.001" value="{{ initial }}">
+              {% endfor %}
+            </div>
+          {% endfor %}
+          <div class="ep-presets" role="group" aria-label="Hydrogen examples">
+            {% for name, demand, water in [('Solar only', 0.75, 9), ('Solar limit', 1.425, 12.825), ('Solar + wind', 2, 22), ('Water shortage', 2, 17)] %}
+              <button type="button" data-demand="{{ demand }}" data-water="{{ water }}">{{ name }}</button>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
       <figcaption>{{ caption }}</figcaption>
     </figure>
     <div class="ep-app-copy">
       <h4>{{ heading }}</h4>
       <p>{{ description }}</p>
+      <div class="ep-readout" role="status" aria-atomic="true" hidden></div>
       <a class="ep-case-link" href="{{ pathto(cases ~ doc) }}">
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"
              stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
@@ -23,21 +45,27 @@
 {% endmacro %}
 
 <section aria-labelledby="ep-applications-title" class="ep-section" id="ep-applications">
-  <h2 id="ep-applications-title">Bigger questions,<br>for a better tomorrow.</h2>
+  <div class="ep-section-head">
+    <h2 id="ep-applications-title">Bigger questions,<br>for a better tomorrow.</h2>
+    <p>All five graphs were generated natively in Energia using Gana’s plotting API.
+      <span class="pst-js-only">Hover or tap to explore each one.</span>
+    </p>
+  </div>
+  <script type="application/json" id="ep-plot-data">{{ plots | tojson }}</script>
   <div class="ep-app-list" id="visualization">
     {{ application(
         "Design Your Future", "storage_chronology", "Storage and terminal reserve",
         "storage_inventory", 640, 360,
         "Both battery schedules coincide through hour five. At hour six, one ends empty and the other holds 3 MWh. Capacity is 8 MWh.",
-        "How a final reserve changes the battery schedule over six hours.",
+        "The battery starts empty and can store up to 8 MWh.",
         "Store electricity for later.",
         "When should a battery charge, and what should remain at the end? Meet demand over six hours while preserving a final reserve."
     ) }}
     {{ application(
         "Integrated Process Systems", "industrial_energy_hub", "Electricity, heat and cooling",
-        "industrial_dispatch", 720, 670,
+        "industrial_dispatch", 720, 780,
         "Three rows compare four hours of electricity, heat and cooling supply at gas prices of 25 and 90 currency units per MWh.",
-        "Circles mark demand from users. The chillers consume the extra electricity and heat.",
+        "Circles mark demand from users. Gas prices are in CU/MWh. The chillers consume the extra electricity and heat.",
         "Supply heat, power<br>and cooling together.",
         "Coordinate combined heat and power, a boiler and two kinds of chillers. Compare their operation as fuel prices change."
     ) }}
@@ -45,17 +73,17 @@
         "Connect Regions", "multilocation_hydrogen", "Multi-location hydrogen supply",
         "regional_shipments", 720, 360,
         "Daily hydrogen and electricity shipments from Houston and San Diego to New York, comparing rail only with rail plus grid transmission.",
-        "Supply New York’s electricity demand by rail hydrogen, grid electricity, or both.",
+        "The bars show daily shipments from each city before transport losses.",
         "Bring production<br>and demand together.",
         "New York needs electricity. Generate it in Houston or San Diego and send it through the grid, or produce hydrogen, ship it by rail and convert it back to electricity in a fuel cell. Account for losses along each route."
     ) }}
     {{ application(
         "Hedge Against Uncertainty", "parametric_hydrogen", "Multiparametric hydrogen production",
-        "hydrogen_regions", 720, 400,
-        "Solar alone supplies the 0.75 t hydrogen request. Above 1.425 t, including the 2 t request, the plant also needs wind power.",
-        "Each tonne of hydrogen needs 9 t of water. Requests above 1.425 t require wind generation.",
-        "Return to hydrogen.<br>Let the request change.",
-        "Now vary hydrogen demand and water availability. Find dispatch rules across both ranges, and identify requests the system cannot meet."
+        "hydrogen_regions", 720, 450,
+        "Blue stripes show solar alone. Green dots show solar plus wind. The unfilled area below the sloping boundary has insufficient water.",
+        "Region 1 uses solar alone. Region 2 also needs wind. The circles mark the two requests evaluated in the notebook.",
+        "When does hydrogen production need wind?",
+        "Solar can supply 75 MWh, enough for 1.425 t of hydrogen. Each tonne of hydrogen also needs 9 t of water."
     ) }}
     {{ application(
         "Compare Mobility Options", "materials_mobility_nexus", "Energy, materials and mobility",
@@ -66,12 +94,4 @@
         "How does a tighter limit on GWP change the vehicles we build, the materials we use and the electricity we generate?"
     ) }}
   </div>
-  <dialog aria-labelledby="ep-figure-dialog-title" aria-describedby="ep-full-caption" id="ep-figure-dialog">
-    <form method="dialog">
-      <h2 id="ep-figure-dialog-title"></h2>
-      <button aria-label="Close figure" type="submit" autofocus>Close ×</button>
-    </form>
-    <div class="ep-figure-scroll" tabindex="0"><img alt="" id="ep-full-figure"></div>
-    <p id="ep-full-caption"></p>
-  </dialog>
 </section>

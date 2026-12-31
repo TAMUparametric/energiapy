@@ -33,3 +33,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/docs-browser" --no-save playwright@1.62.1
           "$RUNNER_TEMP/docs-browser/node_modules/.bin/playwright" install --with-deps chromium
           NODE_PATH="$RUNNER_TEMP/docs-browser/node_modules" node docs/_shared/browser-check.cjs "$RUNNER_TEMP/html"
+      - name: Check interactive homepage figures
+        run: NODE_PATH="$RUNNER_TEMP/docs-browser/node_modules" node tests/homepage_plots.cjs "$RUNNER_TEMP/html"
+      - name: Check the native notebook viewers
+        run: NODE_PATH="$RUNNER_TEMP/docs-browser/node_modules" node tests/homepage_native.cjs "$RUNNER_TEMP/html"

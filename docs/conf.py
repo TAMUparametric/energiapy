@@ -3,6 +3,8 @@
 # For the full list of built-in configuration values, see the documentation:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
+import base64
+import json
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -360,6 +362,29 @@ def build_navigation(app, env):
     env.energia_resources = resources
 
 
+def homepage_plots(app):
+    """Reuse each interactive export's actual SVG and inspection coordinates."""
+    static = Path(app.srcdir) / "_static"
+    output = Path(app.outdir) / "_static" / "plots" / "homepage"
+    output.mkdir(parents=True, exist_ok=True)
+    plots = {}
+    for path in sorted((static / "plots" / "homepage").glob("*.html")):
+        html = path.read_text(encoding="utf-8")
+        image = html.split('src="data:image/svg+xml;base64,', 1)[1].split('"', 1)[0]
+        payload = html.split('<script type="application/json">', 1)[1].split("</script>", 1)[0]
+        (case,) = json.loads(payload)["cases"]
+        (output / f"{path.stem}.svg").write_bytes(base64.b64decode(image, validate=True))
+        panels = {}
+        for row in case["rows"]:
+            panels.setdefault(tuple(row["bounds"]), row)
+        plot = {"panels": list(panels.values())}
+        if path.stem != "hydrogen_regions":
+            extra = static / "frontpage" / f"{path.stem}-data.json"
+            plot["data"] = json.loads(extra.read_text(encoding="utf-8"))
+        plots[path.stem] = plot
+    return plots
+
+
 def page_navigation(app, pagename, templatename, context, doctree):
     """Apply the shared header and the current section's navigation."""
     context["energia_navigation"] = _navigation
@@ -382,7 +407,9 @@ def page_navigation(app, pagename, templatename, context, doctree):
         else f'{section["title"]} navigation' if section else "More resources"
     )
     if pagename == app.config.root_doc:
+        context["plots"] = homepage_plots(app)
         app.add_css_file("frontpage/home.css")
+        app.add_js_file("frontpage/plots.js", loading_method="defer")
         app.add_js_file("frontpage/home.js", loading_method="defer")
     elif pagename == "tutorials/index":
         app.add_css_file("tutorials/landing.css", priority=900)
