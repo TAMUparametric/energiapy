@@ -182,3 +182,10 @@ first. Unresolved, lagged and nested
 selections raise an error. A sample expression returns its existing
 algebra. Conversion does not register comparisons. Building the original
 expression through sample arithmetic can declare variables.
+
+Gana 2.3.0 provides ``as_gana(sample)`` for both selected variables and
+scaled expressions. Use ``validate_same_program`` before combining handles
+from different inputs. On Gana 1.9.0, 2.1.0 and 2.2.0, pass the native
+variable from an already bound sample explicitly and apply the scale
+to that variable. Calling ``sample.V()`` on an unbound family can create
+a variable.
