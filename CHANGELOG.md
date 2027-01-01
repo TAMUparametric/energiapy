@@ -17,6 +17,8 @@ with major releases reserved for fundamental changes to the modeling approach.
   Explore the saved comparison in the plotting tutorial or run the
   industrial notebook to compare your own schedules.
 - Support Gana 2.2 while retaining the existing minimum for static plots.
+- Support Gana 2.3 conversion of bound samples and affine expressions.
+  The minimum remains Gana 1.9.0.
 
 ### Fixed
 - Size unpriced plants from peak hourly activity in the mobility notebook's
