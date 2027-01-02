@@ -5,9 +5,12 @@ All notable changes to this project will be documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 with major releases reserved for fundamental changes to the modeling approach.
 
-## [Unreleased]
+## [2.5.1] - 2027-01-01
 
 ### Added
+- Support Gana 2.2 and 2.3 while keeping Gana 1.9.0 as the minimum.
+  With Gana 2.3, use `as_gana` to convert bound samples and affine
+  expressions without adding variables or constraints.
 - Explore all five homepage graphs in place. Compare schedules and shipments,
   inspect the cost of reducing emissions and vary hydrogen demand and water
   availability on the patterned dispatch map. Open each notebook’s native
@@ -16,9 +19,8 @@ with major releases reserved for fundamental changes to the modeling approach.
   `tools/industrial_dispatch.py` when Gana provides interactive HTML export.
   Explore the saved comparison in the plotting tutorial or run the
   industrial notebook to compare your own schedules.
-- Support Gana 2.2 while retaining the existing minimum for static plots.
-- Support Gana 2.3 conversion of bound samples and affine expressions.
-  The minimum remains Gana 1.9.0.
+- Download the wheel and source archive from the GitHub release after
+  publication to PyPI. Both files are checked against the PyPI hashes.
 
 ### Fixed
 - Size unpriced plants from peak hourly activity in the mobility notebook's

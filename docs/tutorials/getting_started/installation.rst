@@ -113,7 +113,7 @@ loads, import ``energia`` in the same environment.
 
 The package includes the default HiGHS solver through Gana.
 
-Energia 2.5.0 supports Gana 1.9, 2.0 and 2.1 (``gana[highs]>=1.9.0,<2.2``).
+Energia 2.5.1 supports Gana 1.9 through 2.3 (``gana[highs]>=1.9.0,<2.4``).
 The base installation includes Pint for physical units. For profiles with
 named coordinates, install the optional xarray support.
 
@@ -126,6 +126,13 @@ To upgrade from earlier releases, run the following command.
 .. code-block:: bash
 
     python -m pip install --upgrade energiapy
+
+If you already have an older compatible version of Gana, pip may keep it.
+To use ``as_gana`` and interactive plots, upgrade both packages together.
+
+.. code-block:: bash
+
+    python -m pip install --upgrade energiapy "gana[highs]>=2.3,<2.4"
 
 If you stay on Energia 2.3.0, pin ``gana==1.8.0`` to keep the previous
 plotting API. See :ref:`new-features-updates` for the changes to plots
