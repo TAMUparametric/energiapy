@@ -7,7 +7,7 @@ For the mobility study it uses the full-precision frontier and plotting cells
 saved in the notebook. It leaves all notebook files unchanged.
 
 To regenerate the five offline views, install Energia with the documentation
-dependencies and Gana 2.2.1, then run from the repository root.
+dependencies and Gana 2.3.0, then run from the repository root.
 
 ```sh
 MPLBACKEND=Agg python tools/interactive_homepage.py docs/_static/plots/homepage
